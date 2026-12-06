@@ -12,6 +12,8 @@
       --muted: #a1a1aa;
       --gold: #d4af37;
       --border: #262932;
+      --danger: #ef4444;
+      --whatsapp: #22c55e;
     }
     * { box-sizing: border-box; }
     body {
@@ -52,14 +54,35 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .card h3 {
       margin: 0 0 8px;
       color: var(--gold);
     }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
     .price {
       font-weight: 700;
-      margin-top: 10px;
+      margin-top: 12px;
+      color: var(--text);
+    }
+    .order-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--whatsapp);
+      color: #07130b;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 14px;
+      font-size: 0.95rem;
     }
     footer {
       text-align: center;
@@ -82,6 +105,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      z-index: 50;
     }
     .modal-box {
       background: var(--card);
@@ -89,7 +113,9 @@
       border-radius: 12px;
       padding: 20px;
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
+      max-height: 90vh;
+      overflow-y: auto;
     }
     input, button {
       width: 100%;
@@ -115,11 +141,40 @@
       color: var(--muted);
       border: 1px solid var(--border);
     }
+    .delete-btn {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      margin-top: 0;
+      width: auto;
+    }
     #admin-panel {
       display: none;
       margin-top: 14px;
       border-top: 1px solid var(--border);
       padding-top: 14px;
+    }
+    .admin-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px;
+      margin-top: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .admin-item strong {
+      color: var(--gold);
+      display: block;
+      font-size: 0.95rem;
+    }
+    .admin-item span {
+      color: var(--muted);
+      font-size: 0.85rem;
     }
   </style>
 </head>
@@ -155,8 +210,11 @@
         <h4>زیادکردنی عەتری نوێ</h4>
         <input id="p-name" type="text" placeholder="ناوی عەتر" />
         <input id="p-notes" type="text" placeholder="نۆتەکانی عەتر (بۆ نموونە عود، عەنبەر)" />
-        <input id="p-price" type="text" placeholder="نرخ (بۆ نموونە $45)" />
+        <input id="p-price" type="text" placeholder="نرخ (بۆ نموونە 25,000 د.ع)" />
         <button id="add-perfume-btn">پاشەکەوتکردن لە Firebase</button>
+
+        <h4 style="margin-top: 20px;">عەترە پاشەکەوتکراوەکان</h4>
+        <div id="admin-perfumes-list"></div>
       </div>
 
       <button class="close-btn" id="close-modal">داخستن</button>
@@ -165,8 +223,10 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
     import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const WHATSAPP_NUMBER = "9647719993199";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
@@ -183,6 +243,7 @@
     const auth = getAuth(app);
 
     const listEl = document.getElementById("perfumes-list");
+    const adminListEl = document.getElementById("admin-perfumes-list");
     const modal = document.getElementById("admin-modal");
     const loginBox = document.getElementById("login-box");
     const adminPanel = document.getElementById("admin-panel");
@@ -218,26 +279,55 @@
       if (user) {
         loginBox.style.display = "none";
         adminPanel.style.display = "block";
+        loadPerfumes();
       }
     });
+
+    function buildWhatsAppUrl(perfume) {
+      const text = `سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترە داوا بکەم:\n• ناو: ${perfume.name || ""}\n• نۆتەکان: ${perfume.notes || "-"}\n• نرخ: ${perfume.price || "-"}`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
 
     async function loadPerfumes() {
       try {
         const snap = await getDocs(collection(db, "perfumes"));
         if (snap.empty) {
           listEl.innerHTML = `<div class="card"><h3>فرۆشگا ئامادەیە</h3><p>هێشتا هیچ عەترێک زیاد نەکراوە. لە بەشی ئەدمینەوە یەکەم عەتر زیاد بکە.</p></div>`;
+          adminListEl.innerHTML = `<span>هیچ عەترێک نییە.</span>`;
           return;
         }
         listEl.innerHTML = "";
-        snap.forEach((doc) => {
-          const d = doc.data();
+        adminListEl.innerHTML = "";
+
+        snap.forEach((itemDoc) => {
+          const d = itemDoc.data();
+          const waLink = buildWhatsAppUrl(d);
+
           listEl.innerHTML += `
             <div class="card">
-              <h3>${d.name || ""}</h3>
-              <p>${d.notes || ""}</p>
-              <div class="price">${d.price || ""}</div>
+              <div>
+                <h3>${d.name || ""}</h3>
+                <p>${d.notes || ""}</p>
+                <div class="price">${d.price || ""}</div>
+              </div>
+              <a class="order-btn" href="${waLink}" target="_blank" rel="noopener noreferrer">داواکردن لە وەتسئەپ</a>
             </div>
           `;
+
+          const row = document.createElement("div");
+          row.className = "admin-item";
+          row.innerHTML = `
+            <div>
+              <strong>${d.name || ""}</strong>
+              <span>${d.price || ""}</span>
+            </div>
+            <button type="button" class="delete-btn">سڕینەوە</button>
+          `;
+          row.querySelector(".delete-btn").addEventListener("click", async () => {
+            await deleteDoc(doc(db, "perfumes", itemDoc.id));
+            loadPerfumes();
+          });
+          adminListEl.appendChild(row);
         });
       } catch (e) {
         listEl.innerHTML = `<div class="card"><h3>داتابەیس</h3><p>پەیوەندی بە Firebase کراوە؛ دوای بڵاوکردنەوە عەترەکان لێرە دەردەکەون.</p></div>`;
