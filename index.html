@@ -6,13 +6,17 @@
   <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
   <style>
     :root {
-      --bg: #0d0e11;
-      --card: #16181e;
-      --text: #f5f5f7;
-      --muted: #a1a1aa;
-      --gold: #d4af37;
-      --gold-hover: #e5c158;
-      --border: #262932;
+      --bg: #090a0d;
+      --bg-elevated: #111319;
+      --card: #13161d;
+      --card-hover: #181c26;
+      --text: #f6f4ef;
+      --muted: #a6a39c;
+      --gold: #d8b24c;
+      --gold-soft: rgba(216, 178, 76, 0.16);
+      --gold-border: rgba(216, 178, 76, 0.34);
+      --gold-hover: #ebd07a;
+      --border: #232733;
       --danger: #ef4444;
       --whatsapp: #22c55e;
       --whatsapp-hover: #16a34a;
@@ -23,9 +27,11 @@
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(216, 178, 76, 0.12) 0%, transparent 48%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
@@ -36,10 +42,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 18px;
-      background: #111318;
+      padding: 12px 20px;
+      background: rgba(13, 15, 20, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       font-size: 0.9rem;
+      position: sticky;
+      top: 0;
+      z-index: 30;
     }
     .contact-bar {
       display: flex;
@@ -53,9 +63,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      transition: color 0.2s ease, background 0.2s ease;
     }
     .contact-bar a:hover {
       color: var(--gold);
+      background: var(--gold-soft);
     }
     .lang-switch {
       display: inline-flex;
@@ -64,88 +78,133 @@
     .lang-btn {
       width: auto;
       margin: 0;
-      padding: 5px 11px;
-      font-size: 0.85rem;
-      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      border-radius: 8px;
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
     }
     .lang-btn.active {
       background: var(--gold);
-      color: #000;
+      color: #090a0d;
       border-color: var(--gold);
       font-weight: 700;
     }
     header {
-      padding: 28px 16px;
+      padding: 42px 18px 34px;
       text-align: center;
       border-bottom: 1px solid var(--border);
-      background: linear-gradient(180deg, rgba(212, 175, 55, 0.07) 0%, rgba(13, 14, 17, 0) 100%);
     }
     .brand-badge {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 12px;
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 14px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: #14161c;
+      border: 1.5px solid var(--gold-border);
+      background: radial-gradient(circle at 30% 30%, rgba(216, 178, 76, 0.2), #12151c 75%);
+      box-shadow: 0 0 28px rgba(216, 178, 76, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--gold);
     }
+    .brand-kicker {
+      font-size: 0.78rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.9;
+      margin-bottom: 4px;
+    }
     header h1 {
       margin: 0;
       color: var(--gold);
-      letter-spacing: 2px;
-      font-size: 1.9rem;
+      letter-spacing: 3px;
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      font-weight: 800;
     }
     header p {
-      margin: 8px auto 0;
-      max-width: 560px;
+      margin: 10px auto 0;
+      max-width: 580px;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 1rem;
+    }
+    .search-wrap {
+      max-width: 440px;
+      margin: 22px auto 0;
+    }
+    .search-input {
+      width: 100%;
+      margin: 0;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px var(--gold-soft);
     }
     main {
-      max-width: 980px;
+      max-width: 1020px;
       width: 100%;
-      margin: 28px auto;
-      padding: 0 16px;
+      margin: 30px auto;
+      padding: 0 18px;
       flex: 1;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
     }
     .card {
-      background: var(--card);
+      background: linear-gradient(180deg, var(--card-hover) 0%, var(--card) 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
     }
     .card:hover {
-      border-color: rgba(212, 175, 55, 0.45);
-      transform: translateY(-2px);
+      border-color: var(--gold-border);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.38);
     }
     .perfume-img {
       width: 100%;
-      height: 195px;
+      height: 215px;
       object-fit: cover;
-      border-radius: 10px;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      margin-bottom: 14px;
       border: 1px solid var(--border);
       background: var(--bg);
     }
-    .card h3 {
-      margin: 0 0 8px;
+    .img-placeholder {
+      width: 100%;
+      height: 150px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px dashed var(--gold-border);
+      background: radial-gradient(circle at 50% 40%, rgba(216, 178, 76, 0.08), var(--bg));
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--gold);
-      font-size: 1.15rem;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      color: var(--gold);
+      font-size: 1.18rem;
     }
     .card p {
       margin: 0;
@@ -157,29 +216,33 @@
       font-weight: 700;
       margin-top: 12px;
       color: var(--text);
-      font-size: 1.05rem;
+      font-size: 1.06rem;
     }
     .order-btn {
       display: block;
       text-align: center;
       text-decoration: none;
       background: var(--whatsapp);
-      color: #07130b;
+      color: #06120a;
       font-weight: 700;
       padding: 10px 14px;
-      border-radius: 9px;
+      border-radius: 10px;
       margin-top: 14px;
       font-size: 0.95rem;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
     .order-btn:hover {
       background: var(--whatsapp-hover);
     }
+    .order-btn:active {
+      transform: scale(0.99);
+    }
     footer {
       text-align: center;
-      padding: 26px 16px;
-      margin-top: 40px;
+      padding: 28px 18px;
+      margin-top: 44px;
       border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
       color: var(--muted);
       font-size: 0.92rem;
     }
@@ -187,7 +250,7 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
+      gap: 18px;
       margin-bottom: 10px;
     }
     .footer-links a {
@@ -206,11 +269,12 @@
       cursor: pointer;
       user-select: none;
     }
-    #admin-modal {
+    .overlay-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(5px);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -218,13 +282,22 @@
     }
     .modal-box {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
       padding: 22px;
       width: 100%;
-      max-width: 450px;
+      max-width: 460px;
       max-height: 90vh;
       overflow-y: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    .detail-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
     }
     .modal-box h3,
     .modal-box h4 {
@@ -236,7 +309,7 @@
       width: 100%;
       padding: 10px 12px;
       margin-top: 10px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       font-size: 0.98rem;
       font-family: inherit;
@@ -255,7 +328,7 @@
     }
     button {
       background: var(--gold);
-      color: #000;
+      color: #090a0d;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -288,7 +361,7 @@
       flex-shrink: 0;
     }
     .edit-btn:hover:not(:disabled) {
-      background: rgba(212, 175, 55, 0.14);
+      background: var(--gold-soft);
     }
     .delete-btn {
       background: transparent;
@@ -312,7 +385,7 @@
     .stats-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 12px;
       margin-bottom: 16px;
     }
@@ -325,7 +398,7 @@
     .stat-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       padding: 8px 10px;
     }
     .stat-card small {
@@ -335,16 +408,16 @@
     }
     .stat-card strong {
       color: var(--gold);
-      font-size: 1.1rem;
+      font-size: 1.12rem;
     }
     .activity-badge {
       margin-top: 10px;
       font-size: 0.88rem;
       color: var(--text);
       padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 9px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
     }
     .preview-wrap {
       margin-top: 10px;
@@ -353,14 +426,14 @@
       gap: 10px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 8px;
     }
     .preview-wrap img {
       width: 56px;
       height: 56px;
       object-fit: cover;
-      border-radius: 7px;
+      border-radius: 8px;
     }
     .preview-wrap span {
       font-size: 0.85rem;
@@ -385,7 +458,7 @@
       margin-top: 8px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 9px;
+      border-radius: 10px;
     }
     .admin-item strong {
       color: var(--gold);
@@ -437,22 +510,26 @@
 
   <header>
     <div class="brand-badge" aria-hidden="true">
-      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
         <path d="M9 3h6v4H9z"/>
         <path d="M7 7h10l1.5 3v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9L7 7z"/>
-        <circle cx="12" cy="15" r="2.5"/>
+        <circle cx="12" cy="15" r="2.4"/>
       </svg>
     </div>
+    <div class="brand-kicker">HAUTE PARFUMERIE</div>
     <h1>VALCONPERFUMES</h1>
     <p id="hero-subtitle">عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن</p>
+    <div class="search-wrap">
+      <input id="search-input" class="search-input" type="search" placeholder="گەڕان بەدوای ناو یان نۆتەی عەتر..." />
+    </div>
   </header>
 
   <main>
     <div id="perfumes-list" class="grid">
       <div class="card">
         <div>
-          <h3>پێشەکی VALCON</h3>
-          <p>عەترەکان لە داتابەیسی Firestore بار دەکرێن...</p>
+          <h3>VALCON</h3>
+          <p>...</p>
         </div>
       </div>
     </div>
@@ -476,7 +553,20 @@
     </div>
   </footer>
 
-  <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-box">
+      <img id="detail-img" class="detail-img" src="" alt="" style="display: none;" />
+      <h3 id="detail-title"></h3>
+      <p id="detail-notes" style="color: var(--muted); white-space: pre-line; margin: 6px 0 0;"></p>
+      <div id="detail-price" class="price"></div>
+      <a id="detail-wa-btn" class="order-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <button id="close-detail-btn" class="secondary-btn" type="button">داخستن</button>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="admin-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
     <div class="modal-box">
       <h3 id="admin-title">چوونەژوورەوەی ئەدمین</h3>
 
@@ -572,8 +662,11 @@
         dir: "rtl",
         langAttr: "ku",
         subtitle: "عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن",
+        searchPlaceholder: "گەڕان بەدوای ناو یان نۆتەی عەتر...",
         emptyTitle: "فرۆشگا ئامادەیە",
         emptyDesc: "هێشتا هیچ عەترێک زیاد نەکراوە. لە بەشی ئەدمینەوە یەکەم عەتر زیاد بکە.",
+        noMatchTitle: "هیچ عەترێک نەدۆزرایەوە",
+        noMatchDesc: "بە وشەیەکی تر بگەڕێ یان گەڕانەکە بەتاڵ بکەرەوە.",
         orderBtn: "داواکردن لە وەتسئەپ",
         copyright: "هەموو مافێک پارێزراوە بۆ",
         waIntro: "سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترە داوا بکەم:",
@@ -585,8 +678,11 @@
         dir: "rtl",
         langAttr: "ar",
         subtitle: "عطور أصلية مختارة للشخصية العصرية",
+        searchPlaceholder: "ابحث عن اسم العطر أو النوتات...",
         emptyTitle: "المتجر جاهز",
         emptyDesc: "لم يتم إضافة أي عطر بعد. أضف عطرك الأول من لوحة الإدارة.",
+        noMatchTitle: "لا توجد نتائج مطابقة",
+        noMatchDesc: "جرب كلمة بحث أخرى أو امسح مربع البحث.",
         orderBtn: "طلب عبر واتساب",
         copyright: "جميع الحقوق محفوظة لـ",
         waIntro: "مرحباً VALCONPERFUMES، أرغب بطلب هذا العطر:",
@@ -598,8 +694,11 @@
         dir: "ltr",
         langAttr: "en",
         subtitle: "Authentic & refined fragrances crafted for the modern presence",
+        searchPlaceholder: "Search by fragrance name or notes...",
         emptyTitle: "Storefront Ready",
         emptyDesc: "No fragrances added yet. Add your first perfume from the admin panel.",
+        noMatchTitle: "No Matching Fragrances",
+        noMatchDesc: "Try another keyword or clear your search filter.",
         orderBtn: "Order on WhatsApp",
         copyright: "All rights reserved for",
         waIntro: "Hello VALCONPERFUMES, I would like to order this perfume:",
@@ -617,6 +716,8 @@
 
     const listEl = document.getElementById("perfumes-list");
     const adminListEl = document.getElementById("admin-perfumes-list");
+    const searchInput = document.getElementById("search-input");
+
     const modal = document.getElementById("admin-modal");
     const loginBox = document.getElementById("login-box");
     const adminPanel = document.getElementById("admin-panel");
@@ -625,6 +726,14 @@
     const saveBtn = document.getElementById("save-perfume-btn");
     const cancelEditBtn = document.getElementById("cancel-edit-btn");
     const formHeading = document.getElementById("form-heading");
+
+    const detailModal = document.getElementById("detail-modal");
+    const detailImg = document.getElementById("detail-img");
+    const detailTitle = document.getElementById("detail-title");
+    const detailNotes = document.getElementById("detail-notes");
+    const detailPrice = document.getElementById("detail-price");
+    const detailWaBtn = document.getElementById("detail-wa-btn");
+    const closeDetailBtn = document.getElementById("close-detail-btn");
 
     const nameInput = document.getElementById("p-name");
     const notesInput = document.getElementById("p-notes");
@@ -640,6 +749,7 @@
     let latestVisits = [];
     let editingId = null;
     let currentImageData = "";
+    let searchQuery = "";
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -667,7 +777,7 @@
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 700;
+            const maxDim = 750;
             let { width, height } = img;
             if (width > maxDim || height > maxDim) {
               if (width > height) {
@@ -683,7 +793,7 @@
             canvas.height = height;
             const ctx = canvas.getContext("2d");
             ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL("image/jpeg", 0.78));
+            resolve(canvas.toDataURL("image/jpeg", 0.8));
           };
           img.onerror = () => reject(new Error("نەتوانرا وێنەکە بخوێندرێتەوە"));
           img.src = reader.result;
@@ -758,6 +868,39 @@
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
     }
 
+    function openDetailModal(item) {
+      const t = translations[currentLang] || translations.ku;
+      if (isSafeImageSrc(item.image)) {
+        detailImg.src = item.image;
+        detailImg.alt = item.name || "VALCONPERFUMES";
+        detailImg.style.display = "block";
+      } else {
+        detailImg.src = "";
+        detailImg.style.display = "none";
+      }
+      detailTitle.textContent = item.name || "";
+      detailNotes.textContent = item.notes || "";
+      detailPrice.textContent = item.price || "";
+      detailWaBtn.textContent = t.orderBtn;
+      detailWaBtn.href = buildWhatsAppUrl(item);
+      detailModal.style.display = "flex";
+    }
+
+    closeDetailBtn.addEventListener("click", () => {
+      detailModal.style.display = "none";
+    });
+
+    detailModal.addEventListener("click", (e) => {
+      if (e.target === detailModal) {
+        detailModal.style.display = "none";
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value.trim().toLowerCase();
+      renderStorefront(latestItems);
+    });
+
     function applyLanguage(lang) {
       currentLang = translations[lang] ? lang : "ku";
       const t = translations[currentLang];
@@ -769,6 +912,7 @@
       });
 
       document.getElementById("hero-subtitle").textContent = t.subtitle;
+      searchInput.placeholder = t.searchPlaceholder;
       document.getElementById("copyright-text").textContent = t.copyright;
       renderStorefront(latestItems);
     }
@@ -779,9 +923,10 @@
 
     function renderStorefront(items) {
       const t = translations[currentLang] || translations.ku;
+
       if (!items.length) {
         listEl.innerHTML = `
-          <div class="card">
+          <div class="card" style="cursor: default;">
             <div>
               <h3>${escapeHtml(t.emptyTitle)}</h3>
               <p>${escapeHtml(t.emptyDesc)}</p>
@@ -791,29 +936,72 @@
         return;
       }
 
-      listEl.innerHTML = items
-        .map((d) => {
-          const safeName = escapeHtml(d.name || "");
-          const safeNotes = escapeHtml(d.notes || "");
-          const safePrice = escapeHtml(d.price || "");
-          const safeWaLink = escapeHtml(buildWhatsAppUrl(d));
-          const imgHtml = isSafeImageSrc(d.image)
-            ? `<img class="perfume-img" src="${escapeHtml(d.image)}" alt="${safeName}" loading="lazy" />`
-            : "";
+      const filtered = searchQuery
+        ? items.filter((d) => {
+            const hay = `${d.name || ""} ${d.notes || ""} ${d.price || ""}`.toLowerCase();
+            return hay.includes(searchQuery);
+          })
+        : items;
 
-          return `
-            <div class="card">
-              <div>
-                ${imgHtml}
-                <h3>${safeName}</h3>
-                <p>${safeNotes}</p>
-                <div class="price">${safePrice}</div>
-              </div>
-              <a class="order-btn" href="${safeWaLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.orderBtn)}</a>
+      if (!filtered.length) {
+        listEl.innerHTML = `
+          <div class="card" style="cursor: default;">
+            <div>
+              <h3>${escapeHtml(t.noMatchTitle)}</h3>
+              <p>${escapeHtml(t.noMatchDesc)}</p>
             </div>
-          `;
-        })
-        .join("");
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = "";
+      filtered.forEach((d) => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const topWrap = document.createElement("div");
+        if (isSafeImageSrc(d.image)) {
+          const img = document.createElement("img");
+          img.className = "perfume-img";
+          img.src = d.image;
+          img.alt = d.name || "VALCONPERFUMES";
+          img.loading = "lazy";
+          topWrap.appendChild(img);
+        } else {
+          const ph = document.createElement("div");
+          ph.className = "img-placeholder";
+          ph.textContent = "VALCON";
+          topWrap.appendChild(ph);
+        }
+
+        const h3 = document.createElement("h3");
+        h3.textContent = d.name || "";
+
+        const p = document.createElement("p");
+        p.textContent = d.notes || "";
+
+        const priceDiv = document.createElement("div");
+        priceDiv.className = "price";
+        priceDiv.textContent = d.price || "";
+
+        topWrap.appendChild(h3);
+        topWrap.appendChild(p);
+        topWrap.appendChild(priceDiv);
+
+        const waLink = document.createElement("a");
+        waLink.className = "order-btn";
+        waLink.href = buildWhatsAppUrl(d);
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.textContent = t.orderBtn;
+        waLink.addEventListener("click", (e) => e.stopPropagation());
+
+        card.addEventListener("click", () => openDetailModal(d));
+        card.appendChild(topWrap);
+        card.appendChild(waLink);
+        listEl.appendChild(card);
+      });
     }
 
     function renderStats(visits) {
@@ -1054,7 +1242,7 @@
       (err) => {
         console.error("Firestore perfumes error:", err);
         listEl.innerHTML = `
-          <div class="card">
+          <div class="card" style="cursor: default;">
             <div>
               <h3>کێشە لە بارکردنی داتابەیس</h3>
               <p>دڵنیا بە لە ڕێکخستنەکانی Firestore و پەیوەندیی ئینتەرنێت.</p>
