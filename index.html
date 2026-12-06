@@ -11,66 +11,93 @@
       --text: #f5f5f7;
       --muted: #a1a1aa;
       --gold: #d4af37;
+      --gold-hover: #e5c158;
       --border: #262932;
       --danger: #ef4444;
       --whatsapp: #22c55e;
+      --whatsapp-hover: #16a34a;
     }
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     header {
-      padding: 24px 16px;
+      padding: 28px 16px;
       text-align: center;
       border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.06) 0%, rgba(13, 14, 17, 0) 100%);
     }
     header h1 {
       margin: 0;
       color: var(--gold);
       letter-spacing: 2px;
-      font-size: 1.8rem;
+      font-size: 1.9rem;
     }
     header p {
-      margin: 6px 0 0;
+      margin: 8px 0 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.98rem;
     }
     main {
-      max-width: 900px;
-      margin: 24px auto;
+      max-width: 960px;
+      width: 100%;
+      margin: 28px auto;
       padding: 0 16px;
+      flex: 1;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      border-color: rgba(212, 175, 55, 0.45);
+      transform: translateY(-2px);
+    }
+    .perfume-img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
     }
     .card h3 {
       margin: 0 0 8px;
       color: var(--gold);
+      font-size: 1.15rem;
     }
     .card p {
       margin: 0;
       color: var(--muted);
       font-size: 0.92rem;
+      white-space: pre-line;
     }
     .price {
       font-weight: 700;
       margin-top: 12px;
       color: var(--text);
+      font-size: 1.05rem;
     }
     .order-btn {
       display: block;
@@ -79,17 +106,22 @@
       background: var(--whatsapp);
       color: #07130b;
       font-weight: 700;
-      padding: 10px 12px;
-      border-radius: 8px;
+      padding: 10px 14px;
+      border-radius: 9px;
       margin-top: 14px;
       font-size: 0.95rem;
+      transition: background 0.2s ease;
+    }
+    .order-btn:hover {
+      background: var(--whatsapp-hover);
     }
     footer {
       text-align: center;
-      padding: 28px 16px;
+      padding: 26px 16px;
       margin-top: 40px;
       border-top: 1px solid var(--border);
       color: var(--muted);
+      font-size: 0.92rem;
     }
     #brand-footer {
       color: var(--gold);
@@ -101,7 +133,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0, 0, 0, 0.78);
       align-items: center;
       justify-content: center;
       padding: 16px;
@@ -110,24 +142,35 @@
     .modal-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      border-radius: 14px;
+      padding: 22px;
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       max-height: 90vh;
       overflow-y: auto;
     }
-    input, button {
+    .modal-box h3,
+    .modal-box h4 {
+      margin: 0 0 8px;
+      color: var(--gold);
+    }
+    input,
+    button {
       width: 100%;
       padding: 10px 12px;
       margin-top: 10px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
-      font-size: 1rem;
+      font-size: 0.98rem;
+      font-family: inherit;
     }
     input {
       background: var(--bg);
       color: var(--text);
+    }
+    input:focus {
+      outline: none;
+      border-color: var(--gold);
     }
     button {
       background: var(--gold);
@@ -135,11 +178,23 @@
       font-weight: 700;
       border: none;
       cursor: pointer;
+      transition: background 0.2s ease;
     }
-    .close-btn {
+    button:hover:not(:disabled) {
+      background: var(--gold-hover);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .secondary-btn {
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--border);
+    }
+    .secondary-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
     }
     .delete-btn {
       background: transparent;
@@ -149,23 +204,27 @@
       font-size: 0.85rem;
       margin-top: 0;
       width: auto;
+      flex-shrink: 0;
+    }
+    .delete-btn:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.14);
     }
     #admin-panel {
       display: none;
-      margin-top: 14px;
+      margin-top: 16px;
       border-top: 1px solid var(--border);
-      padding-top: 14px;
+      padding-top: 16px;
     }
     .admin-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px;
+      padding: 10px 12px;
       margin-top: 8px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
     }
     .admin-item strong {
       color: var(--gold);
@@ -175,6 +234,14 @@
     .admin-item span {
       color: var(--muted);
       font-size: 0.85rem;
+    }
+    .admin-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .admin-actions button {
+      margin-top: 0;
     }
   </style>
 </head>
@@ -187,8 +254,10 @@
   <main>
     <div id="perfumes-list" class="grid">
       <div class="card">
-        <h3>پێشەکی VALCON</h3>
-        <p>عەترەکان لە داتابەیسی Firestore بار دەکرێن.</p>
+        <div>
+          <h3>پێشەکی VALCON</h3>
+          <p>عەترەکان لە داتابەیسی Firestore بار دەکرێن...</p>
+        </div>
       </div>
     </div>
   </main>
@@ -197,13 +266,14 @@
     <div>هەموو مافێک پارێزراوە بۆ <span id="brand-footer">VALCONPERFUMES</span></div>
   </footer>
 
-  <div id="admin-modal">
+  <div id="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
     <div class="modal-box">
-      <h3>چوونەژوورەوەی ئەدمین</h3>
+      <h3 id="admin-title">چوونەژوورەوەی ئەدمین</h3>
+
       <div id="login-box">
-        <input id="admin-email" type="email" value="haidar.gyan721@gmail.com" placeholder="ئیمەیڵ" />
-        <input id="admin-pass" type="password" placeholder="وشەی نهێنی" />
-        <button id="login-btn">چوونەژوورەوە</button>
+        <input id="admin-email" type="email" value="haidar.gyan721@gmail.com" placeholder="ئیمەیڵ" autocomplete="email" />
+        <input id="admin-pass" type="password" placeholder="وشەی نهێنی" autocomplete="current-password" />
+        <button id="login-btn" type="button">چوونەژوورەوە</button>
       </div>
 
       <div id="admin-panel">
@@ -211,20 +281,37 @@
         <input id="p-name" type="text" placeholder="ناوی عەتر" />
         <input id="p-notes" type="text" placeholder="نۆتەکانی عەتر (بۆ نموونە عود، عەنبەر)" />
         <input id="p-price" type="text" placeholder="نرخ (بۆ نموونە 25,000 د.ع)" />
-        <button id="add-perfume-btn">پاشەکەوتکردن لە Firebase</button>
+        <input id="p-image" type="url" placeholder="لینکی وێنەی عەتر (ئارەزوویی / https://...)" />
+        <button id="add-perfume-btn" type="button">پاشەکەوتکردن لە Firebase</button>
 
-        <h4 style="margin-top: 20px;">عەترە پاشەکەوتکراوەکان</h4>
+        <h4 style="margin-top: 22px;">عەترە پاشەکەوتکراوەکان</h4>
         <div id="admin-perfumes-list"></div>
+
+        <div class="admin-actions">
+          <button id="logout-btn" type="button" class="secondary-btn">چوونەدەرەوە</button>
+        </div>
       </div>
 
-      <button class="close-btn" id="close-modal">داخستن</button>
+      <button class="secondary-btn" id="close-modal" type="button">داخستن</button>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      onSnapshot,
+      deleteDoc,
+      doc
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
     const WHATSAPP_NUMBER = "9647719993199";
 
@@ -247,6 +334,124 @@
     const modal = document.getElementById("admin-modal");
     const loginBox = document.getElementById("login-box");
     const adminPanel = document.getElementById("admin-panel");
+    const loginBtn = document.getElementById("login-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+    const addBtn = document.getElementById("add-perfume-btn");
+
+    let isLoggedIn = false;
+    let latestItems = [];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function isValidImageUrl(url) {
+      if (!url) return false;
+      try {
+        const parsed = new URL(url);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function buildWhatsAppUrl(perfume) {
+      const text =
+        `سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترە داوا بکەم:\n` +
+        `• ناو: ${perfume.name || "-"}\n` +
+        `• نۆتەکان: ${perfume.notes || "-"}\n` +
+        `• نرخ: ${perfume.price || "-"}`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function renderStorefront(items) {
+      if (!items.length) {
+        listEl.innerHTML = `
+          <div class="card">
+            <div>
+              <h3>فرۆشگا ئامادەیە</h3>
+              <p>هێشتا هیچ عەترێک زیاد نەکراوە. لە بەشی ئەدمینەوە یەکەم عەتر زیاد بکە.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = items
+        .map((d) => {
+          const safeName = escapeHtml(d.name || "");
+          const safeNotes = escapeHtml(d.notes || "");
+          const safePrice = escapeHtml(d.price || "");
+          const safeWaLink = escapeHtml(buildWhatsAppUrl(d));
+          const imgHtml = isValidImageUrl(d.image)
+            ? `<img class="perfume-img" src="${escapeHtml(d.image)}" alt="${safeName}" loading="lazy" />`
+            : "";
+
+          return `
+            <div class="card">
+              <div>
+                ${imgHtml}
+                <h3>${safeName}</h3>
+                <p>${safeNotes}</p>
+                <div class="price">${safePrice}</div>
+              </div>
+              <a class="order-btn" href="${safeWaLink}" target="_blank" rel="noopener noreferrer">داواکردن لە وەتسئەپ</a>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAdminList(items) {
+      if (!isLoggedIn) return;
+
+      adminListEl.innerHTML = "";
+      if (!items.length) {
+        adminListEl.innerHTML = `<span>هیچ عەترێک پاشەکەوت نەکراوە.</span>`;
+        return;
+      }
+
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "admin-item";
+
+        const infoDiv = document.createElement("div");
+        const strongEl = document.createElement("strong");
+        strongEl.textContent = item.name || "بێ ناو";
+        const spanEl = document.createElement("span");
+        spanEl.textContent = item.price || "";
+
+        infoDiv.appendChild(strongEl);
+        if (item.price) infoDiv.appendChild(spanEl);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "delete-btn";
+        delBtn.textContent = "سڕینەوە";
+
+        delBtn.addEventListener("click", async () => {
+          const confirmed = confirm(`دڵنیایت دەتەوێت "${item.name || "ئەم عەترە"}" بسڕیتەوە؟`);
+          if (!confirmed) return;
+
+          delBtn.disabled = true;
+          try {
+            await deleteDoc(doc(db, "perfumes", item.id));
+          } catch (err) {
+            alert("هەڵە لە سڕینەوە: " + err.message);
+            delBtn.disabled = false;
+          }
+        });
+
+        row.appendChild(infoDiv);
+        row.appendChild(delBtn);
+        adminListEl.appendChild(row);
+      });
+    }
 
     let clicks = 0;
     document.getElementById("brand-footer").addEventListener("click", () => {
@@ -265,89 +470,117 @@
       modal.style.display = "none";
     });
 
-    document.getElementById("login-btn").addEventListener("click", async () => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+
+    loginBtn.addEventListener("click", async () => {
       const email = document.getElementById("admin-email").value.trim();
       const pass = document.getElementById("admin-pass").value;
+      if (!email || !pass) {
+        return alert("تکایە ئیمەیڵ و وشەی نهێنی بنووسە");
+      }
+
+      loginBtn.disabled = true;
       try {
         await signInWithEmailAndPassword(auth, email, pass);
+        document.getElementById("admin-pass").value = "";
       } catch (err) {
         alert("هەڵە لە چوونەژوورەوە: " + err.message);
+      } finally {
+        loginBtn.disabled = false;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      logoutBtn.disabled = true;
+      try {
+        await signOut(auth);
+      } catch (err) {
+        alert("هەڵە لە چوونەدەرەوە: " + err.message);
+      } finally {
+        logoutBtn.disabled = false;
       }
     });
 
     onAuthStateChanged(auth, (user) => {
+      isLoggedIn = Boolean(user);
       if (user) {
         loginBox.style.display = "none";
         adminPanel.style.display = "block";
-        loadPerfumes();
+        renderAdminList(latestItems);
+      } else {
+        loginBox.style.display = "block";
+        adminPanel.style.display = "none";
+        adminListEl.innerHTML = "";
       }
     });
 
-    function buildWhatsAppUrl(perfume) {
-      const text = `سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترە داوا بکەم:\n• ناو: ${perfume.name || ""}\n• نۆتەکان: ${perfume.notes || "-"}\n• نرخ: ${perfume.price || "-"}`;
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-    }
-
-    async function loadPerfumes() {
-      try {
-        const snap = await getDocs(collection(db, "perfumes"));
-        if (snap.empty) {
-          listEl.innerHTML = `<div class="card"><h3>فرۆشگا ئامادەیە</h3><p>هێشتا هیچ عەترێک زیاد نەکراوە. لە بەشی ئەدمینەوە یەکەم عەتر زیاد بکە.</p></div>`;
-          adminListEl.innerHTML = `<span>هیچ عەترێک نییە.</span>`;
-          return;
-        }
-        listEl.innerHTML = "";
-        adminListEl.innerHTML = "";
-
-        snap.forEach((itemDoc) => {
-          const d = itemDoc.data();
-          const waLink = buildWhatsAppUrl(d);
-
-          listEl.innerHTML += `
-            <div class="card">
-              <div>
-                <h3>${d.name || ""}</h3>
-                <p>${d.notes || ""}</p>
-                <div class="price">${d.price || ""}</div>
-              </div>
-              <a class="order-btn" href="${waLink}" target="_blank" rel="noopener noreferrer">داواکردن لە وەتسئەپ</a>
-            </div>
-          `;
-
-          const row = document.createElement("div");
-          row.className = "admin-item";
-          row.innerHTML = `
-            <div>
-              <strong>${d.name || ""}</strong>
-              <span>${d.price || ""}</span>
-            </div>
-            <button type="button" class="delete-btn">سڕینەوە</button>
-          `;
-          row.querySelector(".delete-btn").addEventListener("click", async () => {
-            await deleteDoc(doc(db, "perfumes", itemDoc.id));
-            loadPerfumes();
-          });
-          adminListEl.appendChild(row);
-        });
-      } catch (e) {
-        listEl.innerHTML = `<div class="card"><h3>داتابەیس</h3><p>پەیوەندی بە Firebase کراوە؛ دوای بڵاوکردنەوە عەترەکان لێرە دەردەکەون.</p></div>`;
+    addBtn.addEventListener("click", async () => {
+      if (!isLoggedIn) {
+        return alert("سەرەتا وەک ئەدمین بچۆ ژوورەوە");
       }
-    }
 
-    document.getElementById("add-perfume-btn").addEventListener("click", async () => {
       const name = document.getElementById("p-name").value.trim();
       const notes = document.getElementById("p-notes").value.trim();
       const price = document.getElementById("p-price").value.trim();
-      if (!name) return alert("ناوی عەتر بنووسە");
-      await addDoc(collection(db, "perfumes"), { name, notes, price });
-      document.getElementById("p-name").value = "";
-      document.getElementById("p-notes").value = "";
-      document.getElementById("p-price").value = "";
-      alert("عەترەکە بە سەرکەوتوویی پاشەکەوت کرا");
-      loadPerfumes();
+      const image = document.getElementById("p-image").value.trim();
+
+      if (!name) {
+        return alert("ناوی عەتر بنووسە");
+      }
+      if (image && !isValidImageUrl(image)) {
+        return alert("لینکی وێنەکە دەبێت بە https:// یان http:// دەست پێ بکات");
+      }
+
+      addBtn.disabled = true;
+      try {
+        await addDoc(collection(db, "perfumes"), {
+          name,
+          notes,
+          price,
+          image,
+          createdAt: Date.now()
+        });
+
+        document.getElementById("p-name").value = "";
+        document.getElementById("p-notes").value = "";
+        document.getElementById("p-price").value = "";
+        document.getElementById("p-image").value = "";
+        alert("عەترەکە بە سەرکەوتوویی پاشەکەوت کرا");
+      } catch (err) {
+        alert("هەڵە لە پاشەکەوتکردن: " + err.message);
+      } finally {
+        addBtn.disabled = false;
+      }
     });
 
-    loadPerfumes();
+    onSnapshot(
+      collection(db, "perfumes"),
+      (snap) => {
+        const docs = [];
+        snap.forEach((itemDoc) => {
+          docs.push({ id: itemDoc.id, ...itemDoc.data() });
+        });
+        docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        latestItems = docs;
+        renderStorefront(latestItems);
+        renderAdminList(latestItems);
+      },
+      (err) => {
+        console.error("Firestore error:", err);
+        listEl.innerHTML = `
+          <div class="card">
+            <div>
+              <h3>کێشە لە بارکردنی داتابەیس</h3>
+              <p>دڵنیا بە لە ڕێکخستنەکانی Firestore و پەیوەندیی ئینتەرنێت.</p>
+            </div>
+          </div>
+        `;
+      }
+    );
   </script>
 </body>
 </html>
