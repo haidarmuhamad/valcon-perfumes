@@ -167,7 +167,7 @@
       margin-bottom: 16px;
     }
     .admin-tab-btn {
-      flex: 1 1 120px;
+      flex: 1 1 115px;
       margin: 0;
       padding: 9px 8px;
       font-size: 0.84rem;
@@ -304,8 +304,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: 10px;
+      padding: 11px 12px;
       margin-top: 8px;
       background: var(--surface-2);
       border: 1px solid var(--line);
@@ -319,6 +319,42 @@
     .admin-item span {
       color: var(--muted);
       font-size: 0.84rem;
+    }
+    .review-admin-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      margin-top: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .review-admin-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+    }
+    .review-admin-author {
+      color: var(--silver-bright);
+      font-weight: 700;
+    }
+    .review-admin-perfume {
+      color: var(--accent-warm);
+      font-weight: 600;
+    }
+    .review-admin-stars {
+      color: var(--accent-warm);
+      letter-spacing: 1px;
+    }
+    .review-admin-text {
+      margin: 6px 0 0;
+      color: var(--text);
+      font-size: 0.88rem;
+      white-space: pre-line;
     }
     .item-btns {
       display: flex;
@@ -387,6 +423,7 @@
           <button type="button" class="admin-tab-btn active" data-tab="stats">ئامار و چالاکی</button>
           <button type="button" class="admin-tab-btn" data-tab="form">زیادکردن / Edit</button>
           <button type="button" class="admin-tab-btn" data-tab="items">عەترەکان</button>
+          <button type="button" class="admin-tab-btn" data-tab="reviews">کۆمێنتەکان</button>
           <button type="button" class="admin-tab-btn" data-tab="branding">ئایکۆنی وێبسایت</button>
         </div>
 
@@ -481,6 +518,11 @@
           <div id="admin-perfumes-list"></div>
         </div>
 
+        <div id="admin-tab-reviews" class="admin-section">
+          <h4>کۆمێنت و هەڵسەنگاندنی کڕیاران</h4>
+          <div id="admin-reviews-list"></div>
+        </div>
+
         <div id="admin-tab-branding" class="admin-section">
           <div class="branding-box">
             <h4>وێنەی ئایکۆنی وێبسایت (Favicon & Brand Mark)</h4>
@@ -557,6 +599,7 @@
     const cancelEditBtn = document.getElementById("cancel-edit-btn");
     const formHeading = document.getElementById("form-heading");
     const adminListEl = document.getElementById("admin-perfumes-list");
+    const adminReviewsListEl = document.getElementById("admin-reviews-list");
 
     const nameInput = document.getElementById("p-name");
     const notesInput = document.getElementById("p-notes");
@@ -592,6 +635,7 @@
 
     let isLoggedIn = false;
     let latestItems = [];
+    let latestReviews = [];
     let latestVisits = [];
     let latestOrders = [];
     let editingId = null;
@@ -948,6 +992,82 @@
       });
     }
 
+    function getPerfumeNameById(perfumeId) {
+      const found = latestItems.find((p) => p.id === perfumeId);
+      return found?.name || "";
+    }
+
+    function renderAdminReviews(reviews) {
+      if (!isLoggedIn) return;
+
+      adminReviewsListEl.innerHTML = "";
+      if (!reviews.length) {
+        adminReviewsListEl.innerHTML = `<span>هیچ کۆمێنت یان هەڵسەنگاندنێک تۆمار نەکراوە.</span>`;
+        return;
+      }
+
+      reviews.forEach((rev) => {
+        const card = document.createElement("div");
+        card.className = "review-admin-card";
+
+        const bodyDiv = document.createElement("div");
+        bodyDiv.style.flex = "1";
+        bodyDiv.style.minWidth = "0";
+
+        const metaDiv = document.createElement("div");
+        metaDiv.className = "review-admin-meta";
+
+        const authorSpan = document.createElement("span");
+        authorSpan.className = "review-admin-author";
+        authorSpan.textContent = rev.author?.trim() ? rev.author.trim() : "کڕیارێک";
+
+        const stars = Math.min(5, Math.max(1, Number(rev.rating || 5)));
+        const starsSpan = document.createElement("span");
+        starsSpan.className = "review-admin-stars";
+        starsSpan.textContent = `${"★".repeat(stars)}${"☆".repeat(5 - stars)}`;
+
+        const perfumeLabel = rev.perfumeName || getPerfumeNameById(rev.perfumeId);
+        const perfumeSpan = document.createElement("span");
+        perfumeSpan.className = "review-admin-perfume";
+        if (perfumeLabel) {
+          perfumeSpan.textContent = `• ${perfumeLabel}`;
+        }
+
+        metaDiv.appendChild(authorSpan);
+        metaDiv.appendChild(starsSpan);
+        if (perfumeLabel) metaDiv.appendChild(perfumeSpan);
+
+        const commentP = document.createElement("p");
+        commentP.className = "review-admin-text";
+        commentP.textContent = rev.comment || "";
+
+        bodyDiv.appendChild(metaDiv);
+        bodyDiv.appendChild(commentP);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "delete-btn";
+        delBtn.textContent = "سڕینەوە";
+
+        delBtn.addEventListener("click", async () => {
+          const confirmed = confirm("دڵنیایت دەتەوێت ئەم کۆمێنتە بسڕیتەوە؟");
+          if (!confirmed) return;
+
+          delBtn.disabled = true;
+          try {
+            await deleteDoc(doc(db, "reviews", rev.id));
+          } catch (err) {
+            alert("هەڵە لە سڕینەوەی کۆمێنت: " + err.message);
+            delBtn.disabled = false;
+          }
+        });
+
+        card.appendChild(bodyDiv);
+        card.appendChild(delBtn);
+        adminReviewsListEl.appendChild(card);
+      });
+    }
+
     loginBtn.addEventListener("click", async () => {
       const email = document.getElementById("admin-email").value.trim();
       const pass = document.getElementById("admin-pass").value;
@@ -985,11 +1105,13 @@
         adminPanel.style.display = "block";
         switchAdminTab("stats");
         renderAdminList(latestItems);
+        renderAdminReviews(latestReviews);
         renderStats(latestVisits, latestOrders);
       } else {
         loginBox.style.display = "block";
         adminPanel.style.display = "none";
         adminListEl.innerHTML = "";
+        adminReviewsListEl.innerHTML = "";
       }
     });
 
@@ -1076,9 +1198,26 @@
         docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         latestItems = docs;
         renderAdminList(latestItems);
+        renderAdminReviews(latestReviews);
       },
       (err) => {
         console.warn("Firestore perfumes listener:", err);
+      }
+    );
+
+    onSnapshot(
+      collection(db, "reviews"),
+      (snap) => {
+        const revs = [];
+        snap.forEach((rDoc) => {
+          revs.push({ id: rDoc.id, ...rDoc.data() });
+        });
+        revs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        latestReviews = revs;
+        renderAdminReviews(latestReviews);
+      },
+      (err) => {
+        console.warn("Firestore reviews listener:", err);
       }
     );
 
