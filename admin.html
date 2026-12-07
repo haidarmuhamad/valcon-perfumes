@@ -19,6 +19,7 @@
       --line: rgba(255, 255, 255, 0.08);
       --line-silver: rgba(212, 215, 221, 0.28);
       --danger: #e05252;
+      --ok: #38c172;
     }
     * {
       box-sizing: border-box;
@@ -157,6 +158,31 @@
       background: rgba(255, 255, 255, 0.04);
       color: var(--text);
     }
+    .mfa-challenge-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-silver);
+    }
+    .mfa-status-pill {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .mfa-on {
+      background: rgba(56, 193, 114, 0.14);
+      color: var(--ok);
+      border: 1px solid rgba(56, 193, 114, 0.4);
+    }
+    .mfa-off {
+      background: rgba(201, 178, 124, 0.14);
+      color: var(--accent-warm);
+      border: 1px solid rgba(201, 178, 124, 0.35);
+    }
     #admin-panel {
       display: none;
     }
@@ -190,7 +216,8 @@
       display: block;
     }
     .stats-box,
-    .branding-box {
+    .branding-box,
+    .security-box {
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -392,6 +419,10 @@
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
+    #recaptcha-login-container,
+    #recaptcha-enroll-container {
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
@@ -416,6 +447,19 @@
         <input id="admin-email" type="email" value="haidar.gyan721@gmail.com" placeholder="ئیمەیڵ" autocomplete="email" />
         <input id="admin-pass" type="password" placeholder="وشەی نهێنی" autocomplete="current-password" />
         <button id="login-btn" type="button">چوونەژوورەوە</button>
+
+        <div id="mfa-login-challenge" class="mfa-challenge-box" style="display: none;">
+          <h4>پشتڕاستکردنەوەی دوو هەنگاوی (2FA)</h4>
+          <p style="margin: 0 0 8px; font-size: 0.86rem; color: var(--muted);">
+            کۆدی 6 ژمارەیی کە بۆ ژمارە مۆبایلەکەت نێردراوە لێرە بنووسە:
+          </p>
+          <input id="mfa-login-code" type="text" inputmode="numeric" maxlength="6" placeholder="کۆدی 6 ژمارەیی (OTP)" />
+          <div class="btn-row">
+            <button id="verify-mfa-login-btn" type="button">پشتڕاستکردنەوە و چوونەژوورەوە</button>
+            <button id="cancel-mfa-login-btn" type="button" class="secondary-btn">هەڵوەشاندنەوە</button>
+          </div>
+        </div>
+        <div id="recaptcha-login-container"></div>
       </div>
 
       <div id="admin-panel">
@@ -425,6 +469,7 @@
           <button type="button" class="admin-tab-btn" data-tab="items">عەترەکان</button>
           <button type="button" class="admin-tab-btn" data-tab="reviews">کۆمێنتەکان</button>
           <button type="button" class="admin-tab-btn" data-tab="branding">ئایکۆنی وێبسایت</button>
+          <button type="button" class="admin-tab-btn" data-tab="security">سکیوریتی (2FA)</button>
         </div>
 
         <div id="admin-tab-stats" class="admin-section active">
@@ -549,6 +594,29 @@
           </div>
         </div>
 
+        <div id="admin-tab-security" class="admin-section">
+          <div class="security-box">
+            <h4>پاراستنی دوو هەنگاوی (Two-Factor Authentication — 2FA)</h4>
+            <span id="mfa-status-badge" class="mfa-status-pill mfa-off">2FA چالاک نەکراوە</span>
+            <p style="margin: 0 0 10px; font-size: 0.88rem; color: var(--muted);">
+              بە چالاککردنی 2FA، هەر جارێک بیکەیتەوە پاش وشەی نهێنی کۆدی SMS بۆ مۆبایلەکەت دێت. (بۆ عێراق بە شێوەی <code>+9647700000000</code> بنووسە).
+            </p>
+
+            <div id="enrolled-factors-list" style="margin-bottom: 12px; font-size: 0.88rem;"></div>
+
+            <div id="mfa-enroll-form">
+              <input id="mfa-phone-input" type="tel" dir="ltr" placeholder="+9647719993199" />
+              <button id="send-enroll-code-btn" type="button">ناردنی کۆدی چالاککردن بۆ مۆبایل</button>
+
+              <div id="mfa-enroll-verify-box" style="display: none; margin-top: 10px;">
+                <input id="mfa-enroll-code" type="text" inputmode="numeric" maxlength="6" placeholder="کۆدی 6 ژمارەیی بنووسە" />
+                <button id="confirm-enroll-btn" type="button">چالاککردنی 2FA</button>
+              </div>
+              <div id="recaptcha-enroll-container"></div>
+            </div>
+          </div>
+        </div>
+
         <div class="admin-actions">
           <button id="logout-btn" type="button" class="secondary-btn">چوونەدەرەوە</button>
         </div>
@@ -572,7 +640,12 @@
       getAuth,
       signInWithEmailAndPassword,
       signOut,
-      onAuthStateChanged
+      onAuthStateChanged,
+      getMultiFactorResolver,
+      multiFactor,
+      PhoneAuthProvider,
+      PhoneMultiFactorGenerator,
+      RecaptchaVerifier
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
     const DEFAULT_LOGO = "./valcon-logo.jpg";
@@ -600,6 +673,25 @@
     const formHeading = document.getElementById("form-heading");
     const adminListEl = document.getElementById("admin-perfumes-list");
     const adminReviewsListEl = document.getElementById("admin-reviews-list");
+
+    const mfaLoginChallenge = document.getElementById("mfa-login-challenge");
+    const mfaLoginCodeInput = document.getElementById("mfa-login-code");
+    const verifyMfaLoginBtn = document.getElementById("verify-mfa-login-btn");
+    const cancelMfaLoginBtn = document.getElementById("cancel-mfa-login-btn");
+
+    const mfaStatusBadge = document.getElementById("mfa-status-badge");
+    const enrolledFactorsList = document.getElementById("enrolled-factors-list");
+    const mfaPhoneInput = document.getElementById("mfa-phone-input");
+    const sendEnrollCodeBtn = document.getElementById("send-enroll-code-btn");
+    const mfaEnrollVerifyBox = document.getElementById("mfa-enroll-verify-box");
+    const mfaEnrollCodeInput = document.getElementById("mfa-enroll-code");
+    const confirmEnrollBtn = document.getElementById("confirm-enroll-btn");
+
+    let pendingMfaResolver = null;
+    let pendingMfaVerificationId = "";
+    let enrollVerificationId = "";
+    let loginRecaptcha = null;
+    let enrollRecaptcha = null;
 
     const nameInput = document.getElementById("p-name");
     const notesInput = document.getElementById("p-notes");
@@ -654,6 +746,162 @@
 
     document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab));
+    });
+
+    function getLoginRecaptcha() {
+      if (!loginRecaptcha) {
+        loginRecaptcha = new RecaptchaVerifier(auth, "recaptcha-login-container", {
+          size: "invisible"
+        });
+      }
+      return loginRecaptcha;
+    }
+
+    function getEnrollRecaptcha() {
+      if (!enrollRecaptcha) {
+        enrollRecaptcha = new RecaptchaVerifier(auth, "recaptcha-enroll-container", {
+          size: "invisible"
+        });
+      }
+      return enrollRecaptcha;
+    }
+
+    function renderMfaStatus(user) {
+      if (!user) return;
+      const enrolled = multiFactor(user).enrolledFactors || [];
+      if (enrolled.length > 0) {
+        mfaStatusBadge.className = "mfa-status-pill mfa-on";
+        mfaStatusBadge.textContent = "2FA چالاکە";
+        enrolledFactorsList.innerHTML = enrolled
+          .map((f) => {
+            const div = document.createElement("div");
+            div.className = "admin-item";
+            const info = document.createElement("div");
+            const st = document.createElement("strong");
+            st.textContent = f.displayName || f.phoneNumber || "مۆبایلی تۆمارکراو";
+            const sp = document.createElement("span");
+            sp.textContent = f.phoneNumber || "Phone MFA";
+            info.appendChild(st);
+            info.appendChild(sp);
+            const del = document.createElement("button");
+            del.type = "button";
+            del.className = "delete-btn";
+            del.textContent = "لادانی 2FA";
+            del.addEventListener("click", async () => {
+              if (!confirm("دڵنیایت دەتەوێت 2FA لەم مۆبایلە لابەریت؟")) return;
+              del.disabled = true;
+              try {
+                await multiFactor(user).unenroll(f);
+                renderMfaStatus(auth.currentUser);
+                alert("2FA لادرا");
+              } catch (err) {
+                alert("هەڵە لە لادانی 2FA: " + err.message);
+                del.disabled = false;
+              }
+            });
+            div.appendChild(info);
+            div.appendChild(del);
+            return div.outerHTML;
+          })
+          .join("");
+
+        // Re-bind delete listeners cleanly
+        enrolledFactorsList.querySelectorAll(".delete-btn").forEach((btn, idx) => {
+          const factor = enrolled[idx];
+          btn.addEventListener("click", async () => {
+            if (!confirm("دڵنیایت دەتەوێت 2FA لەم مۆبایلە لابەریت؟")) return;
+            btn.disabled = true;
+            try {
+              await multiFactor(user).unenroll(factor);
+              renderMfaStatus(auth.currentUser);
+              alert("2FA لادرا");
+            } catch (err) {
+              alert("هەڵە لە لادانی 2FA: " + err.message);
+              btn.disabled = false;
+            }
+          });
+        });
+      } else {
+        mfaStatusBadge.className = "mfa-status-pill mfa-off";
+        mfaStatusBadge.textContent = "2FA چالاک نەکراوە";
+        enrolledFactorsList.innerHTML = `<span style="color:var(--muted);">هیچ مۆبایلێک بۆ 2FA تۆمار نەکراوە.</span>`;
+      }
+    }
+
+    sendEnrollCodeBtn.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user) return alert("سەرەتا بچۆ ژوورەوە");
+      const phoneNumber = mfaPhoneInput.value.trim();
+      if (!phoneNumber.startsWith("+")) {
+        return alert("تکایە ژمارە مۆبایل بە کۆدی وڵات بنووسە (بۆ نموونە +9647719993199)");
+      }
+      sendEnrollCodeBtn.disabled = true;
+      try {
+        const session = await multiFactor(user).getSession();
+        const phoneProvider = new PhoneAuthProvider(auth);
+        enrollVerificationId = await phoneProvider.verifyPhoneNumber(
+          { phoneNumber, session },
+          getEnrollRecaptcha()
+        );
+        mfaEnrollVerifyBox.style.display = "block";
+        alert("کۆدی پشتڕاستکردنەوە نێردرا بۆ مۆبایلەکەت");
+      } catch (err) {
+        alert("هەڵە لە ناردنی کۆد: " + err.message);
+      } finally {
+        sendEnrollCodeBtn.disabled = false;
+      }
+    });
+
+    confirmEnrollBtn.addEventListener("click", async () => {
+      const user = auth.currentUser;
+      if (!user || !enrollVerificationId) return;
+      const code = mfaEnrollCodeInput.value.trim();
+      if (!code) return alert("کۆدی 6 ژمارەیی بنووسە");
+      confirmEnrollBtn.disabled = true;
+      try {
+        const cred = PhoneAuthProvider.credential(enrollVerificationId, code);
+        const multiFactorAssertion = PhoneMultiFactorGenerator.assertion(cred);
+        await multiFactor(user).enroll(multiFactorAssertion, "Admin Phone");
+        mfaEnrollCodeInput.value = "";
+        mfaPhoneInput.value = "";
+        mfaEnrollVerifyBox.style.display = "none";
+        enrollVerificationId = "";
+        renderMfaStatus(auth.currentUser);
+        alert("2FA بە سەرکەوتوویی چالاک کرا!");
+      } catch (err) {
+        alert("کۆد هەڵەیە یان کاتی بەسەرچووە: " + err.message);
+      } finally {
+        confirmEnrollBtn.disabled = false;
+      }
+    });
+
+    verifyMfaLoginBtn.addEventListener("click", async () => {
+      if (!pendingMfaResolver || !pendingMfaVerificationId) return;
+      const code = mfaLoginCodeInput.value.trim();
+      if (!code) return alert("کۆدی 6 ژمارەیی بنووسە");
+      verifyMfaLoginBtn.disabled = true;
+      try {
+        const cred = PhoneAuthProvider.credential(pendingMfaVerificationId, code);
+        const assertion = PhoneMultiFactorGenerator.assertion(cred);
+        await pendingMfaResolver.resolveSignIn(assertion);
+        pendingMfaResolver = null;
+        pendingMfaVerificationId = "";
+        mfaLoginCodeInput.value = "";
+        mfaLoginChallenge.style.display = "none";
+        document.getElementById("admin-pass").value = "";
+      } catch (err) {
+        alert("کۆدی 2FA هەڵەیە: " + err.message);
+      } finally {
+        verifyMfaLoginBtn.disabled = false;
+      }
+    });
+
+    cancelMfaLoginBtn.addEventListener("click", () => {
+      pendingMfaResolver = null;
+      pendingMfaVerificationId = "";
+      mfaLoginCodeInput.value = "";
+      mfaLoginChallenge.style.display = "none";
+      loginBtn.disabled = false;
     });
 
     longevityInput.addEventListener("input", () => {
@@ -1079,10 +1327,35 @@
       try {
         await signInWithEmailAndPassword(auth, email, pass);
         document.getElementById("admin-pass").value = "";
-      } catch (err) {
-        alert("هەڵە لە چوونەژوورەوە: " + err.message);
-      } finally {
         loginBtn.disabled = false;
+      } catch (err) {
+        if (err.code === "auth/multi-factor-auth-required") {
+          const resolver = getMultiFactorResolver(auth, err);
+          const phoneHint = resolver.hints.find(
+            (h) => h.factorId === PhoneMultiFactorGenerator.FACTOR_ID
+          );
+          if (!phoneHint) {
+            alert("هیچ هۆکارێکی 2FAـی مۆبایل نەدۆزرایەوە");
+            loginBtn.disabled = false;
+            return;
+          }
+          try {
+            const phoneProvider = new PhoneAuthProvider(auth);
+            pendingMfaResolver = resolver;
+            pendingMfaVerificationId = await phoneProvider.verifyPhoneNumber(
+              { multiFactorHint: phoneHint, session: resolver.session },
+              getLoginRecaptcha()
+            );
+            mfaLoginChallenge.style.display = "block";
+            alert("کۆدی 2FA بۆ مۆبایلەکەت نێردرا");
+          } catch (mfaErr) {
+            alert("هەڵە لە ناردنی کۆدی 2FA: " + mfaErr.message);
+            loginBtn.disabled = false;
+          }
+        } else {
+          alert("هەڵە لە چوونەژوورەوە: " + err.message);
+          loginBtn.disabled = false;
+        }
       }
     });
 
@@ -1102,8 +1375,10 @@
       isLoggedIn = Boolean(user);
       if (user) {
         loginBox.style.display = "none";
+        mfaLoginChallenge.style.display = "none";
         adminPanel.style.display = "block";
         switchAdminTab("stats");
+        renderMfaStatus(user);
         renderAdminList(latestItems);
         renderAdminReviews(latestReviews);
         renderStats(latestVisits, latestOrders);
