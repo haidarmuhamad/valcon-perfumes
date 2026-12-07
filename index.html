@@ -6,19 +6,18 @@
   <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
   <style>
     :root {
-      --bg: #050608;
-      --bg-elevated: #0c0e14;
-      --card: rgba(16, 19, 28, 0.78);
-      --text: #f7f5f0;
-      --muted: #a7a39b;
-      --gold: #dfb84c;
-      --gold-bright: #f5d77f;
-      --gold-soft: rgba(223, 184, 76, 0.15);
-      --gold-border: rgba(223, 184, 76, 0.36);
-      --border: rgba(255, 255, 255, 0.09);
-      --danger: #ef4444;
-      --whatsapp: #22c55e;
-      --whatsapp-hover: #16a34a;
+      --bg: #08090c;
+      --surface: #11131a;
+      --surface-2: #171a24;
+      --text: #f5f3ee;
+      --muted: #9e9a91;
+      --gold: #d4af4c;
+      --gold-light: #ebd07c;
+      --gold-tint: rgba(212, 175, 76, 0.12);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-gold: rgba(212, 175, 76, 0.35);
+      --danger: #e05252;
+      --wa: #25b85d;
     }
     * {
       box-sizing: border-box;
@@ -27,15 +26,13 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(223, 184, 76, 0.16), transparent 65%),
-        radial-gradient(circle at 85% 30%, rgba(120, 145, 210, 0.06), transparent 50%),
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 76, 0.09), transparent 45%),
         var(--bg);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
     }
     .topbar {
       display: flex;
@@ -43,15 +40,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 22px;
-      background: rgba(8, 10, 15, 0.78);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
+      padding: 12px 24px;
+      background: rgba(8, 9, 12, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 20;
+      font-size: 0.88rem;
     }
     .contact-bar {
       display: flex;
@@ -65,308 +61,250 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      transition: color 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.2s ease, background 0.2s ease;
     }
     .contact-bar a:hover {
-      color: var(--gold-bright);
-      background: var(--gold-soft);
-      border-color: var(--gold-border);
+      color: var(--gold-light);
+      background: var(--gold-tint);
     }
     .lang-switch {
       display: inline-flex;
-      gap: 6px;
+      gap: 4px;
+      background: var(--surface);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
     }
     .lang-btn {
       width: auto;
       margin: 0;
-      padding: 6px 13px;
-      font-size: 0.84rem;
-      border-radius: 9px;
-      background: var(--bg-elevated);
+      padding: 5px 11px;
+      font-size: 0.82rem;
+      border-radius: 6px;
+      background: transparent;
       color: var(--muted);
-      border: 1px solid var(--border);
+      border: none;
+      cursor: pointer;
     }
     .lang-btn.active {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050608;
-      border-color: transparent;
-      font-weight: 800;
+      background: var(--gold);
+      color: #08090c;
+      font-weight: 700;
     }
     header {
-      position: relative;
-      padding: 46px 18px 34px;
+      padding: 44px 20px 32px;
       text-align: center;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
+      border-bottom: 1px solid var(--line);
     }
-    header::before {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      top: -160px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: radial-gradient(circle, rgba(223, 184, 76, 0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .brand-badge {
-      position: relative;
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold-border);
-      background: radial-gradient(circle at 30% 25%, rgba(245, 215, 127, 0.22), rgba(12, 14, 20, 0.95) 72%);
-      box-shadow: 0 0 36px rgba(223, 184, 76, 0.18), inset 0 0 18px rgba(223, 184, 76, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold-bright);
-    }
-    .brand-kicker {
-      position: relative;
-      font-size: 0.78rem;
-      letter-spacing: 4.5px;
-      text-transform: uppercase;
+    .kicker {
+      font-size: 0.74rem;
+      letter-spacing: 4px;
       color: var(--gold);
-      margin-bottom: 5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
     }
     header h1 {
-      position: relative;
       margin: 0;
-      background: linear-gradient(180deg, #fff2c2 0%, var(--gold) 58%, #9e791c 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      letter-spacing: 3.5px;
-      font-size: clamp(1.75rem, 4.2vw, 2.45rem);
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
       font-weight: 800;
+      letter-spacing: 2.5px;
+      color: var(--text);
+    }
+    header h1 span {
+      color: var(--gold-light);
     }
     header p {
-      position: relative;
       margin: 10px auto 0;
-      max-width: 620px;
+      max-width: 580px;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 0.96rem;
     }
-    .controls-wrap {
-      position: relative;
-      max-width: 760px;
-      margin: 22px auto 0;
+    .controls {
+      max-width: 780px;
+      margin: 24px auto 0;
     }
     .search-input {
       width: 100%;
       margin: 0;
-      padding: 12px 18px;
-      border-radius: 999px;
-      background: rgba(14, 17, 25, 0.86);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
       color: var(--text);
-      font-size: 0.95rem;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      font-size: 0.94rem;
     }
     .search-input:focus {
       outline: none;
       border-color: var(--gold);
-      box-shadow: 0 0 0 4px var(--gold-soft);
     }
     .cat-pills {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      margin-top: 14px;
+      margin-top: 12px;
     }
     .cat-pill {
       width: auto;
       margin: 0;
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      background: rgba(14, 17, 25, 0.82);
+      padding: 6px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      background: var(--surface);
       color: var(--muted);
-      border: 1px solid var(--border);
-      transition: all 0.25s ease;
+      border: 1px solid var(--line);
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
     .cat-pill:hover {
-      border-color: var(--gold-border);
       color: var(--text);
+      border-color: rgba(255, 255, 255, 0.18);
     }
     .cat-pill.active {
-      background: var(--gold-soft);
-      color: var(--gold-bright);
-      border-color: var(--gold-border);
+      background: var(--gold-tint);
+      color: var(--gold-light);
+      border-color: var(--line-gold);
       font-weight: 700;
-      box-shadow: 0 0 18px rgba(223, 184, 76, 0.14);
     }
     main {
-      max-width: 1080px;
+      max-width: 1120px;
       width: 100%;
       margin: 32px auto;
-      padding: 0 18px;
+      padding: 0 20px;
       flex: 1;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 22px;
-      perspective: 1200px;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
     }
     .card {
-      position: relative;
-      background:
-        linear-gradient(155deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 38%, rgba(223, 184, 76, 0.04) 100%),
-        var(--card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+      transition: border-color 0.25s ease, transform 0.25s ease;
       cursor: pointer;
-      will-change: transform;
     }
     .card:hover {
-      border-color: var(--gold-border);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.58), 0 0 28px rgba(223, 184, 76, 0.12), inset 0 1px 0 rgba(245, 215, 127, 0.16);
+      border-color: var(--line-gold);
+      transform: translateY(-2px);
     }
     .card-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 11px;
+      margin-bottom: 10px;
     }
     .badge {
-      font-size: 0.75rem;
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(7, 9, 13, 0.72);
+      font-size: 0.74rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
       color: var(--muted);
     }
     .badge-gold {
-      color: var(--gold-bright);
-      border-color: var(--gold-border);
-      background: var(--gold-soft);
+      color: var(--gold-light);
+      border-color: var(--line-gold);
+      background: var(--gold-tint);
       font-weight: 700;
     }
     .badge-out {
       color: var(--danger);
-      border-color: rgba(239, 68, 68, 0.4);
-      background: rgba(239, 68, 68, 0.12);
-    }
-    .perfume-stage {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      margin-bottom: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: radial-gradient(circle at 50% 25%, rgba(223, 184, 76, 0.12), #07080c 78%);
-    }
-    .perfume-stage::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 52%, rgba(6, 8, 12, 0.76) 100%);
-      pointer-events: none;
+      border-color: rgba(224, 82, 82, 0.35);
+      background: rgba(224, 82, 82, 0.1);
     }
     .perfume-img {
       width: 100%;
-      height: 224px;
+      height: 220px;
       object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 12px;
       display: block;
-      transition: transform 0.55s ease;
-    }
-    .card:hover .perfume-img {
-      transform: scale(1.03);
+      background: var(--surface-2);
     }
     .img-placeholder {
       width: 100%;
-      height: 155px;
-      border-radius: 14px;
-      margin-bottom: 13px;
-      border: 1px dashed var(--gold-border);
-      background: radial-gradient(circle at 50% 40%, rgba(223, 184, 76, 0.1), #07080c);
+      height: 150px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      border: 1px dashed var(--line);
+      background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold-bright);
-      font-size: 0.88rem;
+      color: var(--gold-light);
+      font-size: 0.85rem;
       letter-spacing: 3px;
     }
     .card h3 {
       margin: 0 0 4px;
-      color: var(--gold-bright);
-      font-size: 1.18rem;
-      letter-spacing: 0.4px;
+      color: var(--text);
+      font-size: 1.12rem;
     }
     .rating-summary {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--gold);
-      margin-bottom: 7px;
+      margin-bottom: 6px;
     }
     .card p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       white-space: pre-line;
     }
     .occasion-line {
       margin-top: 8px;
-      font-size: 0.83rem;
-      color: var(--gold);
+      font-size: 0.82rem;
+      color: var(--gold-light);
     }
     .offer-line {
       margin-top: 8px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: #86efac;
-      background: rgba(34, 197, 94, 0.1);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-      padding: 5px 9px;
-      border-radius: 9px;
+      background: rgba(37, 184, 93, 0.08);
+      border: 1px solid rgba(37, 184, 93, 0.25);
+      padding: 5px 8px;
+      border-radius: 7px;
     }
     .perf-bars {
-      margin-top: 11px;
+      margin-top: 10px;
       font-size: 0.8rem;
       color: var(--muted);
     }
     .perf-bar-row {
-      margin-top: 6px;
+      margin-top: 5px;
     }
     .perf-bar-track {
-      height: 5px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 999px;
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: 99px;
       overflow: hidden;
-      margin-top: 4px;
+      margin-top: 3px;
     }
     .perf-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--gold), var(--gold-bright));
-      border-radius: 999px;
+      background: var(--gold);
     }
     .price-row {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-top: 13px;
+      margin-top: 12px;
     }
     .price {
       font-weight: 800;
-      color: var(--text);
-      font-size: 1.1rem;
+      color: var(--gold-light);
+      font-size: 1.06rem;
     }
     .old-price {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--muted);
       text-decoration: line-through;
     }
@@ -374,92 +312,88 @@
       display: block;
       text-align: center;
       text-decoration: none;
-      background: linear-gradient(135deg, #2bd469, var(--whatsapp));
-      color: #051109;
-      font-weight: 800;
-      padding: 10px 14px;
-      border-radius: 11px;
-      margin-top: 14px;
-      font-size: 0.95rem;
-      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.18);
-      transition: filter 0.25s ease, transform 0.25s ease;
+      background: var(--wa);
+      color: #06120a;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 9px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+      transition: filter 0.2s ease;
     }
     .order-btn:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
+      filter: brightness(1.08);
     }
     .reset-filter-btn {
       width: auto;
       margin-top: 12px;
-      padding: 8px 14px;
-      font-size: 0.86rem;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050608;
-      font-weight: 800;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #08090c;
+      font-weight: 700;
       border: none;
       cursor: pointer;
     }
     .info-section {
-      margin-top: 48px;
+      margin-top: 44px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
     }
     .info-box {
-      background: var(--card);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
     }
     .info-box h3 {
-      margin: 0 0 12px;
-      color: var(--gold-bright);
-      font-size: 1.14rem;
+      margin: 0 0 10px;
+      color: var(--gold-light);
+      font-size: 1.08rem;
     }
     .info-box p {
       color: var(--muted);
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       margin: 0;
     }
     .faq-item {
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: rgba(7, 9, 13, 0.68);
-      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
     }
     .faq-item + .faq-item {
-      margin-top: 10px;
+      margin-top: 8px;
     }
     .faq-q {
       display: block;
-      color: var(--gold);
+      color: var(--gold-light);
       font-weight: 700;
-      font-size: 0.93rem;
-      margin-bottom: 4px;
+      font-size: 0.9rem;
+      margin-bottom: 3px;
     }
     .faq-a {
       display: block;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     footer {
       text-align: center;
-      padding: 28px 18px;
-      margin-top: 48px;
-      border-top: 1px solid var(--border);
-      background: rgba(9, 11, 17, 0.9);
+      padding: 24px 18px;
+      margin-top: 44px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 18px;
-      margin-bottom: 10px;
+      gap: 16px;
+      margin-bottom: 8px;
     }
     .footer-links a {
       color: var(--text);
@@ -469,164 +403,143 @@
       gap: 6px;
     }
     .footer-links a:hover {
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
     #brand-footer {
-      color: var(--gold-bright);
+      color: var(--gold-light);
       font-weight: 700;
     }
     .overlay-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 7, 0.84);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 50;
-      opacity: 0;
-      transition: opacity 0.35s ease;
+      z-index: 40;
     }
     .overlay-modal.open {
       display: flex;
-      opacity: 1;
     }
     .modal-box {
-      position: relative;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(223, 184, 76, 0.14), transparent 55%),
-        linear-gradient(170deg, rgba(22, 26, 38, 0.96), rgba(10, 12, 18, 0.98));
-      border: 1px solid var(--gold-border);
-      border-radius: 20px;
-      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line-gold);
+      border-radius: 16px;
+      padding: 22px;
       width: 100%;
-      max-width: 540px;
+      max-width: 520px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75), 0 0 40px rgba(223, 184, 76, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transform: translateY(14px) scale(0.985);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .overlay-modal.open .modal-box {
-      transform: translateY(0) scale(1);
-    }
-    .detail-showcase {
-      position: relative;
-      border-radius: 15px;
-      overflow: hidden;
-      margin-bottom: 16px;
-      border: 1px solid rgba(223, 184, 76, 0.24);
-      background: radial-gradient(circle at 50% 30%, rgba(223, 184, 76, 0.16), #06070b 75%);
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.65);
     }
     .detail-img {
       width: 100%;
-      max-height: 290px;
+      max-height: 270px;
       object-fit: cover;
+      border-radius: 11px;
+      margin-bottom: 14px;
       display: block;
     }
     .pyramid-box {
-      margin-top: 13px;
-      background: rgba(6, 8, 13, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.89rem;
+      margin-top: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.88rem;
     }
     .pyramid-box div + div {
-      margin-top: 7px;
+      margin-top: 6px;
     }
     .pyramid-box strong {
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
     .similar-section {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
     }
     .similar-list {
       display: flex;
-      gap: 9px;
+      gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-top: 9px;
+      margin-top: 8px;
     }
     .similar-chip {
-      background: rgba(7, 9, 14, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
-      min-width: 138px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 8px 10px;
+      min-width: 132px;
       cursor: pointer;
-      font-size: 0.84rem;
-      transition: border-color 0.25s ease;
+      font-size: 0.82rem;
     }
     .similar-chip:hover {
-      border-color: var(--gold-border);
+      border-color: var(--line-gold);
     }
     .similar-chip strong {
       display: block;
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
     .reviews-section {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
     }
     .star-picker {
       display: inline-flex;
-      gap: 6px;
-      margin: 8px 0 6px;
+      gap: 5px;
+      margin: 6px 0;
     }
     .star-btn {
       width: auto;
       margin: 0;
-      padding: 5px 10px;
-      background: rgba(7, 9, 14, 0.85);
+      padding: 4px 9px;
+      background: var(--surface-2);
       color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      font-size: 1.08rem;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font-size: 1rem;
       cursor: pointer;
     }
     .star-btn.active {
-      color: var(--gold-bright);
-      border-color: var(--gold-border);
-      background: var(--gold-soft);
+      color: var(--gold-light);
+      border-color: var(--line-gold);
+      background: var(--gold-tint);
     }
     .review-card {
-      background: rgba(7, 9, 14, 0.72);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      margin-top: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
     }
     .review-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     .review-author {
       color: var(--text);
       font-weight: 700;
     }
     .review-stars {
-      color: var(--gold-bright);
+      color: var(--gold-light);
     }
     .review-comment {
-      margin: 5px 0 0;
+      margin: 4px 0 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       white-space: pre-line;
     }
     .modal-box h3,
     .modal-box h4 {
-      margin: 12px 0 8px;
-      color: var(--gold-bright);
+      margin: 10px 0 6px;
+      color: var(--gold-light);
     }
     .modal-box h3:first-child {
       margin-top: 0;
@@ -635,21 +548,21 @@
     textarea,
     button {
       width: 100%;
-      padding: 10px 13px;
+      padding: 10px 12px;
       margin-top: 10px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      font-size: 0.95rem;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      font-size: 0.94rem;
       font-family: inherit;
     }
     input,
     textarea {
-      background: rgba(7, 9, 14, 0.85);
+      background: var(--surface-2);
       color: var(--text);
     }
     textarea {
       resize: vertical;
-      min-height: 72px;
+      min-height: 68px;
     }
     input:focus,
     textarea:focus {
@@ -657,15 +570,11 @@
       border-color: var(--gold);
     }
     button {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050608;
-      font-weight: 800;
+      background: var(--gold);
+      color: #08090c;
+      font-weight: 700;
       border: none;
       cursor: pointer;
-      transition: filter 0.25s ease;
-    }
-    button:hover:not(:disabled) {
-      filter: brightness(1.06);
     }
     button:disabled {
       opacity: 0.6;
@@ -674,12 +583,8 @@
     .secondary-btn {
       background: transparent;
       color: var(--muted);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       font-weight: 600;
-    }
-    .secondary-btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--text);
     }
   </style>
 </head>
@@ -687,13 +592,13 @@
   <div class="topbar">
     <div class="contact-bar">
       <a href="tel:+9647719993199" dir="ltr">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
         </svg>
         <span>+964 771 999 3199</span>
       </a>
       <a href="https://www.tiktok.com/@valconperfumes" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
           <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.27 8.27 0 0 0 4.84 1.56V6.79a4.85 4.85 0 0 1-1.07-.1z"/>
         </svg>
         <span>@valconperfumes</span>
@@ -708,18 +613,11 @@
   </div>
 
   <header>
-    <div class="brand-badge" aria-hidden="true">
-      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-        <path d="M9 3h6v4H9z"/>
-        <path d="M7 7h10l1.5 3v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9L7 7z"/>
-        <circle cx="12" cy="15" r="2.4"/>
-      </svg>
-    </div>
-    <div class="brand-kicker">HAUTE PARFUMERIE</div>
-    <h1>VALCONPERFUMES</h1>
+    <div class="kicker">HAUTE PARFUMERIE</div>
+    <h1>VALCON<span>PERFUMES</span></h1>
     <p id="hero-subtitle">عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن</p>
 
-    <div class="controls-wrap">
+    <div class="controls">
       <input id="search-input" class="search-input" type="search" placeholder="گەڕان بەدوای ناو یان نۆتەی عەتر..." />
       <div id="cat-pills" class="cat-pills">
         <button type="button" class="cat-pill active" data-cat="all" id="cat-all">هەمووی</button>
@@ -759,7 +657,7 @@
   <footer>
     <div class="footer-links">
       <a href="https://www.tiktok.com/@valconperfumes" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
           <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.27 8.27 0 0 0 4.84 1.56V6.79a4.85 4.85 0 0 1-1.07-.1z"/>
         </svg>
         <span>TikTok: @valconperfumes</span>
@@ -774,12 +672,9 @@
     </div>
   </footer>
 
-  <!-- Spatial Detail Modal -->
   <div id="detail-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-    <div class="modal-box" id="detail-modal-box">
-      <div class="detail-showcase" id="detail-showcase" style="display: none;">
-        <img id="detail-img" class="detail-img" src="" alt="" />
-      </div>
+    <div class="modal-box">
+      <img id="detail-img" class="detail-img" src="" alt="" style="display: none;" />
       <h3 id="detail-title"></h3>
       <div id="detail-rating-summary" class="rating-summary"></div>
       <p id="detail-notes" style="color: var(--muted); white-space: pre-line; margin: 6px 0 0;"></p>
@@ -1055,8 +950,6 @@
     const searchInput = document.getElementById("search-input");
 
     const detailModal = document.getElementById("detail-modal");
-    const detailModalBox = document.getElementById("detail-modal-box");
-    const detailShowcase = document.getElementById("detail-showcase");
     const detailImg = document.getElementById("detail-img");
     const detailTitle = document.getElementById("detail-title");
     const detailRatingSummary = document.getElementById("detail-rating-summary");
@@ -1082,43 +975,12 @@
     let selectedStar = 5;
 
     function openOverlay(el) {
-      el.style.display = "flex";
-      requestAnimationFrame(() => el.classList.add("open"));
+      el.classList.add("open");
     }
 
     function closeOverlay(el) {
       el.classList.remove("open");
-      setTimeout(() => {
-        if (!el.classList.contains("open")) {
-          el.style.display = "none";
-        }
-      }, 350);
     }
-
-    function attachSpatialDepth(card) {
-      card.addEventListener("pointermove", (e) => {
-        if (e.pointerType !== "mouse") return;
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-3px)`;
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.transform = "";
-      });
-    }
-
-    detailModalBox.addEventListener("pointermove", (e) => {
-      if (e.pointerType !== "mouse") return;
-      const rect = detailModalBox.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      detailImg.style.transform = `translate3d(${x * -8}px, ${y * -8}px, 0) scale(1.03)`;
-    });
-
-    detailModalBox.addEventListener("pointerleave", () => {
-      detailImg.style.transform = "";
-    });
 
     function setStarPicker(val) {
       selectedStar = Math.min(5, Math.max(1, Number(val || 5)));
@@ -1256,14 +1118,13 @@
     function openDetailModal(item) {
       activeDetailItem = item;
       const t = translations[currentLang] || translations.ku;
-      detailImg.style.transform = "";
       if (isSafeImageSrc(item.image)) {
         detailImg.src = item.image;
         detailImg.alt = item.name || "VALCONPERFUMES";
-        detailShowcase.style.display = "block";
+        detailImg.style.display = "block";
       } else {
         detailImg.src = "";
-        detailShowcase.style.display = "none";
+        detailImg.style.display = "none";
       }
 
       detailTitle.textContent = item.name || "";
@@ -1456,7 +1317,6 @@
       filtered.forEach((d) => {
         const card = document.createElement("div");
         card.className = "card";
-        attachSpatialDepth(card);
 
         const topWrap = document.createElement("div");
 
@@ -1490,15 +1350,12 @@
         topWrap.appendChild(badgesDiv);
 
         if (isSafeImageSrc(d.image)) {
-          const stage = document.createElement("div");
-          stage.className = "perfume-stage";
           const img = document.createElement("img");
           img.className = "perfume-img";
           img.src = d.image;
           img.alt = d.name || "VALCONPERFUMES";
           img.loading = "lazy";
-          stage.appendChild(img);
-          topWrap.appendChild(stage);
+          topWrap.appendChild(img);
         } else {
           const ph = document.createElement("div");
           ph.className = "img-placeholder";
