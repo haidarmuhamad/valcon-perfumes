@@ -100,19 +100,32 @@
       text-align: center;
       border-bottom: 1px solid var(--line);
     }
-    .logo-icon-wrap {
-      width: 108px;
-      height: 108px;
+    .center-circle-box {
+      position: relative;
+      width: 118px;
+      height: 118px;
       margin: 0 auto 14px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(145deg, rgba(242, 244, 248, 0.65), rgba(201, 178, 124, 0.42), rgba(75, 80, 92, 0.5));
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 215, 221, 0.12);
+      background: linear-gradient(145deg, rgba(242, 244, 248, 0.68), rgba(201, 178, 124, 0.45), rgba(75, 80, 92, 0.55));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 215, 221, 0.14);
+      overflow: hidden;
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .logo-icon-wrap:hover {
+    .center-circle-box:hover {
       transform: scale(1.03);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 26px rgba(242, 244, 248, 0.18);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 26px rgba(242, 244, 248, 0.2);
+    }
+    .center-circle-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .logo-icon-img {
       width: 100%;
@@ -120,7 +133,29 @@
       object-fit: cover;
       border-radius: 50%;
       display: block;
+    }
+    .circle-falcons-label {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      padding: 5px 6px 7px;
+      background: linear-gradient(180deg, rgba(7, 8, 11, 0.15) 0%, rgba(7, 8, 11, 0.88) 65%, rgba(7, 8, 11, 0.96) 100%);
+      color: var(--silver-bright);
+      font-size: 0.86rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.2;
+      text-align: center;
+      pointer-events: none;
+    }
+    .center-circle-box.no-image .circle-falcons-label {
+      inset: 0;
+      padding: 0;
       background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
     }
     .kicker {
       font-size: 0.72rem;
@@ -790,14 +825,17 @@
   </div>
 
   <header>
-    <div class="logo-icon-wrap">
-      <img
-        id="hero-brand-icon"
-        class="logo-icon-img"
-        src="./valcon-logo.jpg"
-        alt="VALCONPERFUMES Icon"
-        onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;border-radius:50%;background:#181b22;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1.5px;color:#f2f4f8;font-size:0.85rem;&quot;>VALCON</div>';"
-      />
+    <div id="center-circle-box" class="center-circle-box">
+      <div class="center-circle-inner">
+        <img
+          id="hero-brand-icon"
+          class="logo-icon-img"
+          src=""
+          alt="فالکۆن"
+          style="display: none;"
+        />
+        <span id="circle-falcons-label" class="circle-falcons-label">فالکۆن</span>
+      </div>
     </div>
     <div class="kicker">FORGED IN DISTINCTION</div>
     <h1>VALCON<span>PERFUMES</span></h1>
@@ -845,7 +883,7 @@
       <img
         id="footer-brand-icon"
         src="./valcon-logo.jpg"
-        alt="VALCON"
+        alt="فالکۆن"
         onerror="this.style.display='none';"
       />
       <span>VALCONPERFUMES</span>
@@ -954,6 +992,7 @@
       ku: {
         dir: "rtl",
         langAttr: "ku",
+        circleLabel: "فالکۆن",
         subtitle: "عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن",
         searchPlaceholder: "گەڕان بەدوای ناو یان نۆتەی عەتر...",
         cats: {
@@ -1028,6 +1067,7 @@
       ar: {
         dir: "rtl",
         langAttr: "ar",
+        circleLabel: "فالکۆن",
         subtitle: "عطور أصلية مختارة للشخصية العصرية",
         searchPlaceholder: "ابحث عن اسم العطر أو النوتات...",
         cats: {
@@ -1102,6 +1142,7 @@
       en: {
         dir: "ltr",
         langAttr: "en",
+        circleLabel: "فالکۆن",
         subtitle: "Authentic & refined fragrances crafted for the modern presence",
         searchPlaceholder: "Search by fragrance name or notes...",
         cats: {
@@ -1185,7 +1226,9 @@
     const listEl = document.getElementById("perfumes-list");
     const searchInput = document.getElementById("search-input");
 
+    const centerCircleBox = document.getElementById("center-circle-box");
     const heroBrandIcon = document.getElementById("hero-brand-icon");
+    const circleFalconsLabel = document.getElementById("circle-falcons-label");
     const footerBrandIcon = document.getElementById("footer-brand-icon");
     const siteFaviconEl = document.getElementById("site-favicon");
 
@@ -1219,6 +1262,7 @@
     let latestReviews = [];
     let activeDetailItem = null;
     let selectedStar = 5;
+    let activeIconSrc = "";
 
     function isSafeImageSrc(src) {
       if (!src) return false;
@@ -1232,16 +1276,41 @@
       }
     }
 
-    function applyBrandIcon(src) {
-      const target = isSafeImageSrc(src) && src ? src : DEFAULT_ICON;
-      if (siteFaviconEl) siteFaviconEl.href = target;
-      if (heroBrandIcon) {
-        heroBrandIcon.src = target;
+    function setCenterCircleHasImage(hasImg) {
+      if (!centerCircleBox || !heroBrandIcon) return;
+      if (hasImg) {
+        centerCircleBox.classList.remove("no-image");
         heroBrandIcon.style.display = "block";
+      } else {
+        centerCircleBox.classList.add("no-image");
+        heroBrandIcon.style.display = "none";
       }
-      if (footerBrandIcon) {
-        footerBrandIcon.src = target;
-        footerBrandIcon.style.display = "block";
+    }
+
+    heroBrandIcon.addEventListener("load", () => {
+      setCenterCircleHasImage(true);
+    });
+
+    heroBrandIcon.addEventListener("error", () => {
+      setCenterCircleHasImage(false);
+    });
+
+    function applyBrandIcon(src) {
+      activeIconSrc = src || "";
+      if (isSafeImageSrc(activeIconSrc)) {
+        if (siteFaviconEl) siteFaviconEl.href = activeIconSrc;
+        heroBrandIcon.src = activeIconSrc;
+        if (footerBrandIcon) {
+          footerBrandIcon.src = activeIconSrc;
+          footerBrandIcon.style.display = "block";
+        }
+      } else {
+        if (siteFaviconEl) siteFaviconEl.href = DEFAULT_ICON;
+        heroBrandIcon.removeAttribute("src");
+        setCenterCircleHasImage(false);
+        if (footerBrandIcon) {
+          footerBrandIcon.src = DEFAULT_ICON;
+        }
       }
     }
 
@@ -1541,6 +1610,7 @@
         btn.classList.toggle("active", btn.dataset.lang === currentLang);
       });
 
+      circleFalconsLabel.textContent = t.circleLabel;
       document.getElementById("hero-subtitle").textContent = t.subtitle;
       searchInput.placeholder = t.searchPlaceholder;
       document.getElementById("cat-all").textContent = t.cats.all;
