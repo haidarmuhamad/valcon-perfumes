@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
+  <link id="site-favicon" rel="icon" href="./valcon-logo.jpg" />
   <style>
     :root {
       --bg: #07080b;
@@ -100,12 +101,12 @@
       border-bottom: 1px solid var(--line);
     }
     .logo-icon-wrap {
-      width: 104px;
-      height: 104px;
+      width: 108px;
+      height: 108px;
       margin: 0 auto 14px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(145deg, rgba(242, 244, 248, 0.55), rgba(201, 178, 124, 0.35), rgba(75, 80, 92, 0.45));
+      background: linear-gradient(145deg, rgba(242, 244, 248, 0.65), rgba(201, 178, 124, 0.42), rgba(75, 80, 92, 0.5));
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 215, 221, 0.12);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
@@ -272,9 +273,16 @@
       font-size: 1.12rem;
     }
     .rating-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 0.82rem;
       color: var(--accent-warm);
       margin-bottom: 6px;
+    }
+    .stars-inline {
+      color: var(--accent-warm);
+      letter-spacing: 1px;
     }
     .card p {
       margin: 0;
@@ -465,7 +473,7 @@
       border-radius: 16px;
       padding: 22px;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 90vh;
       overflow-y: auto;
     }
@@ -519,59 +527,192 @@
       display: block;
       color: var(--silver-bright);
     }
+
+    /* App Store + Facebook Standard Rating & Comments UI */
     .reviews-section {
-      margin-top: 16px;
-      padding-top: 12px;
+      margin-top: 18px;
+      padding-top: 14px;
       border-top: 1px solid var(--line);
+    }
+    .appstore-scorecard {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .score-big-col {
+      text-align: center;
+      min-width: 84px;
+    }
+    .score-number {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--silver-bright);
+    }
+    .score-outof {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .score-total-count {
+      font-size: 0.78rem;
+      color: var(--accent-warm);
+      margin-top: 4px;
+    }
+    .score-bars-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .dist-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .dist-label {
+      min-width: 28px;
+      text-align: center;
+    }
+    .dist-track {
+      flex: 1;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    .dist-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-warm), var(--silver-bright));
+      transition: width 0.25s ease;
+    }
+    .dist-count {
+      min-width: 22px;
+      text-align: end;
+    }
+    .composer-card {
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+    .picker-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .rating-mood-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-warm);
     }
     .star-picker {
       display: inline-flex;
-      gap: 5px;
-      margin: 6px 0;
+      gap: 6px;
+      margin: 4px 0 8px;
     }
     .star-btn {
       width: auto;
       margin: 0;
-      padding: 4px 9px;
-      background: var(--surface-2);
+      padding: 6px 11px;
+      background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--line);
-      border-radius: 7px;
-      font-size: 1rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
     .star-btn.active {
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       border-color: var(--line-silver);
       background: var(--accent-tint);
+      transform: translateY(-1px);
     }
-    .review-card {
+    .fb-comment-card {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
     }
-    .review-top {
+    .fb-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #272c38, #14171f);
+      border: 1px solid var(--line-silver);
+      color: var(--silver-bright);
+      font-weight: 800;
+      font-size: 0.9rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .fb-comment-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .fb-comment-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .fb-author-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .review-author {
       color: var(--text);
       font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .verified-pill {
+      font-size: 0.7rem;
+      color: var(--silver-bright);
+      background: var(--accent-tint);
+      border: 1px solid var(--line-silver);
+      padding: 1px 6px;
+      border-radius: 99px;
+    }
+    .fb-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
     .review-stars {
-      color: var(--silver-bright);
+      color: var(--accent-warm);
+      font-size: 0.84rem;
+      letter-spacing: 1px;
     }
     .review-comment {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.86rem;
+      margin: 6px 0 0;
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.55;
       white-space: pre-line;
     }
+
     .modal-box h3,
     .modal-box h4 {
       margin: 10px 0 6px;
@@ -593,7 +734,7 @@
     }
     input,
     textarea {
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
     }
     textarea {
@@ -651,9 +792,10 @@
   <header>
     <div class="logo-icon-wrap">
       <img
+        id="hero-brand-icon"
         class="logo-icon-img"
         src="./valcon-logo.jpg"
-        alt="VALCONPERFUMES Logo"
+        alt="VALCONPERFUMES Icon"
         onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;border-radius:50%;background:#181b22;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1.5px;color:#f2f4f8;font-size:0.85rem;&quot;>VALCON</div>';"
       />
     </div>
@@ -701,6 +843,7 @@
   <footer>
     <div class="footer-brand">
       <img
+        id="footer-brand-icon"
         src="./valcon-logo.jpg"
         alt="VALCON"
         onerror="this.style.display='none';"
@@ -750,17 +893,32 @@
       <div id="reviews-section" class="reviews-section">
         <h4 id="reviews-heading" style="margin: 0;">هەڵسەنگاندن و ڕای بەکارهێنەران</h4>
 
-        <div id="star-picker" class="star-picker" role="group" aria-label="Star rating">
-          <button type="button" class="star-btn active" data-star="1">★</button>
-          <button type="button" class="star-btn active" data-star="2">★</button>
-          <button type="button" class="star-btn active" data-star="3">★</button>
-          <button type="button" class="star-btn active" data-star="4">★</button>
-          <button type="button" class="star-btn active" data-star="5">★</button>
+        <div class="appstore-scorecard">
+          <div class="score-big-col">
+            <div id="score-avg-num" class="score-number">—</div>
+            <div id="score-out-of" class="score-outof">لە 5.0</div>
+            <div id="score-total-text" class="score-total-count">0 هەڵسەنگاندن</div>
+          </div>
+          <div id="score-distribution" class="score-bars-col"></div>
         </div>
 
-        <input id="rev-author" type="text" placeholder="ناوەکەت (ئارەزوویی)" />
-        <textarea id="rev-comment" placeholder="ڕای خۆت لەسەر بۆن، مانەوە و ئەزموونت بنووسە..."></textarea>
-        <button id="submit-review-btn" type="button">ناردنی هەڵسەنگاندن</button>
+        <div class="composer-card">
+          <div class="picker-header">
+            <span id="picker-prompt" style="font-size: 0.84rem; color: var(--muted);">هەڵسەنگاندنت دیاری بکە:</span>
+            <span id="rating-mood-text" class="rating-mood-label">نایاب</span>
+          </div>
+          <div id="star-picker" class="star-picker" role="group" aria-label="Star rating">
+            <button type="button" class="star-btn active" data-star="1">★</button>
+            <button type="button" class="star-btn active" data-star="2">★</button>
+            <button type="button" class="star-btn active" data-star="3">★</button>
+            <button type="button" class="star-btn active" data-star="4">★</button>
+            <button type="button" class="star-btn active" data-star="5">★</button>
+          </div>
+
+          <input id="rev-author" type="text" placeholder="ناوەکەت (ئارەزوویی)" />
+          <textarea id="rev-comment" placeholder="ڕای خۆت لەسەر بۆن، مانەوە و ئەزموونت بنووسە..."></textarea>
+          <button id="submit-review-btn" type="button">ناردنی هەڵسەنگاندن</button>
+        </div>
 
         <div id="reviews-list"></div>
       </div>
@@ -775,10 +933,12 @@
       getFirestore,
       collection,
       addDoc,
-      onSnapshot
+      onSnapshot,
+      doc
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const WHATSAPP_NUMBER = "9647719993199";
+    const DEFAULT_ICON = "./valcon-logo.jpg";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
@@ -817,6 +977,14 @@
         sizeLabel: "قەبارە",
         similarHeading: "عەتری هاوشێوە",
         reviewsHeading: "هەڵسەنگاندن و ڕای بەکارهێنەران",
+        outOfFive: "لە 5.0",
+        pickerPrompt: "هەڵسەنگاندنت دیاری بکە:",
+        moods: { 1: "لاواز", 2: "مامناوەند", 3: "باش", 4: "زۆر باش", 5: "نایاب" },
+        verifiedReviewer: "کڕیار",
+        justNow: "ئێستا",
+        minutesAgo: "خولەک لەمەوپێش",
+        hoursAgo: "کاتژمێر لەمەوپێش",
+        daysAgo: "ڕۆژ لەمەوپێش",
         noReviews: "هێشتا هیچ ڕایەک بۆ ئەم عەترە تۆمار نەکراوە. یەکەم کەس بە کە ڕای خۆت دەڵێیت.",
         anonymousName: "کڕیارێک",
         reviewCountWord: "هەڵسەنگاندن",
@@ -883,6 +1051,14 @@
         sizeLabel: "الحجم",
         similarHeading: "عطور مشابهة",
         reviewsHeading: "التقييمات وآراء المستخدمين",
+        outOfFive: "من 5.0",
+        pickerPrompt: "اختر تقييمك:",
+        moods: { 1: "ضعيف", 2: "مقبول", 3: "جيد", 4: "جيد جداً", 5: "ممتاز" },
+        verifiedReviewer: "عميل",
+        justNow: "الآن",
+        minutesAgo: "دقيقة مضت",
+        hoursAgo: "ساعة مضت",
+        daysAgo: "يوم مضى",
         noReviews: "لا توجد تقييمات لهذا العطر بعد. كن أول من يشارك رأيه.",
         anonymousName: "عميل",
         reviewCountWord: "تقييم",
@@ -949,6 +1125,14 @@
         sizeLabel: "Size",
         similarHeading: "Similar Fragrances",
         reviewsHeading: "Ratings & User Reviews",
+        outOfFive: "out of 5.0",
+        pickerPrompt: "Tap to rate:",
+        moods: { 1: "Poor", 2: "Fair", 3: "Good", 4: "Very Good", 5: "Excellent" },
+        verifiedReviewer: "Reviewer",
+        justNow: "Just now",
+        minutesAgo: "m ago",
+        hoursAgo: "h ago",
+        daysAgo: "d ago",
         noReviews: "No reviews for this fragrance yet. Be the first to share your impression.",
         anonymousName: "Customer",
         reviewCountWord: "reviews",
@@ -1001,6 +1185,10 @@
     const listEl = document.getElementById("perfumes-list");
     const searchInput = document.getElementById("search-input");
 
+    const heroBrandIcon = document.getElementById("hero-brand-icon");
+    const footerBrandIcon = document.getElementById("footer-brand-icon");
+    const siteFaviconEl = document.getElementById("site-favicon");
+
     const detailModal = document.getElementById("detail-modal");
     const detailImg = document.getElementById("detail-img");
     const detailTitle = document.getElementById("detail-title");
@@ -1016,6 +1204,12 @@
     const similarSection = document.getElementById("similar-section");
     const similarList = document.getElementById("similar-list");
 
+    const scoreAvgNum = document.getElementById("score-avg-num");
+    const scoreOutOf = document.getElementById("score-out-of");
+    const scoreTotalText = document.getElementById("score-total-text");
+    const scoreDistributionEl = document.getElementById("score-distribution");
+    const ratingMoodText = document.getElementById("rating-mood-text");
+
     const revAuthorInput = document.getElementById("rev-author");
     const revCommentInput = document.getElementById("rev-comment");
     const submitReviewBtn = document.getElementById("submit-review-btn");
@@ -1026,6 +1220,31 @@
     let activeDetailItem = null;
     let selectedStar = 5;
 
+    function isSafeImageSrc(src) {
+      if (!src) return false;
+      if (src.startsWith("data:image/")) return true;
+      if (src.startsWith("./") || src.startsWith("/")) return true;
+      try {
+        const parsed = new URL(src);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function applyBrandIcon(src) {
+      const target = isSafeImageSrc(src) && src ? src : DEFAULT_ICON;
+      if (siteFaviconEl) siteFaviconEl.href = target;
+      if (heroBrandIcon) {
+        heroBrandIcon.src = target;
+        heroBrandIcon.style.display = "block";
+      }
+      if (footerBrandIcon) {
+        footerBrandIcon.src = target;
+        footerBrandIcon.style.display = "block";
+      }
+    }
+
     function openOverlay(el) {
       el.classList.add("open");
     }
@@ -1034,11 +1253,17 @@
       el.classList.remove("open");
     }
 
+    function updateMoodLabel() {
+      const t = translations[currentLang] || translations.ku;
+      ratingMoodText.textContent = t.moods[selectedStar] || t.moods[5];
+    }
+
     function setStarPicker(val) {
       selectedStar = Math.min(5, Math.max(1, Number(val || 5)));
       document.querySelectorAll(".star-btn").forEach((btn) => {
         btn.classList.toggle("active", Number(btn.dataset.star) <= selectedStar);
       });
+      updateMoodLabel();
     }
 
     document.querySelectorAll(".star-btn").forEach((btn) => {
@@ -1054,15 +1279,18 @@
         .replace(/'/g, "&#39;");
     }
 
-    function isSafeImageSrc(src) {
-      if (!src) return false;
-      if (src.startsWith("data:image/")) return true;
-      try {
-        const parsed = new URL(src);
-        return parsed.protocol === "https:" || parsed.protocol === "http:";
-      } catch {
-        return false;
-      }
+    function formatRelativeTime(createdAt) {
+      const t = translations[currentLang] || translations.ku;
+      const ts = Number(createdAt || 0);
+      if (!ts) return "";
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return t.justNow;
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return currentLang === "en" ? `${diffMin}${t.minutesAgo}` : `${diffMin} ${t.minutesAgo}`;
+      const diffHr = Math.floor(diffMin / 60);
+      if (diffHr < 24) return currentLang === "en" ? `${diffHr}${t.hoursAgo}` : `${diffHr} ${t.hoursAgo}`;
+      const diffDay = Math.floor(diffHr / 24);
+      return currentLang === "en" ? `${diffDay}${t.daysAgo}` : `${diffDay} ${t.daysAgo}`;
     }
 
     function getPerfumeReviews(perfumeId) {
@@ -1074,9 +1302,15 @@
 
     function getRatingInfo(perfumeId) {
       const revs = getPerfumeReviews(perfumeId);
-      if (!revs.length) return { avg: 0, count: 0 };
-      const sum = revs.reduce((acc, r) => acc + Math.min(5, Math.max(1, Number(r.rating || 5))), 0);
-      return { avg: Number((sum / revs.length).toFixed(1)), count: revs.length };
+      const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+      if (!revs.length) return { avg: 0, count: 0, counts };
+      let sum = 0;
+      revs.forEach((r) => {
+        const val = Math.min(5, Math.max(1, Number(r.rating || 5)));
+        sum += val;
+        counts[val] = (counts[val] || 0) + 1;
+      });
+      return { avg: Number((sum / revs.length).toFixed(1)), count: revs.length, counts };
     }
 
     function renderDetailReviews(perfumeId) {
@@ -1085,13 +1319,34 @@
       const revs = getPerfumeReviews(perfumeId);
 
       if (!info.count) {
-        detailRatingSummary.textContent = `★ ${t.noRatingYet}`;
+        detailRatingSummary.innerHTML = `<span class="stars-inline">☆☆☆☆☆</span> <span>${escapeHtml(t.noRatingYet)}</span>`;
+        scoreAvgNum.textContent = "—";
+        scoreTotalText.textContent = `0 ${t.reviewCountWord}`;
       } else {
-        detailRatingSummary.textContent = `★ ${info.avg} / 5 (${info.count} ${t.reviewCountWord})`;
+        const rounded = Math.round(info.avg);
+        const starsStr = "★".repeat(rounded) + "☆".repeat(5 - rounded);
+        detailRatingSummary.innerHTML = `<span class="stars-inline">${starsStr}</span> <strong>${info.avg}</strong> <span>(${info.count} ${t.reviewCountWord})</span>`;
+        scoreAvgNum.textContent = info.avg.toFixed(1);
+        scoreTotalText.textContent = `${info.count} ${t.reviewCountWord}`;
       }
+      scoreOutOf.textContent = t.outOfFive;
+
+      scoreDistributionEl.innerHTML = [5, 4, 3, 2, 1]
+        .map((starNum) => {
+          const c = info.counts[starNum] || 0;
+          const pct = info.count ? Math.round((c / info.count) * 100) : 0;
+          return `
+            <div class="dist-row">
+              <span class="dist-label">${starNum} ★</span>
+              <div class="dist-track"><div class="dist-fill" style="width:${pct}%"></div></div>
+              <span class="dist-count">${c}</span>
+            </div>
+          `;
+        })
+        .join("");
 
       if (!revs.length) {
-        reviewsListEl.innerHTML = `<p class="review-comment" style="margin-top:10px;">${escapeHtml(t.noReviews)}</p>`;
+        reviewsListEl.innerHTML = `<p class="review-comment" style="color:var(--muted); margin-top:12px;">${escapeHtml(t.noReviews)}</p>`;
         return;
       }
 
@@ -1100,13 +1355,24 @@
           const stars = Math.min(5, Math.max(1, Number(r.rating || 5)));
           const starText = "★".repeat(stars) + "☆".repeat(5 - stars);
           const author = r.author?.trim() ? r.author.trim() : t.anonymousName;
+          const initial = Array.from(author)[0]?.toUpperCase() || "V";
+          const relTime = formatRelativeTime(r.createdAt);
           return `
-            <div class="review-card">
-              <div class="review-top">
-                <span class="review-author">${escapeHtml(author)}</span>
-                <span class="review-stars">${escapeHtml(starText)}</span>
+            <div class="fb-comment-card">
+              <div class="fb-avatar">${escapeHtml(initial)}</div>
+              <div class="fb-comment-body">
+                <div class="fb-comment-head">
+                  <div class="fb-author-wrap">
+                    <span class="review-author">${escapeHtml(author)}</span>
+                    <span class="verified-pill">${escapeHtml(t.verifiedReviewer)}</span>
+                  </div>
+                  <div class="fb-meta-right">
+                    <span class="review-stars">${escapeHtml(starText)}</span>
+                    ${relTime ? `<span>• ${escapeHtml(relTime)}</span>` : ""}
+                  </div>
+                </div>
+                <p class="review-comment">${escapeHtml(r.comment || "")}</p>
               </div>
-              <p class="review-comment">${escapeHtml(r.comment || "")}</p>
             </div>
           `;
         })
@@ -1230,6 +1496,7 @@
       }
 
       document.getElementById("reviews-heading").textContent = t.reviewsHeading;
+      document.getElementById("picker-prompt").textContent = t.pickerPrompt;
       revAuthorInput.placeholder = t.authorPlaceholder;
       revCommentInput.placeholder = t.commentPlaceholder;
       submitReviewBtn.textContent = t.submitReviewBtn;
@@ -1298,6 +1565,7 @@
         )
         .join("");
       document.getElementById("copyright-text").textContent = t.copyright;
+      updateMoodLabel();
 
       renderStorefront(latestItems);
       if (activeDetailItem && detailModal.classList.contains("open")) {
@@ -1421,9 +1689,13 @@
         const ratingInfo = getRatingInfo(d.id);
         const ratingDiv = document.createElement("div");
         ratingDiv.className = "rating-summary";
-        ratingDiv.textContent = ratingInfo.count
-          ? `★ ${ratingInfo.avg} / 5 (${ratingInfo.count} ${t.reviewCountWord})`
-          : `★ ${t.noRatingYet}`;
+        if (ratingInfo.count) {
+          const rounded = Math.round(ratingInfo.avg);
+          const starsStr = "★".repeat(rounded) + "☆".repeat(5 - rounded);
+          ratingDiv.innerHTML = `<span class="stars-inline">${starsStr}</span> <strong>${ratingInfo.avg}</strong> <span>(${ratingInfo.count} ${escapeHtml(t.reviewCountWord)})</span>`;
+        } else {
+          ratingDiv.innerHTML = `<span class="stars-inline">☆☆☆☆☆</span> <span>${escapeHtml(t.noRatingYet)}</span>`;
+        }
 
         const p = document.createElement("p");
         p.textContent = d.notes || "";
@@ -1510,6 +1782,20 @@
 
     recordVisitOncePerSession();
     applyLanguage("ku");
+
+    onSnapshot(
+      doc(db, "settings", "branding"),
+      (snap) => {
+        if (snap.exists() && snap.data()?.faviconData && isSafeImageSrc(snap.data().faviconData)) {
+          applyBrandIcon(snap.data().faviconData);
+        } else {
+          applyBrandIcon(DEFAULT_ICON);
+        }
+      },
+      (err) => {
+        console.warn("Firestore branding listener:", err);
+      }
+    );
 
     onSnapshot(
       collection(db, "perfumes"),
