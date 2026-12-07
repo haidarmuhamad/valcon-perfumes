@@ -178,11 +178,6 @@
       color: var(--ok);
       border: 1px solid rgba(56, 193, 114, 0.4);
     }
-    .mfa-off {
-      background: rgba(201, 178, 124, 0.14);
-      color: var(--accent-warm);
-      border: 1px solid rgba(201, 178, 124, 0.35);
-    }
     #admin-panel {
       display: none;
     }
@@ -442,16 +437,16 @@
         <h3>چوونەژوورەوەی ئەدمین</h3>
         <input id="admin-email" type="email" value="haidar.gyan721@gmail.com" placeholder="ئیمەیڵ" autocomplete="email" />
         <input id="admin-pass" type="password" placeholder="وشەی نهێنی" autocomplete="current-password" />
-        <button id="login-btn" type="button">چوونەژوورەوە</button>
+        <button id="login-btn" type="button">چوونەژوورەوە و ناردنی کۆد</button>
 
         <div id="otp-challenge-box" class="otp-box" style="display: none;">
           <h4>پشتڕاستکردنەوەی دوو هەنگاوی (2FA)</h4>
-          <p id="otp-desc-text" style="margin: 0 0 8px; font-size: 0.86rem; color: var(--muted);">
-            کۆدی 6 ژمارەیی بۆ ئیمەیڵەکەت نێردرا. کۆدەکە بنووسە (5 خولەک کارایە):
+          <p style="margin: 0 0 8px; font-size: 0.86rem; color: var(--muted);">
+            کۆدی 6 ژمارەیی بۆ جیمەیڵەکەت نێردرا. کۆدەکە بنووسە تا بچیتە ناو ئەدمین (5 خولەک کارایە):
           </p>
           <input id="otp-code-input" type="text" inputmode="numeric" maxlength="6" placeholder="کۆدی 6 ژمارەیی" />
           <div class="btn-row">
-            <button id="verify-otp-btn" type="button">پشتڕاستکردنەوە</button>
+            <button id="verify-otp-btn" type="button">پشتڕاستکردنەوە و چوونەژوورەوە</button>
             <button id="cancel-otp-btn" type="button" class="secondary-btn">هەڵوەشاندنەوە</button>
           </div>
         </div>
@@ -591,17 +586,11 @@
 
         <div id="admin-tab-security" class="admin-section">
           <div class="security-box">
-            <h4>پاراستنی دوو هەنگاوی (2FA لە ڕێگەی ئیمەیڵ)</h4>
-            <span id="mfa-status-badge" class="mfa-status-pill mfa-off">2FA چالاک نەکراوە</span>
-            <p style="margin: 0 0 10px; font-size: 0.88rem; color: var(--muted);">
-              کاتێک چالاک بێت، هەر جارێک بیکەیتەوە پاش وشەی نهێنی کۆدێکی 6 ژمارەیی بۆ ئیمەیڵەکەت دەنێردرێت.
+            <h4>بارودۆخی 2FAـی جیمەیڵ</h4>
+            <span class="mfa-status-pill mfa-on">2FA بە شێوەی هەمیشەیی چالاکە</span>
+            <p style="margin: 8px 0 0; font-size: 0.88rem; color: var(--muted);">
+              هەر جارێک بیکەیتەوە، کۆدی 6 ژمارەیی بۆ جیمەیڵی <strong>haidar.gyan721@gmail.com</strong> دەنێردرێت و بەبێ داخڵکردنی کۆدەکە ناچێتە ژوورەوە.
             </p>
-
-            <input id="mfa-target-email" type="email" value="haidar.gyan721@gmail.com" placeholder="ئیمەیڵی وەرگرتنی کۆد" />
-            <div class="btn-row">
-              <button id="enable-email-2fa-btn" type="button">چالاککردنی 2FAـی ئیمەیڵ</button>
-              <button id="disable-email-2fa-btn" type="button" class="secondary-btn">ناچالاککردن</button>
-            </div>
           </div>
         </div>
 
@@ -632,11 +621,12 @@
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
 
     const DEFAULT_LOGO = "./valcon-logo.jpg";
+    const OTP_SESSION_KEY = "valcon_2fa_verified_uid";
 
-    // ڕێکخستنی EmailJS (لە emailjs.com بە خۆڕایی دروستی بکە)
-    const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
-    const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-    const EMAILJS_PUBLIC_KEY = "YOUR_PUBLIC_KEY";
+    // کلیلەکانی EmailJS جێگیر کراون
+    const EMAILJS_SERVICE_ID = "service_jmine4s";
+    const EMAILJS_TEMPLATE_ID = "template_v8k4ntj";
+    const EMAILJS_PUBLIC_KEY = "j7NuxnGijE6NguX7E";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
@@ -667,14 +657,9 @@
     const verifyOtpBtn = document.getElementById("verify-otp-btn");
     const cancelOtpBtn = document.getElementById("cancel-otp-btn");
 
-    const mfaStatusBadge = document.getElementById("mfa-status-badge");
-    const mfaTargetEmailInput = document.getElementById("mfa-target-email");
-    const enableEmail2faBtn = document.getElementById("enable-email-2fa-btn");
-    const disableEmail2faBtn = document.getElementById("disable-email-2fa-btn");
-
     let pendingOtpCode = "";
     let pendingOtpExpires = 0;
-    let email2faConfig = { enabled: false, email: "haidar.gyan721@gmail.com" };
+    let otpVerifiedForCurrentSession = false;
 
     const nameInput = document.getElementById("p-name");
     const notesInput = document.getElementById("p-notes");
@@ -731,32 +716,11 @@
       btn.addEventListener("click", () => switchAdminTab(btn.dataset.tab));
     });
 
-    function renderEmail2faUi() {
-      if (email2faConfig.enabled) {
-        mfaStatusBadge.className = "mfa-status-pill mfa-on";
-        mfaStatusBadge.textContent = `2FA چالاکە (${email2faConfig.email})`;
-      } else {
-        mfaStatusBadge.className = "mfa-status-pill mfa-off";
-        mfaStatusBadge.textContent = "2FA چالاک نەکراوە";
-      }
-      if (email2faConfig.email) {
-        mfaTargetEmailInput.value = email2faConfig.email;
-      }
-    }
-
     function generateSixDigitCode() {
       return String(Math.floor(100000 + Math.random() * 900000));
     }
 
     async function sendOtpToEmail(targetEmail, code) {
-      if (
-        EMAILJS_SERVICE_ID.startsWith("YOUR_") ||
-        EMAILJS_TEMPLATE_ID.startsWith("YOUR_") ||
-        EMAILJS_PUBLIC_KEY.startsWith("YOUR_")
-      ) {
-        throw new Error("کلیلەکانی EmailJS هێشتا لە کۆدەکەدا دانەنراون");
-      }
-
       const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -774,57 +738,22 @@
 
       if (!res.ok) {
         const errText = await res.text();
-        throw new Error(errText || "نەتوانرا ئیمەیڵەکە بنێردرێت");
+        throw new Error(errText || "نەتوانرا کۆدەکە بنێردرێت بۆ جیمەیڵ");
       }
     }
 
-    enableEmail2faBtn.addEventListener("click", async () => {
-      if (!auth.currentUser) return alert("سەرەتا بچۆ ژوورەوە");
-      const targetEmail = mfaTargetEmailInput.value.trim();
-      if (!targetEmail) return alert("ئیمەیڵ بنووسە");
-
-      enableEmail2faBtn.disabled = true;
-      try {
-        await setDoc(
-          doc(db, "settings", "security"),
-          {
-            email2faEnabled: true,
-            email2faTarget: targetEmail,
-            updatedAt: Date.now()
-          },
-          { merge: true }
-        );
-        email2faConfig = { enabled: true, email: targetEmail };
-        renderEmail2faUi();
-        alert("2FAـی ئیمەیڵ بە سەرکەوتوویی چالاک کرا!");
-      } catch (err) {
-        alert("هەڵە لە چالاککردن: " + err.message);
-      } finally {
-        enableEmail2faBtn.disabled = false;
-      }
-    });
-
-    disableEmail2faBtn.addEventListener("click", async () => {
-      if (!auth.currentUser) return alert("سەرەتا بچۆ ژوورەوە");
-      disableEmail2faBtn.disabled = true;
-      try {
-        await setDoc(
-          doc(db, "settings", "security"),
-          {
-            email2faEnabled: false,
-            updatedAt: Date.now()
-          },
-          { merge: true }
-        );
-        email2faConfig.enabled = false;
-        renderEmail2faUi();
-        alert("2FA ناچالاک کرا");
-      } catch (err) {
-        alert("هەڵە لە ناچالاککردن: " + err.message);
-      } finally {
-        disableEmail2faBtn.disabled = false;
-      }
-    });
+    function unlockAdminPanelForUser(user) {
+      otpVerifiedForCurrentSession = true;
+      sessionStorage.setItem(OTP_SESSION_KEY, user.uid);
+      isLoggedIn = true;
+      loginBox.style.display = "none";
+      otpChallengeBox.style.display = "none";
+      adminPanel.style.display = "block";
+      switchAdminTab("stats");
+      renderAdminList(latestItems);
+      renderAdminReviews(latestReviews);
+      renderStats(latestVisits, latestOrders);
+    }
 
     loginBtn.addEventListener("click", async () => {
       const email = document.getElementById("admin-email").value.trim();
@@ -835,20 +764,23 @@
 
       loginBtn.disabled = true;
       try {
-        await signInWithEmailAndPassword(auth, email, pass);
-        document.getElementById("admin-pass").value = "";
+        const code = generateSixDigitCode();
+        await sendOtpToEmail(email, code);
 
-        if (email2faConfig.enabled) {
-          const code = generateSixDigitCode();
-          pendingOtpCode = code;
-          pendingOtpExpires = Date.now() + 5 * 60 * 1000;
-          await sendOtpToEmail(email2faConfig.email || email, code);
-          adminPanel.style.display = "none";
-          otpChallengeBox.style.display = "block";
-          alert("کۆدی 6 ژمارەیی بۆ ئیمەیڵەکەت نێردرا");
-        }
+        const cred = await signInWithEmailAndPassword(auth, email, pass);
+        sessionStorage.removeItem(OTP_SESSION_KEY);
+        otpVerifiedForCurrentSession = false;
+        isLoggedIn = false;
+        pendingOtpCode = code;
+        pendingOtpExpires = Date.now() + 5 * 60 * 1000;
+
+        document.getElementById("admin-pass").value = "";
+        adminPanel.style.display = "none";
+        otpChallengeBox.style.display = "block";
+        alert(`کۆدی 6 ژمارەیی نێردرا بۆ ${cred.user.email}`);
       } catch (err) {
-        alert("هەڵە لە چوونەژوورەوە یاخود ناردنی کۆد: " + err.message);
+        await signOut(auth).catch(() => {});
+        alert("هەڵە: " + err.message);
       } finally {
         loginBtn.disabled = false;
       }
@@ -856,34 +788,47 @@
 
     verifyOtpBtn.addEventListener("click", () => {
       const entered = otpCodeInput.value.trim();
-      if (!entered) return alert("کۆدەکە بنووسە");
-      if (Date.now() > pendingOtpExpires) {
-        return alert("کاتی کۆدەکە بەسەرچووە، دووبارە بچۆ ژوورەوە");
+      if (!auth.currentUser) {
+        return alert("سەرەتا ئیمەیڵ و وشەی نهێنی بنووسە");
+      }
+      if (!entered) {
+        return alert("تکایە کۆدی 6 ژمارەیی بنووسە");
+      }
+      if (!pendingOtpCode || Date.now() > pendingOtpExpires) {
+        return alert("کاتی کۆدەکە بەسەرچووە، دووبارە کلیک لە چوونەژوورەوە بکە");
       }
       if (entered !== pendingOtpCode) {
-        return alert("کۆدەکە هەڵەیە");
+        return alert("کۆدی 6 ژمارەیی هەڵەیە!");
       }
 
       pendingOtpCode = "";
       pendingOtpExpires = 0;
       otpCodeInput.value = "";
-      otpChallengeBox.style.display = "none";
-      adminPanel.style.display = "block";
-      switchAdminTab("stats");
+      unlockAdminPanelForUser(auth.currentUser);
     });
 
     cancelOtpBtn.addEventListener("click", async () => {
       pendingOtpCode = "";
       pendingOtpExpires = 0;
+      otpVerifiedForCurrentSession = false;
+      sessionStorage.removeItem(OTP_SESSION_KEY);
       otpCodeInput.value = "";
       otpChallengeBox.style.display = "none";
-      await signOut(auth);
+      adminPanel.style.display = "none";
+      isLoggedIn = false;
+      await signOut(auth).catch(() => {});
     });
 
     logoutBtn.addEventListener("click", async () => {
       logoutBtn.disabled = true;
       try {
         resetForm();
+        pendingOtpCode = "";
+        pendingOtpExpires = 0;
+        otpVerifiedForCurrentSession = false;
+        sessionStorage.removeItem(OTP_SESSION_KEY);
+        isLoggedIn = false;
+        adminPanel.style.display = "none";
         await signOut(auth);
       } catch (err) {
         alert("هەڵە لە چوونەدەرەوە: " + err.message);
@@ -893,20 +838,21 @@
     });
 
     onAuthStateChanged(auth, (user) => {
-      isLoggedIn = Boolean(user);
-      if (user) {
+      if (user && sessionStorage.getItem(OTP_SESSION_KEY) === user.uid) {
+        otpVerifiedForCurrentSession = true;
+        isLoggedIn = true;
         loginBox.style.display = "none";
-        if (!pendingOtpCode) {
-          adminPanel.style.display = "block";
-          switchAdminTab("stats");
-        }
-        renderEmail2faUi();
+        otpChallengeBox.style.display = "none";
+        adminPanel.style.display = "block";
+        switchAdminTab("stats");
         renderAdminList(latestItems);
         renderAdminReviews(latestReviews);
         renderStats(latestVisits, latestOrders);
       } else {
-        loginBox.style.display = "block";
+        otpVerifiedForCurrentSession = false;
+        isLoggedIn = false;
         adminPanel.style.display = "none";
+        loginBox.style.display = "block";
         adminListEl.innerHTML = "";
         adminReviewsListEl.innerHTML = "";
       }
@@ -999,8 +945,8 @@
     });
 
     saveFaviconBtn.addEventListener("click", async () => {
-      if (!isLoggedIn) {
-        return alert("سەرەتا وەک ئەدمین بچۆ ژوورەوە");
+      if (!isLoggedIn || !otpVerifiedForCurrentSession) {
+        return alert("سەرەتا بە کۆدی 2FA بچۆ ژوورەوە");
       }
       const iconToSave = pendingFaviconData || savedFaviconData;
       if (!iconToSave) {
@@ -1030,8 +976,8 @@
     });
 
     resetFaviconBtn.addEventListener("click", async () => {
-      if (!isLoggedIn) {
-        return alert("سەرەتا وەک ئەدمین بچۆ ژوورەوە");
+      if (!isLoggedIn || !otpVerifiedForCurrentSession) {
+        return alert("سەرەتا بە کۆدی 2FA بچۆ ژوورەوە");
       }
       resetFaviconBtn.disabled = true;
       try {
@@ -1141,7 +1087,7 @@
     }
 
     function renderStats(visits, orders) {
-      if (!isLoggedIn) return;
+      if (!isLoggedIn || !otpVerifiedForCurrentSession) return;
 
       const now = new Date();
       const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -1190,7 +1136,7 @@
     }
 
     function renderAdminList(items) {
-      if (!isLoggedIn) return;
+      if (!isLoggedIn || !otpVerifiedForCurrentSession) return;
 
       adminListEl.innerHTML = "";
       if (!items.length) {
@@ -1254,7 +1200,7 @@
     }
 
     function renderAdminReviews(reviews) {
-      if (!isLoggedIn) return;
+      if (!isLoggedIn || !otpVerifiedForCurrentSession) return;
 
       adminReviewsListEl.innerHTML = "";
       if (!reviews.length) {
@@ -1325,8 +1271,8 @@
     }
 
     saveBtn.addEventListener("click", async () => {
-      if (!isLoggedIn) {
-        return alert("سەرەتا وەک ئەدمین بچۆ ژوورەوە");
+      if (!isLoggedIn || !otpVerifiedForCurrentSession) {
+        return alert("سەرەتا بە کۆدی 2FA بچۆ ژوورەوە");
       }
 
       const name = nameInput.value.trim();
@@ -1376,22 +1322,6 @@
         saveBtn.disabled = false;
       }
     });
-
-    onSnapshot(
-      doc(db, "settings", "security"),
-      (snap) => {
-        if (snap.exists()) {
-          email2faConfig = {
-            enabled: Boolean(snap.data()?.email2faEnabled),
-            email: snap.data()?.email2faTarget || "haidar.gyan721@gmail.com"
-          };
-          renderEmail2faUi();
-        }
-      },
-      (err) => {
-        console.warn("Firestore security listener:", err);
-      }
-    );
 
     onSnapshot(
       doc(db, "settings", "branding"),
