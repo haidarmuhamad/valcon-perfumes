@@ -6,16 +6,17 @@
   <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
   <style>
     :root {
-      --bg: #08090c;
-      --surface: #11131a;
-      --surface-2: #171a24;
-      --text: #f5f3ee;
-      --muted: #9e9a91;
-      --gold: #d4af4c;
-      --gold-light: #ebd07c;
-      --gold-tint: rgba(212, 175, 76, 0.12);
+      --bg: #07080b;
+      --surface: #111318;
+      --surface-2: #181b22;
+      --text: #f4f5f7;
+      --muted: #9fa4ae;
+      --silver: #d4d7dd;
+      --silver-bright: #f2f4f8;
+      --accent-warm: #c9b27c;
+      --accent-tint: rgba(212, 215, 221, 0.1);
       --line: rgba(255, 255, 255, 0.08);
-      --line-gold: rgba(212, 175, 76, 0.35);
+      --line-silver: rgba(212, 215, 221, 0.28);
       --danger: #e05252;
       --wa: #25b85d;
     }
@@ -26,7 +27,7 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(212, 175, 76, 0.09), transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(212, 215, 221, 0.08), transparent 46%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -41,7 +42,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 24px;
-      background: rgba(8, 9, 12, 0.85);
+      background: rgba(7, 8, 11, 0.86);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
       position: sticky;
@@ -66,8 +67,8 @@
       transition: color 0.2s ease, background 0.2s ease;
     }
     .contact-bar a:hover {
-      color: var(--gold-light);
-      background: var(--gold-tint);
+      color: var(--silver-bright);
+      background: var(--accent-tint);
     }
     .lang-switch {
       display: inline-flex;
@@ -89,31 +90,53 @@
       cursor: pointer;
     }
     .lang-btn.active {
-      background: var(--gold);
-      color: #08090c;
+      background: var(--silver-bright);
+      color: #07080b;
       font-weight: 700;
     }
     header {
-      padding: 44px 20px 32px;
+      padding: 40px 20px 32px;
       text-align: center;
       border-bottom: 1px solid var(--line);
     }
+    .logo-icon-wrap {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(145deg, rgba(242, 244, 248, 0.55), rgba(201, 178, 124, 0.35), rgba(75, 80, 92, 0.45));
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 215, 221, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .logo-icon-wrap:hover {
+      transform: scale(1.03);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 26px rgba(242, 244, 248, 0.18);
+    }
+    .logo-icon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: var(--surface-2);
+    }
     .kicker {
-      font-size: 0.74rem;
-      letter-spacing: 4px;
-      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 3.5px;
+      color: var(--accent-warm);
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     header h1 {
       margin: 0;
-      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-size: clamp(1.75rem, 4vw, 2.45rem);
       font-weight: 800;
       letter-spacing: 2.5px;
       color: var(--text);
     }
     header h1 span {
-      color: var(--gold-light);
+      color: var(--silver-bright);
     }
     header p {
       margin: 10px auto 0;
@@ -137,7 +160,7 @@
     }
     .search-input:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--silver);
     }
     .cat-pills {
       display: flex;
@@ -163,9 +186,9 @@
       border-color: rgba(255, 255, 255, 0.18);
     }
     .cat-pill.active {
-      background: var(--gold-tint);
-      color: var(--gold-light);
-      border-color: var(--line-gold);
+      background: var(--accent-tint);
+      color: var(--silver-bright);
+      border-color: var(--line-silver);
       font-weight: 700;
     }
     main {
@@ -192,7 +215,7 @@
       cursor: pointer;
     }
     .card:hover {
-      border-color: var(--line-gold);
+      border-color: var(--line-silver);
       transform: translateY(-2px);
     }
     .card-badges {
@@ -209,10 +232,10 @@
       background: var(--surface-2);
       color: var(--muted);
     }
-    .badge-gold {
-      color: var(--gold-light);
-      border-color: var(--line-gold);
-      background: var(--gold-tint);
+    .badge-silver {
+      color: var(--silver-bright);
+      border-color: var(--line-silver);
+      background: var(--accent-tint);
       font-weight: 700;
     }
     .badge-out {
@@ -239,7 +262,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold-light);
+      color: var(--silver-bright);
       font-size: 0.85rem;
       letter-spacing: 3px;
     }
@@ -250,7 +273,7 @@
     }
     .rating-summary {
       font-size: 0.82rem;
-      color: var(--gold);
+      color: var(--accent-warm);
       margin-bottom: 6px;
     }
     .card p {
@@ -262,7 +285,7 @@
     .occasion-line {
       margin-top: 8px;
       font-size: 0.82rem;
-      color: var(--gold-light);
+      color: var(--silver-bright);
     }
     .offer-line {
       margin-top: 8px;
@@ -290,7 +313,7 @@
     }
     .perf-bar-fill {
       height: 100%;
-      background: var(--gold);
+      background: linear-gradient(90deg, var(--accent-warm), var(--silver-bright));
     }
     .price-row {
       display: flex;
@@ -300,7 +323,7 @@
     }
     .price {
       font-weight: 800;
-      color: var(--gold-light);
+      color: var(--silver-bright);
       font-size: 1.06rem;
     }
     .old-price {
@@ -330,8 +353,8 @@
       padding: 7px 13px;
       font-size: 0.84rem;
       border-radius: 8px;
-      background: var(--gold);
-      color: #08090c;
+      background: var(--silver-bright);
+      color: #07080b;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -350,7 +373,7 @@
     }
     .info-box h3 {
       margin: 0 0 10px;
-      color: var(--gold-light);
+      color: var(--silver-bright);
       font-size: 1.08rem;
     }
     .info-box p {
@@ -369,7 +392,7 @@
     }
     .faq-q {
       display: block;
-      color: var(--gold-light);
+      color: var(--silver-bright);
       font-weight: 700;
       font-size: 0.9rem;
       margin-bottom: 3px;
@@ -388,6 +411,19 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .footer-brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line-silver);
+    }
     .footer-links {
       display: flex;
       flex-wrap: wrap;
@@ -403,10 +439,10 @@
       gap: 6px;
     }
     .footer-links a:hover {
-      color: var(--gold-light);
+      color: var(--silver-bright);
     }
     #brand-footer {
-      color: var(--gold-light);
+      color: var(--silver-bright);
       font-weight: 700;
     }
     .overlay-modal {
@@ -425,7 +461,7 @@
     }
     .modal-box {
       background: var(--surface);
-      border: 1px solid var(--line-gold);
+      border: 1px solid var(--line-silver);
       border-radius: 16px;
       padding: 22px;
       width: 100%;
@@ -453,7 +489,7 @@
       margin-top: 6px;
     }
     .pyramid-box strong {
-      color: var(--gold-light);
+      color: var(--silver-bright);
     }
     .similar-section {
       margin-top: 16px;
@@ -477,11 +513,11 @@
       font-size: 0.82rem;
     }
     .similar-chip:hover {
-      border-color: var(--line-gold);
+      border-color: var(--line-silver);
     }
     .similar-chip strong {
       display: block;
-      color: var(--gold-light);
+      color: var(--silver-bright);
     }
     .reviews-section {
       margin-top: 16px;
@@ -505,9 +541,9 @@
       cursor: pointer;
     }
     .star-btn.active {
-      color: var(--gold-light);
-      border-color: var(--line-gold);
-      background: var(--gold-tint);
+      color: var(--silver-bright);
+      border-color: var(--line-silver);
+      background: var(--accent-tint);
     }
     .review-card {
       background: var(--surface-2);
@@ -528,7 +564,7 @@
       font-weight: 700;
     }
     .review-stars {
-      color: var(--gold-light);
+      color: var(--silver-bright);
     }
     .review-comment {
       margin: 4px 0 0;
@@ -539,7 +575,7 @@
     .modal-box h3,
     .modal-box h4 {
       margin: 10px 0 6px;
-      color: var(--gold-light);
+      color: var(--silver-bright);
     }
     .modal-box h3:first-child {
       margin-top: 0;
@@ -567,11 +603,11 @@
     input:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--silver);
     }
     button {
-      background: var(--gold);
-      color: #08090c;
+      background: var(--silver-bright);
+      color: #07080b;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -613,7 +649,15 @@
   </div>
 
   <header>
-    <div class="kicker">HAUTE PARFUMERIE</div>
+    <div class="logo-icon-wrap">
+      <img
+        class="logo-icon-img"
+        src="./valcon-logo.jpg"
+        alt="VALCONPERFUMES Logo"
+        onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=&quot;width:100%;height:100%;border-radius:50%;background:#181b22;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:1.5px;color:#f2f4f8;font-size:0.85rem;&quot;>VALCON</div>';"
+      />
+    </div>
+    <div class="kicker">FORGED IN DISTINCTION</div>
     <h1>VALCON<span>PERFUMES</span></h1>
     <p id="hero-subtitle">عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن</p>
 
@@ -655,6 +699,14 @@
   </main>
 
   <footer>
+    <div class="footer-brand">
+      <img
+        src="./valcon-logo.jpg"
+        alt="VALCON"
+        onerror="this.style.display='none';"
+      />
+      <span>VALCONPERFUMES</span>
+    </div>
     <div class="footer-links">
       <a href="https://www.tiktok.com/@valconperfumes" target="_blank" rel="noopener noreferrer" dir="ltr">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
@@ -1324,7 +1376,7 @@
         badgesDiv.className = "card-badges";
         if (d.featured) {
           const fb = document.createElement("span");
-          fb.className = "badge badge-gold";
+          fb.className = "badge badge-silver";
           fb.textContent = t.featuredBadge;
           badgesDiv.appendChild(fb);
         }
