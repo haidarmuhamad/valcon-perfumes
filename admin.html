@@ -4,19 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VALCON ADMIN | بەڕێوەبردنی فرۆشگا</title>
+  <link id="dynamic-favicon" rel="icon" href="./valcon-logo.jpg" />
   <style>
     :root {
-      --bg: #050608;
-      --bg-elevated: #0d1017;
-      --card: #121620;
-      --text: #f7f5f0;
-      --muted: #a7a39b;
-      --gold: #dfb84c;
-      --gold-bright: #f5d77f;
-      --gold-soft: rgba(223, 184, 76, 0.14);
-      --gold-border: rgba(223, 184, 76, 0.34);
-      --border: rgba(255, 255, 255, 0.09);
-      --danger: #ef4444;
+      --bg: #07080b;
+      --surface: #111318;
+      --surface-2: #181b22;
+      --text: #f4f5f7;
+      --muted: #9fa4ae;
+      --silver: #d4d7dd;
+      --silver-bright: #f2f4f8;
+      --accent-warm: #c9b27c;
+      --accent-tint: rgba(212, 215, 221, 0.1);
+      --line: rgba(255, 255, 255, 0.08);
+      --line-silver: rgba(212, 215, 221, 0.28);
+      --danger: #e05252;
     }
     * {
       box-sizing: border-box;
@@ -25,7 +27,7 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(223, 184, 76, 0.14), transparent 65%),
+        radial-gradient(circle at 50% 0%, rgba(212, 215, 221, 0.08), transparent 46%),
         var(--bg);
       color: var(--text);
       line-height: 1.65;
@@ -33,7 +35,7 @@
       padding: 24px 16px 48px;
     }
     .container {
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
     }
     .header-bar {
@@ -44,12 +46,25 @@
       gap: 12px;
       margin-bottom: 20px;
       padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-logo-thumb {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line-silver);
+      background: var(--surface-2);
     }
     .header-bar h1 {
       margin: 0;
-      font-size: 1.4rem;
-      color: var(--gold-bright);
+      font-size: 1.25rem;
+      color: var(--silver-bright);
       letter-spacing: 1px;
     }
     .store-link {
@@ -57,25 +72,25 @@
       text-decoration: none;
       font-size: 0.88rem;
       padding: 6px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--border);
-      background: var(--bg-elevated);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
     .store-link:hover {
-      color: var(--gold-bright);
-      border-color: var(--gold-border);
+      color: var(--silver-bright);
+      border-color: var(--line-silver);
     }
     .panel-card {
-      background: linear-gradient(170deg, rgba(20, 24, 36, 0.95), rgba(11, 14, 21, 0.98));
-      border: 1px solid var(--gold-border);
-      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
       padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
     .panel-card h3,
     .panel-card h4 {
       margin: 12px 0 8px;
-      color: var(--gold-bright);
+      color: var(--silver-bright);
     }
     .panel-card h3:first-child {
       margin-top: 0;
@@ -84,16 +99,16 @@
     select,
     button {
       width: 100%;
-      padding: 10px 13px;
+      padding: 10px 12px;
       margin-top: 10px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      font-size: 0.95rem;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      font-size: 0.94rem;
       font-family: inherit;
     }
     input,
     select {
-      background: rgba(7, 9, 14, 0.88);
+      background: var(--surface-2);
       color: var(--text);
     }
     input[type="file"] {
@@ -103,7 +118,7 @@
     input:focus,
     select:focus {
       outline: none;
-      border-color: var(--gold);
+      border-color: var(--silver);
     }
     .checkbox-row {
       display: flex;
@@ -118,12 +133,12 @@
       margin: 0;
     }
     button {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050608;
-      font-weight: 800;
+      background: var(--silver-bright);
+      color: #07080b;
+      font-weight: 700;
       border: none;
       cursor: pointer;
-      transition: filter 0.25s ease;
+      transition: filter 0.2s ease;
     }
     button:hover:not(:disabled) {
       filter: brightness(1.06);
@@ -135,7 +150,7 @@
     .secondary-btn {
       background: transparent;
       color: var(--muted);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       font-weight: 600;
     }
     .secondary-btn:hover:not(:disabled) {
@@ -147,25 +162,26 @@
     }
     .admin-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 7px;
       margin-bottom: 16px;
     }
     .admin-tab-btn {
-      flex: 1;
+      flex: 1 1 120px;
       margin: 0;
       padding: 9px 8px;
-      font-size: 0.85rem;
-      border-radius: 10px;
-      background: rgba(7, 9, 14, 0.85);
+      font-size: 0.84rem;
+      border-radius: 8px;
+      background: var(--surface-2);
       color: var(--muted);
-      border: 1px solid var(--border);
+      border: 1px solid var(--line);
       font-weight: 600;
     }
     .admin-tab-btn.active {
-      background: var(--gold-soft);
-      color: var(--gold-bright);
-      border-color: var(--gold-border);
-      font-weight: 800;
+      background: var(--accent-tint);
+      color: var(--silver-bright);
+      border-color: var(--line-silver);
+      font-weight: 700;
     }
     .admin-section {
       display: none;
@@ -173,10 +189,11 @@
     .admin-section.active {
       display: block;
     }
-    .stats-box {
-      background: rgba(7, 9, 14, 0.78);
-      border: 1px solid var(--border);
-      border-radius: 14px;
+    .stats-box,
+    .branding-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
       padding: 14px;
     }
     .stats-grid {
@@ -186,9 +203,9 @@
       margin-top: 10px;
     }
     .stat-card {
-      background: rgba(18, 22, 33, 0.9);
-      border: 1px solid var(--border);
-      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
       padding: 10px 12px;
     }
     .stat-card small {
@@ -197,7 +214,7 @@
       font-size: 0.78rem;
     }
     .stat-card strong {
-      color: var(--gold-bright);
+      color: var(--silver-bright);
       font-size: 1.15rem;
     }
     .activity-badge {
@@ -205,25 +222,69 @@
       font-size: 0.88rem;
       color: var(--text);
       padding: 9px 12px;
+      border-radius: 9px;
+      background: var(--accent-tint);
+      border: 1px solid var(--line-silver);
+    }
+    .favicon-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+      padding: 12px;
       border-radius: 10px;
-      background: var(--gold-soft);
-      border: 1px solid var(--gold-border);
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .favicon-preview-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(145deg, rgba(242, 244, 248, 0.55), rgba(201, 178, 124, 0.35), rgba(75, 80, 92, 0.45));
+      flex-shrink: 0;
+    }
+    .favicon-preview-circle img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-2);
+    }
+    .favicon-info {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .favicon-info strong {
+      display: block;
+      color: var(--silver-bright);
+      margin-bottom: 3px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn-row button {
+      margin-top: 0;
     }
     .preview-wrap {
       margin-top: 10px;
       display: none;
       align-items: center;
       gap: 10px;
-      background: rgba(7, 9, 14, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
       padding: 8px;
     }
     .preview-wrap img {
       width: 58px;
       height: 58px;
       object-fit: cover;
-      border-radius: 9px;
+      border-radius: 8px;
     }
     .preview-wrap span {
       font-size: 0.85rem;
@@ -237,7 +298,7 @@
       font-size: 0.8rem;
       background: transparent;
       color: var(--danger);
-      border: 1px solid rgba(239, 68, 68, 0.5);
+      border: 1px solid rgba(224, 82, 82, 0.45);
     }
     .admin-item {
       display: flex;
@@ -246,12 +307,12 @@
       gap: 8px;
       padding: 10px 12px;
       margin-top: 8px;
-      background: rgba(7, 9, 14, 0.82);
-      border: 1px solid var(--border);
-      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
     }
     .admin-item strong {
-      color: var(--gold-bright);
+      color: var(--silver-bright);
       display: block;
       font-size: 0.95rem;
     }
@@ -266,8 +327,8 @@
     }
     .edit-btn {
       background: transparent;
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-border);
+      color: var(--silver-bright);
+      border: 1px solid var(--line-silver);
       padding: 6px 11px;
       font-size: 0.84rem;
       margin-top: 0;
@@ -275,12 +336,12 @@
       flex-shrink: 0;
     }
     .edit-btn:hover:not(:disabled) {
-      background: var(--gold-soft);
+      background: var(--accent-tint);
     }
     .delete-btn {
       background: transparent;
       color: var(--danger);
-      border: 1px solid rgba(239, 68, 68, 0.5);
+      border: 1px solid rgba(224, 82, 82, 0.45);
       padding: 6px 11px;
       font-size: 0.84rem;
       margin-top: 0;
@@ -288,19 +349,28 @@
       flex-shrink: 0;
     }
     .delete-btn:hover:not(:disabled) {
-      background: rgba(239, 68, 68, 0.14);
+      background: rgba(224, 82, 82, 0.14);
     }
     .admin-actions {
       margin-top: 18px;
       padding-top: 12px;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--line);
     }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header-bar">
-      <h1>VALCONPERFUMES — ADMIN</h1>
+      <div class="brand-header-left">
+        <img
+          id="header-logo-img"
+          class="header-logo-thumb"
+          src="./valcon-logo.jpg"
+          alt="VALCON"
+          onerror="this.style.display='none';"
+        />
+        <h1>VALCONPERFUMES — ADMIN</h1>
+      </div>
       <a class="store-link" href="./index.html">بینینی فرۆشگا</a>
     </div>
 
@@ -317,6 +387,7 @@
           <button type="button" class="admin-tab-btn active" data-tab="stats">ئامار و چالاکی</button>
           <button type="button" class="admin-tab-btn" data-tab="form">زیادکردن / Edit</button>
           <button type="button" class="admin-tab-btn" data-tab="items">عەترەکان</button>
+          <button type="button" class="admin-tab-btn" data-tab="branding">ئایکۆنی وێبسایت</button>
         </div>
 
         <div id="admin-tab-stats" class="admin-section active">
@@ -410,6 +481,32 @@
           <div id="admin-perfumes-list"></div>
         </div>
 
+        <div id="admin-tab-branding" class="admin-section">
+          <div class="branding-box">
+            <h4>وێنەی ئایکۆنی وێبسایت (Favicon & Brand Mark)</h4>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--muted);">
+              وێنەی ئایکۆنی سەر تابـی بڕاوزەر و لۆگۆی براند هەڵبژێرە. بە پاشەکەوتکردن لە Firebase، لە پەڕەکاندا ڕێک دەخرێت.
+            </p>
+
+            <input id="favicon-file-input" type="file" accept="image/*" />
+
+            <div class="favicon-preview-box">
+              <div class="favicon-preview-circle">
+                <img id="favicon-preview-img" src="./valcon-logo.jpg" alt="Website Icon Preview" />
+              </div>
+              <div class="favicon-info">
+                <strong id="favicon-status-title">ئایکۆنی چالاک</strong>
+                <span id="favicon-status-desc">وێنەی بنەڕەتی یان پاشەکەوتکراوی ئێستا</span>
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button id="save-favicon-btn" type="button">پاشەکەوتکردنی ئایکۆن</button>
+              <button id="reset-favicon-btn" type="button" class="secondary-btn">گەڕانەوە بۆ بنەڕەتی</button>
+            </div>
+          </div>
+        </div>
+
         <div class="admin-actions">
           <button id="logout-btn" type="button" class="secondary-btn">چوونەدەرەوە</button>
         </div>
@@ -424,6 +521,7 @@
       collection,
       addDoc,
       updateDoc,
+      setDoc,
       onSnapshot,
       deleteDoc,
       doc
@@ -434,6 +532,8 @@
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+    const DEFAULT_LOGO = "./valcon-logo.jpg";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
@@ -481,12 +581,23 @@
     const previewLabel = document.getElementById("image-preview-label");
     const clearImgBtn = document.getElementById("clear-image-btn");
 
+    const faviconFileInput = document.getElementById("favicon-file-input");
+    const faviconPreviewImg = document.getElementById("favicon-preview-img");
+    const faviconStatusTitle = document.getElementById("favicon-status-title");
+    const faviconStatusDesc = document.getElementById("favicon-status-desc");
+    const saveFaviconBtn = document.getElementById("save-favicon-btn");
+    const resetFaviconBtn = document.getElementById("reset-favicon-btn");
+    const dynamicFaviconEl = document.getElementById("dynamic-favicon");
+    const headerLogoImg = document.getElementById("header-logo-img");
+
     let isLoggedIn = false;
     let latestItems = [];
     let latestVisits = [];
     let latestOrders = [];
     let editingId = null;
     let currentImageData = "";
+    let pendingFaviconData = "";
+    let savedFaviconData = "";
 
     function switchAdminTab(tabName) {
       document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
@@ -512,6 +623,7 @@
     function isSafeImageSrc(src) {
       if (!src) return false;
       if (src.startsWith("data:image/")) return true;
+      if (src.startsWith("./") || src.startsWith("/")) return true;
       try {
         const parsed = new URL(src);
         return parsed.protocol === "https:" || parsed.protocol === "http:";
@@ -520,13 +632,31 @@
       }
     }
 
-    function compressImageFile(file) {
+    function applyFaviconToPage(src, isCustom = false) {
+      const target = isSafeImageSrc(src) && src ? src : DEFAULT_LOGO;
+      if (dynamicFaviconEl) dynamicFaviconEl.href = target;
+      if (faviconPreviewImg) faviconPreviewImg.src = target;
+      if (headerLogoImg) {
+        headerLogoImg.src = target;
+        headerLogoImg.style.display = "block";
+      }
+      if (faviconStatusTitle && faviconStatusDesc) {
+        if (isCustom) {
+          faviconStatusTitle.textContent = "ئایکۆنی تایبەت چالاکە";
+          faviconStatusDesc.textContent = "لە Firebase پاشەکەوت کراوە و لەسەر وێبسایت بەکار دێت";
+        } else {
+          faviconStatusTitle.textContent = "ئایکۆنی بنەڕەتی چالاکە";
+          faviconStatusDesc.textContent = "وێنەی بنەڕەتی (valcon-logo.jpg)";
+        }
+      }
+    }
+
+    function compressImageFile(file, maxDim = 1080, quality = 0.88) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 1080;
             let { width, height } = img;
             if (width > maxDim || height > maxDim) {
               if (width > height) {
@@ -544,7 +674,7 @@
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = "high";
             ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL("image/jpeg", 0.88));
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = () => reject(new Error("نەتوانرا وێنەکە بخوێندرێتەوە"));
           img.src = reader.result;
@@ -553,6 +683,77 @@
         reader.readAsDataURL(file);
       });
     }
+
+    faviconFileInput.addEventListener("change", async () => {
+      const file = faviconFileInput.files?.[0];
+      if (!file) return;
+      try {
+        const compressedIcon = await compressImageFile(file, 256, 0.9);
+        pendingFaviconData = compressedIcon;
+        faviconPreviewImg.src = compressedIcon;
+        faviconStatusTitle.textContent = "ئایکۆن ئامادەیە بۆ پاشەکەوتکردن";
+        faviconStatusDesc.textContent = file.name;
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    saveFaviconBtn.addEventListener("click", async () => {
+      if (!isLoggedIn) {
+        return alert("سەرەتا وەک ئەدمین بچۆ ژوورەوە");
+      }
+      const iconToSave = pendingFaviconData || savedFaviconData;
+      if (!iconToSave) {
+        return alert("تکایە سەرەتا وێنەی ئایکۆنەکە هەڵبژێرە");
+      }
+
+      saveFaviconBtn.disabled = true;
+      try {
+        await setDoc(
+          doc(db, "settings", "branding"),
+          {
+            faviconData: iconToSave,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+        savedFaviconData = iconToSave;
+        pendingFaviconData = "";
+        faviconFileInput.value = "";
+        applyFaviconToPage(savedFaviconData, true);
+        alert("وێنەی ئایکۆنی وێبسایت بە سەرکەوتوویی پاشەکەوت کرا");
+      } catch (err) {
+        alert("هەڵە لە پاشەکەوتکردنی ئایکۆن: " + err.message);
+      } finally {
+        saveFaviconBtn.disabled = false;
+      }
+    });
+
+    resetFaviconBtn.addEventListener("click", async () => {
+      if (!isLoggedIn) {
+        return alert("سەرەتا وەک ئەدمین بچۆ ژوورەوە");
+      }
+      resetFaviconBtn.disabled = true;
+      try {
+        await setDoc(
+          doc(db, "settings", "branding"),
+          {
+            faviconData: "",
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+        savedFaviconData = "";
+        pendingFaviconData = "";
+        faviconFileInput.value = "";
+        applyFaviconToPage(DEFAULT_LOGO, false);
+        alert("ئایکۆنی وێبسایت گەڕێندرایەوە بۆ باری بنەڕەتی");
+      } catch (err) {
+        alert("هەڵە لە گەڕانەوە: " + err.message);
+      } finally {
+        resetFaviconBtn.disabled = false;
+      }
+    });
 
     function setImagePreview(src, labelText = "وێنەی عەتر ئامادەیە") {
       currentImageData = src || "";
@@ -846,6 +1047,26 @@
     });
 
     onSnapshot(
+      doc(db, "settings", "branding"),
+      (snap) => {
+        if (snap.exists() && snap.data()?.faviconData && isSafeImageSrc(snap.data().faviconData)) {
+          savedFaviconData = snap.data().faviconData;
+          if (!pendingFaviconData) {
+            applyFaviconToPage(savedFaviconData, true);
+          }
+        } else {
+          savedFaviconData = "";
+          if (!pendingFaviconData) {
+            applyFaviconToPage(DEFAULT_LOGO, false);
+          }
+        }
+      },
+      (err) => {
+        console.warn("Firestore branding listener:", err);
+      }
+    );
+
+    onSnapshot(
       collection(db, "perfumes"),
       (snap) => {
         const docs = [];
@@ -893,4 +1114,3 @@
   </script>
 </body>
 </html>
-
