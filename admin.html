@@ -663,3 +663,378 @@
     });
 
     document.getElementById("otp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = document.getElementById("auth-status");
+      const code = document.getElementById("otp-input").value.trim();
+      const user = auth.currentUser;
+
+      if (!user || !generatedOtp || Date.now() > otpExpiresAt) {
+        status.textContent = "کۆدەکە بەسەرچووە، تکایە دووبارە داوای کۆد بکەرەوە.";
+        return;
+      }
+      if (code !== generatedOtp) {
+        status.textContent = "کۆدی 6 ژمارەیی هەڵەیە.";
+        return;
+      }
+
+      set2faVerified(user.uid);
+      generatedOtp = null;
+      status.textContent = "";
+      initStudio(user);
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      clear2faVerified();
+      await auth.signOut();
+    });
+
+    auth.onAuthStateChanged((user) => {
+      if (user && user.email === ADMIN_EMAIL && is2faVerified(user.uid)) {
+        initStudio(user);
+      } else {
+        document.getElementById("studio-section").classList.add("hidden");
+        document.getElementById("auth-section").classList.remove("hidden");
+      }
+    });
+
+    // تابەکان
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("hidden", p.id !== target);
+        });
+      });
+    });
+
+    // داشبۆردی درۆپشۆپینگ (ڕۆژانە، هەفتانە، مانگانە، ساڵانە)
+    function parseAmount(raw) {
+      if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+      if (!raw) return 0;
+      const cleaned = String(raw).replace(/[^0-9.-]/g, "");
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
+    }
+
+    function toMillis(val) {
+      if (!val) return 0;
+      if (typeof val === "number") return val < 1e12 ? val * 1000 : val;
+      if (typeof val === "object" && typeof val.toMillis === "function") return val.toMillis();
+      const parsed = Date.parse(val);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function getRangeStart(range) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      if (range === "daily") return today;
+      if (range === "weekly") return today - 6 * 24 * 60 * 60 * 1000;
+      if (range === "monthly") return new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      if (range === "yearly") return new Date(now.getFullYear(), 0, 1).getTime();
+      return 0;
+    }
+
+    function formatBucketKey(ms, range) {
+      const d = new Date(ms);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return range === "yearly" ? `${yyyy}-${mm}` : `${yyyy}-${mm}-${dd}`;
+    }
+
+    function renderAnalytics() {
+      const startMs = getRangeStart(currentRange);
+      const buckets = new Map();
+      let totalRevenue = 0;
+      let totalOrders = 0;
+      let totalVisits = 0;
+
+      for (const v of visitsCache) {
+        const ts = toMillis(v.timestamp || v.createdAt);
+        if (!ts || ts < startMs) continue;
+        totalVisits += 1;
+        const key = formatBucketKey(ts, currentRange);
+        const item = buckets.get(key) || { visits: 0, orders: 0, revenue: 0 };
+        item.visits += 1;
+        buckets.set(key, item);
+      }
+
+      for (const o of ordersCache) {
+        const ts = toMillis(o.timestamp || o.createdAt);
+        if (!ts || ts < startMs) continue;
+        const amount = parseAmount(o.totalPrice ?? o.total ?? o.price);
+        totalOrders += 1;
+        totalRevenue += amount;
+        const key = formatBucketKey(ts, currentRange);
+        const item = buckets.get(key) || { visits: 0, orders: 0, revenue: 0 };
+        item.orders += 1;
+        item.revenue += amount;
+        buckets.set(key, item);
+      }
+
+      const conversion = totalVisits > 0 ? ((totalOrders / totalVisits) * 100).toFixed(1) : "0.0";
+      document.getElementById("kpi-revenue").textContent = totalRevenue.toLocaleString();
+      document.getElementById("kpi-orders").textContent = totalOrders.toLocaleString();
+      document.getElementById("kpi-visits").textContent = totalVisits.toLocaleString();
+      document.getElementById("kpi-conversion").textContent = `${conversion}%`;
+
+      const tbody = document.getElementById("analytics-breakdown-body");
+      const sortedKeys = Array.from(buckets.keys()).sort().reverse();
+      if (sortedKeys.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color: var(--muted);">هیچ داتایەک بۆ ئەم ماوەیە تۆمار نەکراوە.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = sortedKeys.map((key) => {
+        const row = buckets.get(key);
+        return `
+          <tr>
+            <td>${escapeHtml(key)}</td>
+            <td>${row.visits.toLocaleString()}</td>
+            <td>${row.orders.toLocaleString()}</td>
+            <td style="font-weight: 700; color: #facc15;">${row.revenue.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#analytics-range-buttons .range-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentRange = btn.getAttribute("data-range");
+        document.querySelectorAll("#analytics-range-buttons .range-btn").forEach((b) => {
+          b.classList.toggle("btn-gold", b === btn);
+        });
+        renderAnalytics();
+      });
+    });
+
+    // فۆرمی عەترەکان (گونجاو لەگەڵ Firestore Rules)
+    document.getElementById("p-image-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      const status = document.getElementById("perfume-status");
+      if (!file) return;
+      try {
+        status.textContent = "ئامادەکردنی وێنە...";
+        currentImageData = await compressImageFile(file, 900, 800000);
+        status.textContent = "وێنەکە ئامادەیە بۆ پاشەکەوتکردن.";
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    });
+
+    function resetPerfumeForm() {
+      document.getElementById("perfume-form").reset();
+      document.getElementById("perfume-edit-id").value = "";
+      document.getElementById("perfume-existing-createdAt").value = "";
+      currentImageData = "";
+      document.getElementById("perfume-form-title").textContent = "زیادکردنی عەتری نوێ";
+      document.getElementById("reset-perfume-form").classList.add("hidden");
+    }
+
+    document.getElementById("reset-perfume-form").addEventListener("click", resetPerfumeForm);
+
+    document.getElementById("perfume-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("perfume-status");
+      const editId = document.getElementById("perfume-edit-id").value;
+      const existingCreatedAt = Number(document.getElementById("perfume-existing-createdAt").value || 0);
+
+      const payload = {
+        name: document.getElementById("p-name").value.trim(),
+        notes: document.getElementById("p-notes").value.trim(),
+        price: document.getElementById("p-price").value.trim(),
+        oldPrice: document.getElementById("p-oldPrice").value.trim(),
+        offerText: document.getElementById("p-offerText").value.trim(),
+        size: document.getElementById("p-size").value.trim(),
+        category: document.getElementById("p-category").value,
+        stock: document.getElementById("p-stock").value,
+        topNotes: document.getElementById("p-topNotes").value.trim(),
+        heartNotes: document.getElementById("p-heartNotes").value.trim(),
+        baseNotes: document.getElementById("p-baseNotes").value.trim(),
+        occasion: document.getElementById("p-occasion").value.trim(),
+        longevity: Number(document.getElementById("p-longevity").value || 0),
+        sillage: Number(document.getElementById("p-sillage").value || 0),
+        featured: document.getElementById("p-featured").checked,
+        image: currentImageData
+      };
+
+      try {
+        status.textContent = "پاشەکەوتکردن...";
+        if (editId) {
+          if (existingCreatedAt > 0) payload.createdAt = existingCreatedAt;
+          payload.updatedAt = Date.now();
+          await db.collection("perfumes").doc(editId).set(payload);
+          status.textContent = "عەترەکە بە سەرکەوتوویی نوێ کرایەوە.";
+        } else {
+          payload.createdAt = Date.now();
+          await db.collection("perfumes").add(payload);
+          status.textContent = "عەترە نوێیەکە زیاد کرا.";
+        }
+        resetPerfumeForm();
+      } catch (err) {
+        status.textContent = "هەڵە لە پاشەکەوتکردن: " + err.message;
+      }
+    });
+
+    function renderPerfumesTable() {
+      const q = document.getElementById("perfume-search").value.trim().toLowerCase();
+      const filtered = perfumesCache.filter((p) => (p.name || "").toLowerCase().includes(q));
+      document.getElementById("perfumes-count").textContent = filtered.length;
+
+      const tbody = document.getElementById("perfumes-table-body");
+      tbody.innerHTML = filtered.map((p) => `
+        <tr>
+          <td><img class="thumb" src="${escapeHtml(p.image || "data:,")}" alt="" /></td>
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td>${escapeHtml(p.price || "-")}</td>
+          <td>${escapeHtml(p.size || "-")}</td>
+          <td><span class="pill">${escapeHtml(p.category || "-")}</span></td>
+          <td style="display: flex; gap: 6px;">
+            <button type="button" class="btn" onclick="editPerfume('${escapeHtml(p.id)}')">دەستکاری</button>
+            <button type="button" class="btn btn-danger" onclick="deletePerfume('${escapeHtml(p.id)}')">سڕینەوە</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("perfume-search").addEventListener("input", renderPerfumesTable);
+
+    window.editPerfume = function (id) {
+      const p = perfumesCache.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById("perfume-edit-id").value = p.id;
+      document.getElementById("perfume-existing-createdAt").value = p.createdAt || "";
+      document.getElementById("p-name").value = p.name || "";
+      document.getElementById("p-notes").value = p.notes || "";
+      document.getElementById("p-price").value = p.price || "";
+      document.getElementById("p-oldPrice").value = p.oldPrice || "";
+      document.getElementById("p-offerText").value = p.offerText || "";
+      document.getElementById("p-size").value = p.size || "";
+      document.getElementById("p-category").value = p.category || "men";
+      document.getElementById("p-stock").value = p.stock || "in_stock";
+      document.getElementById("p-topNotes").value = p.topNotes || "";
+      document.getElementById("p-heartNotes").value = p.heartNotes || "";
+      document.getElementById("p-baseNotes").value = p.baseNotes || "";
+      document.getElementById("p-occasion").value = p.occasion || "";
+      document.getElementById("p-longevity").value = p.longevity ?? 8;
+      document.getElementById("p-sillage").value = p.sillage ?? 8;
+      document.getElementById("p-featured").checked = Boolean(p.featured);
+      currentImageData = p.image || "";
+
+      document.getElementById("perfume-form-title").textContent = "دەستکاریکردنی عەتر: " + (p.name || "");
+      document.getElementById("reset-perfume-form").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deletePerfume = async function (id) {
+      if (!confirm("دڵنیایت لە سڕینەوەی ئەم عەترە؟")) return;
+      await db.collection("perfumes").doc(id).delete();
+    };
+
+    window.deleteOrder = async function (id) {
+      if (!confirm("ئەم داواکارییە بسڕدرێتەوە؟")) return;
+      await db.collection("orders").doc(id).delete();
+    };
+
+    window.deleteReview = async function (id) {
+      if (!confirm("ئەم کۆمێنتە بسڕدرێتەوە؟")) return;
+      await db.collection("reviews").doc(id).delete();
+    };
+
+    // Favicon
+    document.getElementById("save-favicon-btn").addEventListener("click", async () => {
+      const file = document.getElementById("favicon-file").files[0];
+      const status = document.getElementById("branding-status");
+      if (!file) {
+        status.textContent = "تکایە سەرەتا وێنەیەک هەڵبژێرە.";
+        return;
+      }
+      try {
+        status.textContent = "پاشەکەوتکردنی ئایکۆن...";
+        const faviconData = await compressImageFile(file, 128, 300000);
+        await db.collection("settings").doc("branding").set({
+          faviconData,
+          updatedAt: Date.now()
+        });
+        document.getElementById("dynamic-favicon").href = faviconData;
+        status.textContent = "ئایکۆنی وێبسایت بە سەرکەوتوویی نوێ کرایەوە.";
+      } catch (err) {
+        status.textContent = "هەڵە: " + err.message;
+      }
+    });
+
+    document.getElementById("delete-favicon-btn").addEventListener("click", async () => {
+      const status = document.getElementById("branding-status");
+      await db.collection("settings").doc("branding").delete();
+      document.getElementById("dynamic-favicon").href = "data:,";
+      status.textContent = "ئایکۆن سڕایەوە.";
+    });
+
+    // دەستپێکردنی داتاکان دوای چوونەژوورەوە و 2FA
+    let listenersStarted = false;
+    function initStudio(user) {
+      document.getElementById("auth-section").classList.add("hidden");
+      document.getElementById("studio-section").classList.remove("hidden");
+      document.getElementById("admin-user-label").textContent = "چوونەژوورەوە: " + user.email;
+
+      if (listenersStarted) return;
+      listenersStarted = true;
+
+      db.collection("perfumes").onSnapshot((snap) => {
+        perfumesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderPerfumesTable();
+      });
+
+      db.collection("orders").onSnapshot((snap) => {
+        ordersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("orders-count").textContent = ordersCache.length;
+        renderAnalytics();
+
+        const tbody = document.getElementById("orders-table-body");
+        tbody.innerHTML = ordersCache.map((o) => {
+          const ts = toMillis(o.timestamp || o.createdAt);
+          const dateStr = ts ? new Date(ts).toLocaleString() : "-";
+          return `
+            <tr>
+              <td>${escapeHtml(dateStr)}</td>
+              <td>${escapeHtml(o.customerName || "-")}</td>
+              <td>${escapeHtml(o.phone || "-")}</td>
+              <td>${escapeHtml([o.city, o.address].filter(Boolean).join(" - ") || "-")}</td>
+              <td>${escapeHtml(o.perfumeName || "-")} (${escapeHtml(o.totalPrice || "0")})</td>
+              <td>${escapeHtml(o.notes || "-")}</td>
+              <td><button type="button" class="btn btn-danger" onclick="deleteOrder('${escapeHtml(o.id)}')">سڕینەوە</button></td>
+            </tr>
+          `;
+        }).join("");
+      });
+
+      db.collection("visits").onSnapshot((snap) => {
+        visitsCache = snap.docs.map((d) => d.data());
+        renderAnalytics();
+      });
+
+      db.collection("reviews").onSnapshot((snap) => {
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("reviews-count").textContent = list.length;
+        document.getElementById("reviews-table-body").innerHTML = list.map((r) => `
+          <tr>
+            <td>${escapeHtml(r.author || "کڕیار")}</td>
+            <td>${escapeHtml(r.perfumeName || "-")}</td>
+            <td>${escapeHtml(r.rating ?? "-")} / 5</td>
+            <td>${escapeHtml(r.comment || "")}</td>
+            <td><button type="button" class="btn btn-danger" onclick="deleteReview('${escapeHtml(r.id)}')">سڕینەوە</button></td>
+          </tr>
+        `).join("");
+      });
+
+      db.collection("settings").doc("branding").onSnapshot((doc) => {
+        if (doc.exists && doc.data().faviconData) {
+          document.getElementById("dynamic-favicon").href = doc.data().faviconData;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
