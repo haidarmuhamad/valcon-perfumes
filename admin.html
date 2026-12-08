@@ -16,15 +16,16 @@
 
   <style>
     :root {
-      --bg: #0b0d11;
-      --card: #131720;
-      --card-2: #191e2a;
-      --border: #262d3d;
+      --bg: #090b10;
+      --card: #121622;
+      --card-2: #181e2e;
+      --border: #252d42;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.14);
       --text: #f3f4f6;
       --muted: #9ca3af;
       --danger: #ef4444;
+      --success: #10b981;
     }
 
     * { box-sizing: border-box; }
@@ -38,7 +39,7 @@
     }
 
     .container {
-      max-width: 1240px;
+      max-width: 1260px;
       margin: 0 auto;
       padding: 20px;
     }
@@ -53,7 +54,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .brand {
@@ -63,15 +64,16 @@
     }
 
     .brand-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
       background: var(--gold-soft);
       border: 1px solid var(--gold);
       display: grid;
       place-items: center;
       color: var(--gold);
       font-weight: 800;
+      font-size: 17px;
     }
 
     .btn {
@@ -105,7 +107,17 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
+    }
+
+    .alert-banner {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      padding: 12px 16px;
+      border-radius: 11px;
+      margin-bottom: 16px;
+      font-size: 13px;
     }
 
     .auth-box {
@@ -113,9 +125,7 @@
       margin: 60px auto;
     }
 
-    .field {
-      margin-bottom: 12px;
-    }
+    .field { margin-bottom: 12px; }
 
     .field label {
       display: block;
@@ -135,9 +145,7 @@
       outline: none;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
 
     .grid-4 {
       display: grid;
@@ -164,10 +172,7 @@
       padding: 14px;
     }
 
-    .kpi-label {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
 
     .kpi-value {
       font-size: 22px;
@@ -218,10 +223,10 @@
     .progress-track {
       width: 100%;
       height: 7px;
-      background: #222836;
+      background: #22293d;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 4px;
+      margin-top: 5px;
     }
 
     .progress-fill {
@@ -302,6 +307,10 @@
         </div>
       </header>
 
+      <div id="firestore-permission-alert" class="alert-banner hidden">
+        <strong>ئاگاداری دەسەڵات (Firestore Rules):</strong> وێبگەڕ ڕێگری دەکات لە خوێندنەوەی داتاکان (`permission-denied`). لە Firebase Console &gt; Firestore Database &gt; Rules دڵنیابە کە یاساکان بۆ <code>haidar.gyan721@gmail.com</code> بە شێوەی دروست <strong>Publish</strong> کراون.
+      </div>
+
       <!-- تابەکان -->
       <div class="tabs">
         <button type="button" class="btn tab-btn active" data-tab="analytics-tab">ئامار و داهات</button>
@@ -312,7 +321,7 @@
         <button type="button" class="btn tab-btn" data-tab="branding-tab">ڕێکخستن و ئایکۆن</button>
       </div>
 
-      <!-- 1. داهات و فرۆشتن (ڕۆژانە، هەفتانە، مانگانە، ساڵانە) -->
+      <!-- 1. داهات و فرۆشتن -->
       <section id="analytics-tab" class="tab-panel card">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
           <div>
@@ -342,7 +351,7 @@
           </div>
           <div class="kpi-card">
             <div class="kpi-label">ڕێژەی گۆڕین (Conversion)</div>
-            <div id="kpi-conversion" class="kpi-value" style="color: #c084fc;">0%</div>
+            <div id="kpi-conversion" class="kpi-value" style="color: #c084fc;">0.0%</div>
           </div>
         </div>
 
@@ -363,12 +372,12 @@
         </div>
       </section>
 
-      <!-- 2. بەشی سەربەخۆی سەردانیکەران و وڵاتەکان (وەک Analyticsـی تیکتۆک) -->
+      <!-- 2. بەشی سەربەخۆی سەردانیکەران و وڵاتەکان -->
       <section id="visitors-tab" class="tab-panel hidden">
         <div class="card">
-          <h2 style="margin-top: 0; font-size: 18px;">بەشی سەردانیکەران و وڵاتەکان (TikTok Style)</h2>
+          <h2 style="margin-top: 0; font-size: 18px;">بەشی سەردانیکەران و وڵاتەکان</h2>
           <div style="font-size: 12px; color: var(--muted); margin-bottom: 14px;">
-            زانینی ژمارەی سەردانیکەران و ئەو وڵات و شارانەی سەردانی فرۆشگاکەیان کردووە
+            شیکاری ژمارەی سەردانیکەران و ئەو وڵات و شارانەی سەردانی فرۆشگاکەیان کردووە
           </div>
 
           <div class="grid-3">
@@ -414,7 +423,7 @@
                   <tr>
                     <th>کات</th>
                     <th>وڵات</th>
-                    <th>شار</th>
+                    <th>شار / ئامێر</th>
                   </tr>
                 </thead>
                 <tbody id="recent-visits-body">
@@ -600,7 +609,6 @@
   </div>
 
   <script>
-    // 1. ڕێکخستنی ڕاستەقینەی Firebase بۆ valcon-perfumes
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
       authDomain: "valcon-perfumes.firebaseapp.com",
@@ -616,7 +624,6 @@
     const db = firebase.firestore();
     window.db = db;
 
-    // 2. ڕێکخستنی EmailJS بۆ 2FA
     const ADMIN_EMAIL = "haidar.gyan721@gmail.com";
     const EMAILJS_SERVICE_ID = "service_jmine4s";
     const EMAILJS_TEMPLATE_ID = "template_v8k4ntj";
@@ -648,17 +655,9 @@
       });
     }
 
-    function is2faVerified(uid) {
-      return sessionStorage.getItem("valcon_2fa_uid") === uid;
-    }
-
-    function set2faVerified(uid) {
-      sessionStorage.setItem("valcon_2fa_uid", uid);
-    }
-
-    function clear2faVerified() {
-      sessionStorage.removeItem("valcon_2fa_uid");
-    }
+    function is2faVerified(uid) { return sessionStorage.getItem("valcon_2fa_uid") === uid; }
+    function set2faVerified(uid) { sessionStorage.setItem("valcon_2fa_uid", uid); }
+    function clear2faVerified() { sessionStorage.removeItem("valcon_2fa_uid"); }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -695,11 +694,8 @@
               quality -= 0.1;
               dataUrl = canvas.toDataURL("image/webp", quality);
             }
-            if (dataUrl.length > maxChars) {
-              reject(new Error("قەبارەی وێنەکە زۆر گەورەیە."));
-            } else {
-              resolve(dataUrl);
-            }
+            if (dataUrl.length > maxChars) reject(new Error("قەبارەی وێنەکە زۆر گەورەیە."));
+            else resolve(dataUrl);
           };
           img.onerror = () => reject(new Error("خوێندنەوەی وێنەکە سەرکەوتوو نەبوو."));
           img.src = e.target.result;
@@ -709,7 +705,6 @@
       });
     }
 
-    // چوونەژوورەوە و 2FA
     document.getElementById("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const status = document.getElementById("auth-status");
@@ -780,7 +775,6 @@
       }
     });
 
-    // تابەکان
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
@@ -792,12 +786,10 @@
       });
     });
 
-    // یارمەتیدەرەکانی کات و نرخ
     function parseAmount(raw) {
       if (typeof raw === "number" && Number.isFinite(raw)) return raw;
       if (!raw) return 0;
-      const cleaned = String(raw).replace(/[^0-9.-]/g, "");
-      const num = parseFloat(cleaned);
+      const num = parseFloat(String(raw).replace(/[^0-9.-]/g, ""));
       return Number.isFinite(num) ? num : 0;
     }
 
@@ -827,7 +819,6 @@
       return range === "yearly" ? `${yyyy}-${mm}` : `${yyyy}-${mm}-${dd}`;
     }
 
-    // نیشاندانی داهات و فرۆشتن
     function renderAnalytics() {
       const startMs = getRangeStart(currentRange);
       const buckets = new Map();
@@ -884,7 +875,6 @@
       }).join("");
     }
 
-    // نیشاندانی بەشی سەربەخۆی سەردانیکەران و وڵاتەکان
     function renderVisitorsSection() {
       const totalVisits = visitsCache.length;
       const uniqueIds = new Set(visitsCache.map((v) => v.visitorId).filter(Boolean));
@@ -934,11 +924,12 @@
       } else {
         recentBody.innerHTML = sortedVisits.map((v) => {
           const ts = toMillis(v.timestamp || v.createdAt);
+          const locInfo = [v.city, v.device].filter(Boolean).join(" • ") || "-";
           return `
             <tr>
               <td>${escapeHtml(new Date(ts).toLocaleString())}</td>
               <td>${escapeHtml(v.country || "Unknown")}</td>
-              <td>${escapeHtml(v.city || "-")}</td>
+              <td>${escapeHtml(locInfo)}</td>
             </tr>
           `;
         }).join("");
@@ -955,7 +946,6 @@
       });
     });
 
-    // فۆرمی عەترەکان
     document.getElementById("p-image-file").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       const status = document.getElementById("perfume-status");
@@ -1088,7 +1078,6 @@
       await db.collection("reviews").doc(id).delete();
     };
 
-    // Favicon
     document.getElementById("save-favicon-btn").addEventListener("click", async () => {
       const file = document.getElementById("favicon-file").files[0];
       const status = document.getElementById("branding-status");
@@ -1117,7 +1106,12 @@
       status.textContent = "ئایکۆن سڕایەوە.";
     });
 
-    // گوێگرتن لە داتاکانی Firestore
+    function showPermissionAlertIfNeeded(err) {
+      if (err && err.code === "permission-denied") {
+        document.getElementById("firestore-permission-alert").classList.remove("hidden");
+      }
+    }
+
     let listenersStarted = false;
     function initStudio(user) {
       document.getElementById("auth-section").classList.add("hidden");
@@ -1130,59 +1124,83 @@
       if (listenersStarted) return;
       listenersStarted = true;
 
-      db.collection("perfumes").onSnapshot((snap) => {
-        perfumesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        renderPerfumesTable();
-      });
+      db.collection("perfumes").onSnapshot(
+        (snap) => {
+          perfumesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderPerfumesTable();
+        },
+        (err) => showPermissionAlertIfNeeded(err)
+      );
 
-      db.collection("orders").onSnapshot((snap) => {
-        ordersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        document.getElementById("orders-count").textContent = ordersCache.length;
-        renderAnalytics();
+      db.collection("orders").onSnapshot(
+        (snap) => {
+          ordersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          document.getElementById("orders-count").textContent = ordersCache.length;
+          renderAnalytics();
 
-        const tbody = document.getElementById("orders-table-body");
-        tbody.innerHTML = ordersCache.map((o) => {
-          const ts = toMillis(o.timestamp || o.createdAt);
-          const dateStr = new Date(ts).toLocaleString();
-          return `
+          const tbody = document.getElementById("orders-table-body");
+          if (ordersCache.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" style="color: var(--muted);">هیچ داواکارییەک تۆمار نەکراوە.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = ordersCache.map((o) => {
+            const ts = toMillis(o.timestamp || o.createdAt);
+            const dateStr = new Date(ts).toLocaleString();
+            return `
+              <tr>
+                <td>${escapeHtml(dateStr)}</td>
+                <td>${escapeHtml(o.customerName || "-")}</td>
+                <td>${escapeHtml(o.phone || "-")}</td>
+                <td>${escapeHtml([o.city, o.address].filter(Boolean).join(" - ") || "-")}</td>
+                <td>${escapeHtml(o.perfumeName || "-")} (${escapeHtml(o.totalPrice ?? "0")})</td>
+                <td>${escapeHtml(o.notes || "-")}</td>
+                <td><button type="button" class="btn btn-danger" onclick="deleteOrder('${escapeHtml(o.id)}')">سڕینەوە</button></td>
+              </tr>
+            `;
+          }).join("");
+        },
+        (err) => showPermissionAlertIfNeeded(err)
+      );
+
+      db.collection("visits").onSnapshot(
+        (snap) => {
+          visitsCache = snap.docs.map((d) => d.data());
+          renderAnalytics();
+          renderVisitorsSection();
+        },
+        (err) => showPermissionAlertIfNeeded(err)
+      );
+
+      db.collection("reviews").onSnapshot(
+        (snap) => {
+          const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          document.getElementById("reviews-count").textContent = list.length;
+          const tbody = document.getElementById("reviews-table-body");
+          if (list.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="5" style="color: var(--muted);">هیچ کۆمێنتێک تۆمار نەکراوە.</td></tr>';
+            return;
+          }
+          tbody.innerHTML = list.map((r) => `
             <tr>
-              <td>${escapeHtml(dateStr)}</td>
-              <td>${escapeHtml(o.customerName || "-")}</td>
-              <td>${escapeHtml(o.phone || "-")}</td>
-              <td>${escapeHtml([o.city, o.address].filter(Boolean).join(" - ") || "-")}</td>
-              <td>${escapeHtml(o.perfumeName || "-")} (${escapeHtml(o.totalPrice || "0")})</td>
-              <td>${escapeHtml(o.notes || "-")}</td>
-              <td><button type="button" class="btn btn-danger" onclick="deleteOrder('${escapeHtml(o.id)}')">سڕینەوە</button></td>
+              <td>${escapeHtml(r.author || "کڕیار")}</td>
+              <td>${escapeHtml(r.perfumeName || "-")}</td>
+              <td>${escapeHtml(r.rating ?? "-")} / 5</td>
+              <td>${escapeHtml(r.comment || "")}</td>
+              <td><button type="button" class="btn btn-danger" onclick="deleteReview('${escapeHtml(r.id)}')">سڕینەوە</button></td>
             </tr>
-          `;
-        }).join("");
-      });
+          `).join("");
+        },
+        (err) => showPermissionAlertIfNeeded(err)
+      );
 
-      db.collection("visits").onSnapshot((snap) => {
-        visitsCache = snap.docs.map((d) => d.data());
-        renderAnalytics();
-        renderVisitorsSection();
-      });
-
-      db.collection("reviews").onSnapshot((snap) => {
-        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        document.getElementById("reviews-count").textContent = list.length;
-        document.getElementById("reviews-table-body").innerHTML = list.map((r) => `
-          <tr>
-            <td>${escapeHtml(r.author || "کڕیار")}</td>
-            <td>${escapeHtml(r.perfumeName || "-")}</td>
-            <td>${escapeHtml(r.rating ?? "-")} / 5</td>
-            <td>${escapeHtml(r.comment || "")}</td>
-            <td><button type="button" class="btn btn-danger" onclick="deleteReview('${escapeHtml(r.id)}')">سڕینەوە</button></td>
-          </tr>
-        `).join("");
-      });
-
-      db.collection("settings").doc("branding").onSnapshot((doc) => {
-        if (doc.exists && doc.data().faviconData) {
-          document.getElementById("dynamic-favicon").href = doc.data().faviconData;
-        }
-      });
+      db.collection("settings").doc("branding").onSnapshot(
+        (doc) => {
+          if (doc.exists && doc.data().faviconData) {
+            document.getElementById("dynamic-favicon").href = doc.data().faviconData;
+          }
+        },
+        (err) => showPermissionAlertIfNeeded(err)
+      );
     }
   </script>
 </body>
