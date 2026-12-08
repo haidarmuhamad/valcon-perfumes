@@ -377,10 +377,10 @@
         <div class="card">
           <h2 style="margin-top: 0; font-size: 18px;">بەشی سەردانیکەران و وڵاتەکان</h2>
           <div style="font-size: 12px; color: var(--muted); margin-bottom: 14px;">
-            شیکاری ژمارەی سەردانیکەران و ئەو وڵات و شارانەی سەردانی فرۆشگاکەیان کردووە
+            شیکاری ژمارەی سەردانیکەران، جۆری ئامێر (مۆبایل / لەپتۆپ) و ئەو وڵات و شارانەی سەردانی فرۆشگاکەیان کردووە
           </div>
 
-          <div class="grid-3">
+          <div class="grid-4">
             <div class="kpi-card">
               <div class="kpi-label">کۆی سەردانەکان</div>
               <div id="vis-total" class="kpi-value" style="color: #60a5fa;">0</div>
@@ -392,6 +392,10 @@
             <div class="kpi-card">
               <div class="kpi-label">ژمارەی وڵاتەکان</div>
               <div id="vis-countries-count" class="kpi-value" style="color: #facc15;">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">مۆبایل / لەپتۆپ</div>
+              <div id="vis-devices-summary" class="kpi-value" style="color: #c084fc; font-size: 16px;">0 / 0</div>
             </div>
           </div>
         </div>
@@ -667,6 +671,23 @@
         .replace(/"/g, "&quot;");
     }
 
+    function resolveDeviceLabel(visit) {
+      const raw = String(visit?.device || "").trim();
+      if (raw) {
+        if (/mobile|مۆبایل|android|iphone|ipod/i.test(raw)) return "مۆبایل (Mobile)";
+        if (/tablet|تابڵێت|ipad/i.test(raw)) return "تابڵێت (Tablet)";
+        if (/laptop|desktop|کۆمپیوتەر|لەپتۆپ/i.test(raw)) return "لەپتۆپ / کۆمپیوتەر";
+        return raw;
+      }
+      const ua = String(visit?.userAgent || "").trim();
+      if (ua) {
+        if (/Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua)) return "مۆبایل (Mobile)";
+        if (/iPad|Tablet|PlayBook/i.test(ua)) return "تابڵێت (Tablet)";
+        return "لەپتۆپ / کۆمپیوتەر";
+      }
+      return "نەزانراو";
+    }
+
     function compressImageFile(file, maxSide, maxChars) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -879,17 +900,24 @@
       const totalVisits = visitsCache.length;
       const uniqueIds = new Set(visitsCache.map((v) => v.visitorId).filter(Boolean));
       const countryCounts = new Map();
+      let mobileCount = 0;
+      let desktopCount = 0;
 
       for (const v of visitsCache) {
         const cName = (v.country && String(v.country).trim()) || "نەزانراو (Unknown)";
         const cCode = v.countryCode && v.countryCode !== "--" ? ` (${v.countryCode})` : "";
         const label = `${cName}${cCode}`;
         countryCounts.set(label, (countryCounts.get(label) || 0) + 1);
+
+        const dev = resolveDeviceLabel(v);
+        if (dev.startsWith("مۆبایل")) mobileCount += 1;
+        else if (dev.startsWith("لەپتۆپ")) desktopCount += 1;
       }
 
       document.getElementById("vis-total").textContent = totalVisits.toLocaleString();
       document.getElementById("vis-unique").textContent = (uniqueIds.size || totalVisits).toLocaleString();
       document.getElementById("vis-countries-count").textContent = countryCounts.size.toLocaleString();
+      document.getElementById("vis-devices-summary").textContent = `${mobileCount} مۆبایل / ${desktopCount} لەپتۆپ`;
 
       const countriesBody = document.getElementById("countries-table-body");
       const sortedCountries = Array.from(countryCounts.entries()).sort((a, b) => b[1] - a[1]);
@@ -924,12 +952,13 @@
       } else {
         recentBody.innerHTML = sortedVisits.map((v) => {
           const ts = toMillis(v.timestamp || v.createdAt);
-          const locInfo = [v.city, v.device].filter(Boolean).join(" • ") || "-";
+          const deviceLabel = resolveDeviceLabel(v);
+          const locInfo = [v.city, `<span class="pill">${escapeHtml(deviceLabel)}</span>`].filter(Boolean).join(" • ");
           return `
             <tr>
               <td>${escapeHtml(new Date(ts).toLocaleString())}</td>
               <td>${escapeHtml(v.country || "Unknown")}</td>
-              <td>${escapeHtml(locInfo)}</td>
+              <td>${locInfo || "-"}</td>
             </tr>
           `;
         }).join("");
