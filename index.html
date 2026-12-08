@@ -2010,7 +2010,7 @@
       window.open(waUrl, "_blank", "noopener,noreferrer");
     });
 
-    function openDetailModal(item, triggerEl = null) {
+    function openDetailModal(item, triggerEl = null, openOrderForm = false) {
       if (triggerEl) lastTriggerEl = triggerEl;
       activeDetailItem = item;
       const t = translations[currentLang] || translations.ku;
@@ -2069,8 +2069,14 @@
       ordCityInput.placeholder = t.ordCityPlaceholder;
       ordNotesInput.placeholder = t.ordNotesPlaceholder;
       confirmOrderWaBtn.textContent = t.confirmOrderWaBtn;
-      orderFormCard.classList.add("hidden");
-      orderStatusMsg.classList.add("hidden");
+
+      if (openOrderForm) {
+        orderFormCard.classList.remove("hidden");
+        orderStatusMsg.classList.add("hidden");
+      } else {
+        orderFormCard.classList.add("hidden");
+        orderStatusMsg.classList.add("hidden");
+      }
 
       const similar = latestItems.filter((d) => d.id !== item.id && d.category === item.category).slice(0, 3);
       if (similar.length) {
@@ -2097,6 +2103,9 @@
       renderDetailReviews(item.id);
 
       openOverlay(detailModal);
+      if (openOrderForm) {
+        setTimeout(() => ordNameInput.focus(), 60);
+      }
     }
 
     topCloseDetailBtn.addEventListener("click", () => {
@@ -2190,7 +2199,7 @@
 
       renderStorefront(latestItems);
       if (activeDetailItem && detailModal.classList.contains("open")) {
-        openDetailModal(activeDetailItem);
+        openDetailModal(activeDetailItem, lastTriggerEl, !orderFormCard.classList.contains("hidden"));
       }
     }
 
@@ -2389,26 +2398,24 @@
         topWrap.appendChild(barsDiv);
         topWrap.appendChild(priceRow);
 
-        const waLink = document.createElement("a");
-        waLink.className = isOut ? "order-btn out-btn" : "order-btn";
-        waLink.href = buildWhatsAppUrl(d);
-        waLink.target = "_blank";
-        waLink.rel = "noopener noreferrer";
-        waLink.textContent = isOut ? t.outOfStockOrderBtn : t.orderBtn;
-        waLink.addEventListener("click", (e) => {
+        const waBtn = document.createElement("button");
+        waBtn.type = "button";
+        waBtn.className = isOut ? "order-btn out-btn" : "order-btn";
+        waBtn.textContent = isOut ? t.outOfStockOrderBtn : t.orderBtn;
+        waBtn.addEventListener("click", (e) => {
           e.stopPropagation();
-          logOrderToFirestore(d);
+          openDetailModal(d, waBtn, true);
         });
 
-        card.addEventListener("click", () => openDetailModal(d, card));
+        card.addEventListener("click", () => openDetailModal(d, card, false));
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            openDetailModal(d, card);
+            openDetailModal(d, card, false);
           }
         });
         card.appendChild(topWrap);
-        card.appendChild(waLink);
+        card.appendChild(waBtn);
         listEl.appendChild(card);
       });
     }
