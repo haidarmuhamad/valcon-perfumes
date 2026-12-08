@@ -25,7 +25,6 @@
       --text: #f3f4f6;
       --muted: #9ca3af;
       --danger: #ef4444;
-      --success: #10b981;
     }
 
     * { box-sizing: border-box; }
@@ -152,6 +151,12 @@
       gap: 12px;
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
     .kpi-card {
       background: var(--card-2);
       border: 1px solid var(--border);
@@ -208,6 +213,21 @@
       background: var(--gold-soft);
       color: var(--gold);
       border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #222836;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      border-radius: 999px;
     }
 
     .hidden { display: none !important; }
@@ -284,18 +304,19 @@
 
       <!-- تابەکان -->
       <div class="tabs">
-        <button type="button" class="btn tab-btn active" data-tab="analytics-tab">ئامار و داهات (Dropshipping)</button>
+        <button type="button" class="btn tab-btn active" data-tab="analytics-tab">ئامار و داهات</button>
+        <button type="button" class="btn tab-btn" data-tab="visitors-tab">سەردانیکەران و وڵاتەکان</button>
         <button type="button" class="btn tab-btn" data-tab="perfumes-tab">بەڕێوەبردنی عەترەکان</button>
         <button type="button" class="btn tab-btn" data-tab="orders-tab">داواکارییەکان</button>
         <button type="button" class="btn tab-btn" data-tab="reviews-tab">کۆمێنتەکان</button>
         <button type="button" class="btn tab-btn" data-tab="branding-tab">ڕێکخستن و ئایکۆن</button>
       </div>
 
-      <!-- 1. داشبۆردی درۆپشۆپینگ و ئامار -->
+      <!-- 1. داهات و فرۆشتن (ڕۆژانە، هەفتانە، مانگانە، ساڵانە) -->
       <section id="analytics-tab" class="tab-panel card">
         <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
           <div>
-            <h2 style="margin: 0; font-size: 18px;">ڕێژەی داهات، فرۆشتن، و سەردانیکەر</h2>
+            <h2 style="margin: 0; font-size: 18px;">ڕێژەی داهات و فرۆشتن</h2>
             <div style="font-size: 12px; color: var(--muted);">شیکاری ڕۆژانە، هەفتانە، مانگانە و ساڵانە</div>
           </div>
           <div id="analytics-range-buttons" style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -308,7 +329,7 @@
 
         <div class="grid-4" style="margin-bottom: 18px;">
           <div class="kpi-card">
-            <div class="kpi-label">کۆی داهات (ماوەی هەڵبژێردراو)</div>
+            <div class="kpi-label">کۆی داهات</div>
             <div id="kpi-revenue" class="kpi-value" style="color: #facc15;">0</div>
           </div>
           <div class="kpi-card">
@@ -316,7 +337,7 @@
             <div id="kpi-orders" class="kpi-value" style="color: #34d399;">0</div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-label">ژمارەی سەردانیکەر</div>
+            <div class="kpi-label">سەردانیکەر لەم ماوەیەدا</div>
             <div id="kpi-visits" class="kpi-value" style="color: #60a5fa;">0</div>
           </div>
           <div class="kpi-card">
@@ -336,13 +357,76 @@
               </tr>
             </thead>
             <tbody id="analytics-breakdown-body">
-              <tr><td colspan="4" style="color: var(--muted);">چاوەڕوانی بارکردنی داتاکان...</td></tr>
+              <tr><td colspan="4" style="color: var(--muted);">هیچ داتایەک لەم ماوەیەدا تۆمار نەکراوە.</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <!-- 2. بەڕێوەبردنی عەترەکان -->
+      <!-- 2. بەشی سەربەخۆی سەردانیکەران و وڵاتەکان (وەک Analyticsـی تیکتۆک) -->
+      <section id="visitors-tab" class="tab-panel hidden">
+        <div class="card">
+          <h2 style="margin-top: 0; font-size: 18px;">بەشی سەردانیکەران و وڵاتەکان (TikTok Style)</h2>
+          <div style="font-size: 12px; color: var(--muted); margin-bottom: 14px;">
+            زانینی ژمارەی سەردانیکەران و ئەو وڵات و شارانەی سەردانی فرۆشگاکەیان کردووە
+          </div>
+
+          <div class="grid-3">
+            <div class="kpi-card">
+              <div class="kpi-label">کۆی سەردانەکان</div>
+              <div id="vis-total" class="kpi-value" style="color: #60a5fa;">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">سەردانیکەری بێهاوتا (Unique)</div>
+              <div id="vis-unique" class="kpi-value" style="color: #34d399;">0</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">ژمارەی وڵاتەکان</div>
+              <div id="vis-countries-count" class="kpi-value" style="color: #facc15;">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top: 0; font-size: 16px;">سەردانیکەران بەپێی وڵات</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>وڵات</th>
+                    <th>سەردان</th>
+                    <th>ڕێژە</th>
+                  </tr>
+                </thead>
+                <tbody id="countries-table-body">
+                  <tr><td colspan="3" style="color: var(--muted);">هیچ سەردانیکەرێک تۆمار نەکراوە.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top: 0; font-size: 16px;">دوایین سەردانەکان</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>کات</th>
+                    <th>وڵات</th>
+                    <th>شار</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-visits-body">
+                  <tr><td colspan="3" style="color: var(--muted);">هیچ سەردانێک نییە.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. بەڕێوەبردنی عەترەکان -->
       <section id="perfumes-tab" class="tab-panel hidden">
         <div class="card">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
@@ -459,7 +543,7 @@
         </div>
       </section>
 
-      <!-- 3. داواکارییەکان -->
+      <!-- 4. داواکارییەکان -->
       <section id="orders-tab" class="tab-panel card hidden">
         <h2 style="margin-top: 0; font-size: 17px;">داواکاری کڕیاران (<span id="orders-count">0</span>)</h2>
         <div class="table-wrap">
@@ -480,7 +564,7 @@
         </div>
       </section>
 
-      <!-- 4. کۆمێنتەکان -->
+      <!-- 5. کۆمێنتەکان -->
       <section id="reviews-tab" class="tab-panel card hidden">
         <h2 style="margin-top: 0; font-size: 17px;">کۆمێنت و هەڵسەنگاندنەکان (<span id="reviews-count">0</span>)</h2>
         <div class="table-wrap">
@@ -499,7 +583,7 @@
         </div>
       </section>
 
-      <!-- 5. ڕێکخستنی براند و Favicon -->
+      <!-- 6. ڕێکخستنی براند و Favicon -->
       <section id="branding-tab" class="tab-panel card hidden">
         <h2 style="margin-top: 0; font-size: 17px;">ئایکۆنی وێبسایت (Favicon)</h2>
         <div class="field" style="max-width: 400px;">
@@ -584,7 +668,6 @@
         .replace(/"/g, "&quot;");
     }
 
-    // گۆڕینی وێنە بۆ قەبارەی گونجاو تا لە سنووری Firestore Rules (850KB) تێنەپەڕێت
     function compressImageFile(file, maxSide, maxChars) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -709,7 +792,7 @@
       });
     });
 
-    // داشبۆردی درۆپشۆپینگ (ڕۆژانە، هەفتانە، مانگانە، ساڵانە)
+    // یارمەتیدەرەکانی کات و نرخ
     function parseAmount(raw) {
       if (typeof raw === "number" && Number.isFinite(raw)) return raw;
       if (!raw) return 0;
@@ -719,11 +802,11 @@
     }
 
     function toMillis(val) {
-      if (!val) return 0;
+      if (!val) return Date.now();
       if (typeof val === "number") return val < 1e12 ? val * 1000 : val;
       if (typeof val === "object" && typeof val.toMillis === "function") return val.toMillis();
       const parsed = Date.parse(val);
-      return Number.isNaN(parsed) ? 0 : parsed;
+      return Number.isNaN(parsed) ? Date.now() : parsed;
     }
 
     function getRangeStart(range) {
@@ -744,6 +827,7 @@
       return range === "yearly" ? `${yyyy}-${mm}` : `${yyyy}-${mm}-${dd}`;
     }
 
+    // نیشاندانی داهات و فرۆشتن
     function renderAnalytics() {
       const startMs = getRangeStart(currentRange);
       const buckets = new Map();
@@ -753,7 +837,7 @@
 
       for (const v of visitsCache) {
         const ts = toMillis(v.timestamp || v.createdAt);
-        if (!ts || ts < startMs) continue;
+        if (ts < startMs) continue;
         totalVisits += 1;
         const key = formatBucketKey(ts, currentRange);
         const item = buckets.get(key) || { visits: 0, orders: 0, revenue: 0 };
@@ -763,7 +847,7 @@
 
       for (const o of ordersCache) {
         const ts = toMillis(o.timestamp || o.createdAt);
-        if (!ts || ts < startMs) continue;
+        if (ts < startMs) continue;
         const amount = parseAmount(o.totalPrice ?? o.total ?? o.price);
         totalOrders += 1;
         totalRevenue += amount;
@@ -783,7 +867,7 @@
       const tbody = document.getElementById("analytics-breakdown-body");
       const sortedKeys = Array.from(buckets.keys()).sort().reverse();
       if (sortedKeys.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="color: var(--muted);">هیچ داتایەک بۆ ئەم ماوەیە تۆمار نەکراوە.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" style="color: var(--muted);">هیچ داتایەک لەم ماوەیەدا تۆمار نەکراوە.</td></tr>';
         return;
       }
 
@@ -800,6 +884,67 @@
       }).join("");
     }
 
+    // نیشاندانی بەشی سەربەخۆی سەردانیکەران و وڵاتەکان
+    function renderVisitorsSection() {
+      const totalVisits = visitsCache.length;
+      const uniqueIds = new Set(visitsCache.map((v) => v.visitorId).filter(Boolean));
+      const countryCounts = new Map();
+
+      for (const v of visitsCache) {
+        const cName = (v.country && String(v.country).trim()) || "نەزانراو (Unknown)";
+        const cCode = v.countryCode && v.countryCode !== "--" ? ` (${v.countryCode})` : "";
+        const label = `${cName}${cCode}`;
+        countryCounts.set(label, (countryCounts.get(label) || 0) + 1);
+      }
+
+      document.getElementById("vis-total").textContent = totalVisits.toLocaleString();
+      document.getElementById("vis-unique").textContent = (uniqueIds.size || totalVisits).toLocaleString();
+      document.getElementById("vis-countries-count").textContent = countryCounts.size.toLocaleString();
+
+      const countriesBody = document.getElementById("countries-table-body");
+      const sortedCountries = Array.from(countryCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+      if (sortedCountries.length === 0) {
+        countriesBody.innerHTML = '<tr><td colspan="3" style="color: var(--muted);">هیچ سەردانیکەرێک تۆمار نەکراوە.</td></tr>';
+      } else {
+        countriesBody.innerHTML = sortedCountries.map(([countryLabel, count]) => {
+          const pct = totalVisits > 0 ? ((count / totalVisits) * 100).toFixed(1) : "0.0";
+          return `
+            <tr>
+              <td>
+                <strong>${escapeHtml(countryLabel)}</strong>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${pct}%;"></div>
+                </div>
+              </td>
+              <td>${count.toLocaleString()}</td>
+              <td><span class="pill">${pct}%</span></td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      const recentBody = document.getElementById("recent-visits-body");
+      const sortedVisits = [...visitsCache]
+        .sort((a, b) => toMillis(b.timestamp || b.createdAt) - toMillis(a.timestamp || a.createdAt))
+        .slice(0, 20);
+
+      if (sortedVisits.length === 0) {
+        recentBody.innerHTML = '<tr><td colspan="3" style="color: var(--muted);">هیچ سەردانێک نییە.</td></tr>';
+      } else {
+        recentBody.innerHTML = sortedVisits.map((v) => {
+          const ts = toMillis(v.timestamp || v.createdAt);
+          return `
+            <tr>
+              <td>${escapeHtml(new Date(ts).toLocaleString())}</td>
+              <td>${escapeHtml(v.country || "Unknown")}</td>
+              <td>${escapeHtml(v.city || "-")}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
     document.querySelectorAll("#analytics-range-buttons .range-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         currentRange = btn.getAttribute("data-range");
@@ -810,7 +955,7 @@
       });
     });
 
-    // فۆرمی عەترەکان (گونجاو لەگەڵ Firestore Rules)
+    // فۆرمی عەترەکان
     document.getElementById("p-image-file").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       const status = document.getElementById("perfume-status");
@@ -972,12 +1117,15 @@
       status.textContent = "ئایکۆن سڕایەوە.";
     });
 
-    // دەستپێکردنی داتاکان دوای چوونەژوورەوە و 2FA
+    // گوێگرتن لە داتاکانی Firestore
     let listenersStarted = false;
     function initStudio(user) {
       document.getElementById("auth-section").classList.add("hidden");
       document.getElementById("studio-section").classList.remove("hidden");
       document.getElementById("admin-user-label").textContent = "چوونەژوورەوە: " + user.email;
+
+      renderAnalytics();
+      renderVisitorsSection();
 
       if (listenersStarted) return;
       listenersStarted = true;
@@ -995,7 +1143,7 @@
         const tbody = document.getElementById("orders-table-body");
         tbody.innerHTML = ordersCache.map((o) => {
           const ts = toMillis(o.timestamp || o.createdAt);
-          const dateStr = ts ? new Date(ts).toLocaleString() : "-";
+          const dateStr = new Date(ts).toLocaleString();
           return `
             <tr>
               <td>${escapeHtml(dateStr)}</td>
@@ -1013,6 +1161,7 @@
       db.collection("visits").onSnapshot((snap) => {
         visitsCache = snap.docs.map((d) => d.data());
         renderAnalytics();
+        renderVisitorsSection();
       });
 
       db.collection("reviews").onSnapshot((snap) => {
