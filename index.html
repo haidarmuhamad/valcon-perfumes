@@ -552,15 +552,130 @@
       border-color: var(--accent-warm);
       transform: scale(1.05);
     }
+    .detail-img-wrap {
+      position: relative;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      cursor: zoom-in;
+    }
     .detail-img {
       width: 100%;
-      max-height: 270px;
+      max-height: 290px;
       object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 14px;
       display: block;
-      border: 1px solid var(--line);
+      transition: transform 0.25s ease;
     }
+    .detail-img-wrap:hover .detail-img {
+      transform: scale(1.015);
+    }
+    .detail-expand-hint {
+      position: absolute;
+      bottom: 10px;
+      inset-inline-end: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(7, 8, 11, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line-silver);
+      color: var(--silver-bright);
+      font-size: 0.76rem;
+      font-weight: 600;
+      pointer-events: none;
+    }
+
+    /* Full-Screen Image Lightbox */
+    .fullscreen-viewer {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(3, 4, 6, 0.96);
+      backdrop-filter: blur(14px);
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 20px 22px;
+    }
+    .fullscreen-viewer.open {
+      display: flex;
+    }
+    .fs-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 2;
+    }
+    .fs-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--silver-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .fs-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .fs-tool-btn {
+      width: auto;
+      height: 36px;
+      margin: 0;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: rgba(24, 27, 34, 0.9);
+      color: var(--silver-bright);
+      border: 1px solid var(--line-silver);
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .fs-tool-btn:hover {
+      border-color: var(--accent-warm);
+      background: var(--accent-tint);
+    }
+    .fs-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: auto;
+      padding: 12px 0;
+      cursor: zoom-in;
+    }
+    .fs-stage.zoomed {
+      cursor: zoom-out;
+    }
+    .fs-image {
+      max-width: 100%;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      transform-origin: center center;
+      transition: transform 0.2s ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .fs-caption {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .pyramid-box {
       margin-top: 12px;
       background: var(--surface-2);
@@ -968,7 +1083,16 @@
         </button>
       </div>
 
-      <img id="detail-img" class="detail-img" src="" alt="" style="display: none;" />
+      <div id="detail-img-wrap" class="detail-img-wrap" style="display: none;" role="button" tabindex="0">
+        <img id="detail-img" class="detail-img" src="" alt="" />
+        <span id="detail-expand-hint" class="detail-expand-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+          <span id="expand-hint-text">Full Screen</span>
+        </span>
+      </div>
+
       <h3 id="detail-title"></h3>
       <div id="detail-rating-summary" class="rating-summary"></div>
       <p id="detail-notes" style="color: var(--muted); white-space: pre-line; margin: 6px 0 0;"></p>
@@ -1026,6 +1150,23 @@
     </div>
   </div>
 
+  <!-- Full-Screen Image Viewer -->
+  <div id="fullscreen-viewer" class="fullscreen-viewer" role="dialog" aria-modal="true" aria-label="Full screen image viewer">
+    <div class="fs-topbar">
+      <div id="fs-title" class="fs-title">VALCONPERFUMES</div>
+      <div class="fs-controls">
+        <button id="fs-zoom-out" class="fs-tool-btn" type="button" title="Zoom Out">-</button>
+        <span id="fs-zoom-label" class="fs-tool-btn" style="cursor: default;">100%</span>
+        <button id="fs-zoom-in" class="fs-tool-btn" type="button" title="Zoom In">+</button>
+        <button id="fs-close-btn" class="fs-tool-btn" type="button">✕</button>
+      </div>
+    </div>
+    <div id="fs-stage" class="fs-stage">
+      <img id="fs-image" class="fs-image" src="" alt="" />
+    </div>
+    <div id="fs-caption" class="fs-caption"></div>
+  </div>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import {
@@ -1078,6 +1219,8 @@
         modalEyebrow: "کۆلێکشنی VALCON",
         closeAriaLabel: "داخستنی وردەکاری عەتر",
         closeBtnLabel: "گەڕانەوە بۆ فرۆشگا",
+        expandHint: "بینینی تەواو شاشە",
+        fsCaption: "کرتە بکە بۆ گەورەکردن یان Esc دابگرە بۆ گەڕانەوە",
         similarHeading: "عەتری هاوشێوە",
         reviewsHeading: "هەڵسەنگاندن و ڕای بەکارهێنەران",
         outOfFive: "لە 5.0",
@@ -1156,6 +1299,8 @@
         modalEyebrow: "مجموعة VALCON",
         closeAriaLabel: "إغلاق تفاصيل العطر",
         closeBtnLabel: "العودة إلى المتجر",
+        expandHint: "عرض بملء الشاشة",
+        fsCaption: "انقر للتكبير أو اضغط Esc للعودة",
         similarHeading: "عطور مشابهة",
         reviewsHeading: "التقييمات وآراء المستخدمين",
         outOfFive: "من 5.0",
@@ -1234,6 +1379,8 @@
         modalEyebrow: "VALCON COLLECTION",
         closeAriaLabel: "Close fragrance details",
         closeBtnLabel: "Back to Storefront",
+        expandHint: "Full Screen",
+        fsCaption: "Tap to zoom or press Esc to return",
         similarHeading: "Similar Fragrances",
         reviewsHeading: "Ratings & User Reviews",
         outOfFive: "out of 5.0",
@@ -1305,7 +1452,9 @@
     const detailModal = document.getElementById("detail-modal");
     const modalEyebrow = document.getElementById("modal-eyebrow");
     const topCloseDetailBtn = document.getElementById("top-close-detail-btn");
+    const detailImgWrap = document.getElementById("detail-img-wrap");
     const detailImg = document.getElementById("detail-img");
+    const expandHintText = document.getElementById("expand-hint-text");
     const detailTitle = document.getElementById("detail-title");
     const detailRatingSummary = document.getElementById("detail-rating-summary");
     const detailNotes = document.getElementById("detail-notes");
@@ -1318,6 +1467,16 @@
     const closeDetailBtn = document.getElementById("close-detail-btn");
     const similarSection = document.getElementById("similar-section");
     const similarList = document.getElementById("similar-list");
+
+    const fullscreenViewer = document.getElementById("fullscreen-viewer");
+    const fsTitle = document.getElementById("fs-title");
+    const fsStage = document.getElementById("fs-stage");
+    const fsImage = document.getElementById("fs-image");
+    const fsCaption = document.getElementById("fs-caption");
+    const fsZoomLabel = document.getElementById("fs-zoom-label");
+    const fsZoomIn = document.getElementById("fs-zoom-in");
+    const fsZoomOut = document.getElementById("fs-zoom-out");
+    const fsCloseBtn = document.getElementById("fs-close-btn");
 
     const scoreAvgNum = document.getElementById("score-avg-num");
     const scoreOutOf = document.getElementById("score-out-of");
@@ -1334,6 +1493,66 @@
     let latestReviews = [];
     let activeDetailItem = null;
     let selectedStar = 5;
+    let fsScale = 1;
+
+    function applyFsZoom(nextScale) {
+      fsScale = Math.min(2.5, Math.max(1, Number(nextScale.toFixed(2))));
+      fsImage.style.transform = `scale(${fsScale})`;
+      fsZoomLabel.textContent = `${Math.round(fsScale * 100)}%`;
+      fsStage.classList.toggle("zoomed", fsScale > 1);
+    }
+
+    function openFullscreenViewer(src, title) {
+      if (!isSafeImageSrc(src)) return;
+      const t = translations[currentLang] || translations.ku;
+      fsImage.src = src;
+      fsImage.alt = title || "VALCONPERFUMES";
+      fsTitle.textContent = title || "VALCONPERFUMES";
+      fsCaption.textContent = t.fsCaption;
+      applyFsZoom(1);
+      fullscreenViewer.classList.add("open");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeFullscreenViewer() {
+      fullscreenViewer.classList.remove("open");
+      applyFsZoom(1);
+      if (!detailModal.classList.contains("open") && !document.querySelector(".overlay-modal.open")) {
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    detailImgWrap.addEventListener("click", () => {
+      if (isSafeImageSrc(detailImg.src)) {
+        openFullscreenViewer(detailImg.src, detailTitle.textContent);
+      }
+    });
+
+    detailImgWrap.addEventListener("keydown", (e) => {
+      if ((e.key === "Enter" || e.key === " ") && isSafeImageSrc(detailImg.src)) {
+        e.preventDefault();
+        openFullscreenViewer(detailImg.src, detailTitle.textContent);
+      }
+    });
+
+    fsCloseBtn.addEventListener("click", closeFullscreenViewer);
+
+    fsStage.addEventListener("click", (e) => {
+      if (e.target === fsStage) {
+        closeFullscreenViewer();
+      } else {
+        applyFsZoom(fsScale > 1 ? 1 : 1.75);
+      }
+    });
+
+    fsZoomIn.addEventListener("click", () => applyFsZoom(fsScale + 0.25));
+    fsZoomOut.addEventListener("click", () => applyFsZoom(fsScale - 0.25));
+
+    fsStage.addEventListener("wheel", (e) => {
+      if (!fullscreenViewer.classList.contains("open")) return;
+      e.preventDefault();
+      applyFsZoom(fsScale + (e.deltaY < 0 ? 0.2 : -0.2));
+    }, { passive: false });
 
     function isSafeImageSrc(src) {
       if (!src) return false;
@@ -1392,7 +1611,7 @@
 
     function closeOverlay(el) {
       el.classList.remove("open");
-      if (!document.querySelector(".overlay-modal.open")) {
+      if (!fullscreenViewer.classList.contains("open") && !document.querySelector(".overlay-modal.open")) {
         document.body.classList.remove("modal-open");
       }
       if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
@@ -1590,14 +1809,15 @@
       modalEyebrow.textContent = t.modalEyebrow;
       topCloseDetailBtn.setAttribute("aria-label", t.closeAriaLabel);
       closeDetailBtn.textContent = t.closeBtnLabel;
+      expandHintText.textContent = t.expandHint;
 
       if (isSafeImageSrc(item.image)) {
         detailImg.src = item.image;
         detailImg.alt = item.name || "VALCONPERFUMES";
-        detailImg.style.display = "block";
+        detailImgWrap.style.display = "block";
       } else {
         detailImg.src = "";
-        detailImg.style.display = "none";
+        detailImgWrap.style.display = "none";
       }
 
       detailTitle.textContent = item.name || "";
@@ -1676,8 +1896,12 @@
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && detailModal.classList.contains("open")) {
-        closeOverlay(detailModal);
+      if (e.key === "Escape") {
+        if (fullscreenViewer.classList.contains("open")) {
+          closeFullscreenViewer();
+        } else if (detailModal.classList.contains("open")) {
+          closeOverlay(detailModal);
+        }
       }
     });
 
