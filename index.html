@@ -171,8 +171,13 @@
       max-width: 780px;
       margin: 24px auto 0;
     }
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .search-input {
-      width: 100%;
+      flex: 1 1 280px;
       margin: 0;
       padding: 11px 16px;
       border-radius: 10px;
@@ -181,9 +186,23 @@
       color: var(--text);
       font-size: 0.94rem;
     }
-    .search-input:focus {
+    .search-input:focus,
+    .sort-select:focus {
       outline: none;
       border-color: var(--silver);
+    }
+    .sort-select {
+      width: auto;
+      min-width: 185px;
+      margin: 0;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
     }
     .cat-pills {
       display: flex;
@@ -371,6 +390,7 @@
     }
     .order-btn {
       display: block;
+      width: 100%;
       text-align: center;
       text-decoration: none;
       background: var(--wa);
@@ -380,7 +400,14 @@
       border-radius: 9px;
       margin-top: 12px;
       font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
       transition: filter 0.2s ease;
+    }
+    .order-btn.out-btn {
+      background: var(--surface-2);
+      color: var(--silver-bright);
+      border: 1px solid var(--line-silver);
     }
     .order-btn:hover {
       filter: brightness(1.08);
@@ -495,6 +522,7 @@
       justify-content: center;
       padding: 18px;
       z-index: 40;
+      overscroll-behavior: contain;
     }
     .overlay-modal.open {
       display: flex;
@@ -509,6 +537,8 @@
       max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
     }
     .modal-header-bar {
@@ -600,6 +630,7 @@
       flex-direction: column;
       justify-content: space-between;
       padding: 16px 20px 22px;
+      overscroll-behavior: contain;
     }
     .fullscreen-viewer.open {
       display: flex;
@@ -653,6 +684,7 @@
       overflow: auto;
       padding: 12px 0;
       cursor: zoom-in;
+      -webkit-overflow-scrolling: touch;
     }
     .fs-stage.zoomed {
       cursor: zoom-out;
@@ -674,6 +706,20 @@
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
+    }
+
+    /* Order Form Inside Modal */
+    .order-form-card {
+      margin-top: 12px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--line-silver);
+      border-radius: 12px;
+    }
+    .order-form-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
     }
 
     .pyramid-box {
@@ -959,6 +1005,9 @@
       color: var(--text);
       border-color: var(--line-silver);
     }
+    .hidden {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -1003,7 +1052,15 @@
     <p id="hero-subtitle">عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن</p>
 
     <div class="controls">
-      <input id="search-input" class="search-input" type="search" placeholder="گەڕان بەدوای ناو یان نۆتەی عەتر..." />
+      <div class="search-row">
+        <input id="search-input" class="search-input" type="search" placeholder="گەڕان بەدوای ناو، نۆتە یان بۆنەی گونجاو..." />
+        <select id="sort-select" class="sort-select" aria-label="Sort fragrances">
+          <option value="featured">هەڵبژێردراو و نوێترین</option>
+          <option value="rating">زۆرترین هەڵسەنگاندن</option>
+          <option value="price_asc">نرخ: لە کەم بۆ زۆر</option>
+          <option value="price_desc">نرخ: لە زۆر بۆ کەم</option>
+        </select>
+      </div>
       <div id="cat-pills" class="cat-pills">
         <button type="button" class="cat-pill active" data-cat="all" id="cat-all">هەمووی</button>
         <button type="button" class="cat-pill" data-cat="men" id="cat-men">پیاوانە</button>
@@ -1106,7 +1163,16 @@
         <div id="detail-old-price" class="old-price"></div>
       </div>
 
-      <a id="detail-wa-btn" class="order-btn" href="#" target="_blank" rel="noopener noreferrer"></a>
+      <button id="toggle-order-form-btn" class="order-btn" type="button"></button>
+
+      <div id="order-form-card" class="order-form-card hidden">
+        <div id="order-form-note" class="order-form-note"></div>
+        <input id="ord-name" type="text" maxlength="100" placeholder="ناو" />
+        <input id="ord-phone" type="tel" maxlength="40" dir="ltr" placeholder="ژمارە مۆبایل" />
+        <input id="ord-city" type="text" maxlength="120" placeholder="شار و ناونیشان" />
+        <textarea id="ord-notes" maxlength="500" placeholder="تێبینی (ئارەزوویی)"></textarea>
+        <button id="confirm-order-wa-btn" class="order-btn" type="button"></button>
+      </div>
 
       <div id="similar-section" class="similar-section" style="display: none;">
         <h4 id="similar-heading" style="margin: 0;">عەتری هاوشێوە</h4>
@@ -1195,7 +1261,13 @@
         dir: "rtl",
         langAttr: "ku",
         subtitle: "عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن",
-        searchPlaceholder: "گەڕان بەدوای ناو یان نۆتەی عەتر...",
+        searchPlaceholder: "گەڕان بەدوای ناو، نۆتە یان بۆنەی گونجاو (شەوانە، زستانە، دیاری)...",
+        sortOptions: {
+          featured: "ڕیزکردن: هەڵبژێردراو و نوێترین",
+          rating: "ڕیزکردن: زۆرترین هەڵسەنگاندن",
+          price_asc: "نرخ: لە کەم بۆ زۆر",
+          price_desc: "نرخ: لە زۆر بۆ کەم"
+        },
         cats: {
           all: "هەمووی",
           men: "پیاوانە",
@@ -1244,6 +1316,13 @@
         noMatchDesc: "بە وشەیەکی تر بگەڕێ یان فلتەرەکە بگۆڕە.",
         resetFilterBtn: "پیشاندانی هەموو عەترەکان",
         orderBtn: "داواکردن لە وەتسئەپ",
+        outOfStockOrderBtn: "پرسیارکردن بۆ گەیشتنەوەی عەترەکە",
+        orderFormNote: "زانیارییەکانت بنووسە بۆ تۆمارکردنی داواکاری و ناردنی بۆ وەتسئەپ:",
+        ordNamePlaceholder: "ناوی تەواو",
+        ordPhonePlaceholder: "ژمارەی مۆبایل (نموونە: 0771...)",
+        ordCityPlaceholder: "شار و ناونیشان",
+        ordNotesPlaceholder: "تێبینی یان کاتی گونجاوی گەیاندن (ئارەزوویی)",
+        confirmOrderWaBtn: "تۆمارکردن و ناردن لە وەتسئەپ",
         copyright: "هەموو مافێک پارێزراوە بۆ",
         aboutTitle: "ناساندنی VALCONPERFUMES",
         aboutText: "لە VALCONPERFUMES عەترەکان بە وردی هەڵدەبژێردرێن لەسەر بنەمای کوالێتیی بۆن، جێگیربوون و گونجان لەگەڵ کەسایەتیی مۆدێرن و ئۆفەری تایبەتی وەک داشکاندن و گەیاندنی گونجاو بۆ کڕیاران.",
@@ -1267,15 +1346,26 @@
           }
         ],
         waIntro: "سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترە داوا بکەم:",
+        waRestockIntro: "سڵاو VALCONPERFUMES، دەپرسم ئەم عەترە کەی بەردەست دەبێتەوە؟",
         waName: "ناو",
         waSize: "قەبارە",
-        waPrice: "نرخ"
+        waPrice: "نرخ",
+        waCustomer: "کڕیار",
+        waPhone: "تەلەفۆن",
+        waCity: "شار و ناونیشان",
+        waNotes: "تێبینی"
       },
       ar: {
         dir: "rtl",
         langAttr: "ar",
         subtitle: "عطور أصلية مختارة للشخصية العصرية",
-        searchPlaceholder: "ابحث عن اسم العطر أو النوتات...",
+        searchPlaceholder: "ابحث عن اسم العطر، النوتات أو المناسبة...",
+        sortOptions: {
+          featured: "الترتيب: المختار والأحدث",
+          rating: "الترتيب: الأعلى تقييماً",
+          price_asc: "السعر: من الأقل إلى الأعلى",
+          price_desc: "السعر: من الأعلى إلى الأقل"
+        },
         cats: {
           all: "الكل",
           men: "رجالي",
@@ -1324,6 +1414,13 @@
         noMatchDesc: "جرب كلمة بحث أخرى أو غيّر التصنيف.",
         resetFilterBtn: "عرض جميع العطور",
         orderBtn: "طلب عبر واتساب",
+        outOfStockOrderBtn: "السؤال عن توفر العطر مجدداً",
+        orderFormNote: "أدخل بياناتك لتسجيل الطلب وإرساله عبر واتساب:",
+        ordNamePlaceholder: "الاسم الكامل",
+        ordPhonePlaceholder: "رقم الهاتف",
+        ordCityPlaceholder: "المدينة والعنوان",
+        ordNotesPlaceholder: "ملاحظات إضافية (اختياري)",
+        confirmOrderWaBtn: "تأكيد وإرسال عبر واتساب",
         copyright: "جميع الحقوق محفوظة لـ",
         aboutTitle: "عن VALCONPERFUMES",
         aboutText: "في VALCONPERFUMES نختار العطور بعناية من حيث جودة الرائحة والثبات والتناغم مع الشخصية العصرية مع عروض وتخفيضات مميزة لعملائنا.",
@@ -1347,15 +1444,26 @@
           }
         ],
         waIntro: "مرحباً VALCONPERFUMES، أرغب بطلب هذا العطر:",
+        waRestockIntro: "مرحباً VALCONPERFUMES، أستفسر عن موعد توفر هذا العطر مجدداً:",
         waName: "الاسم",
         waSize: "الحجم",
-        waPrice: "السعر"
+        waPrice: "السعر",
+        waCustomer: "العميل",
+        waPhone: "الهاتف",
+        waCity: "المدينة والعنوان",
+        waNotes: "ملاحظات"
       },
       en: {
         dir: "ltr",
         langAttr: "en",
         subtitle: "Authentic & refined fragrances crafted for the modern presence",
-        searchPlaceholder: "Search by fragrance name or notes...",
+        searchPlaceholder: "Search by fragrance name, notes, or occasion...",
+        sortOptions: {
+          featured: "Sort: Featured & Newest",
+          rating: "Sort: Highest Rated",
+          price_asc: "Price: Low to High",
+          price_desc: "Price: High to Low"
+        },
         cats: {
           all: "All",
           men: "Men",
@@ -1404,6 +1512,13 @@
         noMatchDesc: "Try another keyword or switch the category filter.",
         resetFilterBtn: "Show All Fragrances",
         orderBtn: "Order on WhatsApp",
+        outOfStockOrderBtn: "Ask When Back in Stock",
+        orderFormNote: "Enter your details to log the request and open WhatsApp:",
+        ordNamePlaceholder: "Full name",
+        ordPhonePlaceholder: "Phone number",
+        ordCityPlaceholder: "City & address",
+        ordNotesPlaceholder: "Notes or preferred delivery time (optional)",
+        confirmOrderWaBtn: "Log & Send on WhatsApp",
         copyright: "All rights reserved for",
         aboutTitle: "About VALCONPERFUMES",
         aboutText: "At VALCONPERFUMES, fragrances are curated for scent character, lasting presence, and modern refinement, paired with seasonal offers and discounts.",
@@ -1427,14 +1542,20 @@
           }
         ],
         waIntro: "Hello VALCONPERFUMES, I would like to order this perfume:",
+        waRestockIntro: "Hello VALCONPERFUMES, when will this fragrance be back in stock?",
         waName: "Name",
         waSize: "Size",
-        waPrice: "Price"
+        waPrice: "Price",
+        waCustomer: "Customer",
+        waPhone: "Phone",
+        waCity: "City & Address",
+        waNotes: "Notes"
       }
     };
 
     let currentLang = "ku";
     let activeCat = "all";
+    let activeSort = "featured";
     let searchQuery = "";
     let lastTriggerEl = null;
 
@@ -1443,6 +1564,7 @@
 
     const listEl = document.getElementById("perfumes-list");
     const searchInput = document.getElementById("search-input");
+    const sortSelect = document.getElementById("sort-select");
 
     const heroBrandIcon = document.getElementById("hero-brand-icon");
     const circleFallbackMark = document.getElementById("circle-fallback-mark");
@@ -1463,7 +1585,16 @@
     const detailOffer = document.getElementById("detail-offer");
     const detailPrice = document.getElementById("detail-price");
     const detailOldPrice = document.getElementById("detail-old-price");
-    const detailWaBtn = document.getElementById("detail-wa-btn");
+
+    const toggleOrderFormBtn = document.getElementById("toggle-order-form-btn");
+    const orderFormCard = document.getElementById("order-form-card");
+    const orderFormNote = document.getElementById("order-form-note");
+    const ordNameInput = document.getElementById("ord-name");
+    const ordPhoneInput = document.getElementById("ord-phone");
+    const ordCityInput = document.getElementById("ord-city");
+    const ordNotesInput = document.getElementById("ord-notes");
+    const confirmOrderWaBtn = document.getElementById("confirm-order-wa-btn");
+
     const closeDetailBtn = document.getElementById("close-detail-btn");
     const similarSection = document.getElementById("similar-section");
     const similarList = document.getElementById("similar-list");
@@ -1495,11 +1626,22 @@
     let selectedStar = 5;
     let fsScale = 1;
 
+    function parsePriceValue(raw) {
+      if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+      if (!raw) return 0;
+      const num = parseFloat(String(raw).replace(/[^0-9.-]/g, ""));
+      return Number.isFinite(num) ? num : 0;
+    }
+
     function applyFsZoom(nextScale) {
       fsScale = Math.min(2.5, Math.max(1, Number(nextScale.toFixed(2))));
       fsImage.style.transform = `scale(${fsScale})`;
       fsZoomLabel.textContent = `${Math.round(fsScale * 100)}%`;
       fsStage.classList.toggle("zoomed", fsScale > 1);
+      if (fsScale <= 1) {
+        fsStage.scrollTop = 0;
+        fsStage.scrollLeft = 0;
+      }
     }
 
     function openFullscreenViewer(src, title) {
@@ -1781,19 +1923,40 @@
       }
     });
 
-    function buildWhatsAppUrl(perfume) {
+    function buildWhatsAppUrl(perfume, details = {}) {
       const t = translations[currentLang] || translations.ku;
-      const parts = [t.waIntro, `• ${t.waName}: ${perfume.name || "-"}`];
+      const isOut = perfume.stock === "out_of_stock";
+      const parts = [
+        isOut ? t.waRestockIntro : t.waIntro,
+        `• ${t.waName}: ${perfume.name || "-"}`
+      ];
       if (perfume.size) parts.push(`• ${t.waSize}: ${perfume.size}`);
       if (perfume.price) parts.push(`• ${t.waPrice}: ${perfume.price}`);
+      if (details.customerName) parts.push(`• ${t.waCustomer}: ${details.customerName}`);
+      if (details.phone) parts.push(`• ${t.waPhone}: ${details.phone}`);
+      if (details.city) parts.push(`• ${t.waCity}: ${details.city}`);
+      if (details.notes) parts.push(`• ${t.waNotes}: ${details.notes}`);
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(parts.join("\n"))}`;
     }
 
-    async function logWhatsAppOrder(perfume) {
+    async function logOrderToFirestore(perfume, details = {}) {
+      const amount = parsePriceValue(perfume.price);
+      const isOut = perfume.stock === "out_of_stock";
+      const combinedNotes = [
+        isOut ? "[Restock Inquiry]" : "",
+        details.notes || ""
+      ].filter(Boolean).join(" ").trim();
+
       try {
         await addDoc(collection(db, "orders"), {
           perfumeId: perfume.id || "",
           perfumeName: perfume.name || "",
+          customerName: details.customerName || "",
+          phone: details.phone || "",
+          city: details.city || "",
+          address: details.city || "",
+          notes: combinedNotes,
+          totalPrice: isOut ? 0 : amount,
           timestamp: Date.now()
         });
       } catch (err) {
@@ -1801,10 +1964,33 @@
       }
     }
 
+    toggleOrderFormBtn.addEventListener("click", () => {
+      orderFormCard.classList.toggle("hidden");
+      if (!orderFormCard.classList.contains("hidden")) {
+        ordNameInput.focus();
+      }
+    });
+
+    confirmOrderWaBtn.addEventListener("click", async () => {
+      if (!activeDetailItem) return;
+      const details = {
+        customerName: ordNameInput.value.trim(),
+        phone: ordPhoneInput.value.trim(),
+        city: ordCityInput.value.trim(),
+        notes: ordNotesInput.value.trim()
+      };
+      const waUrl = buildWhatsAppUrl(activeDetailItem, details);
+      confirmOrderWaBtn.disabled = true;
+      await logOrderToFirestore(activeDetailItem, details);
+      confirmOrderWaBtn.disabled = false;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    });
+
     function openDetailModal(item, triggerEl = null) {
       if (triggerEl) lastTriggerEl = triggerEl;
       activeDetailItem = item;
       const t = translations[currentLang] || translations.ku;
+      const isOut = item.stock === "out_of_stock";
 
       modalEyebrow.textContent = t.modalEyebrow;
       topCloseDetailBtn.setAttribute("aria-label", t.closeAriaLabel);
@@ -1834,7 +2020,8 @@
         detailPyramid.style.display = "none";
       }
 
-      const metaParts = [];
+      const stockLabel = isOut ? t.outOfStock : item.stock === "low_stock" ? t.lowStock : t.inStock;
+      const metaParts = [stockLabel];
       if (item.size) metaParts.push(`${t.sizeLabel}: ${item.size}`);
       if (item.occasion) metaParts.push(`${t.occasionLabel}: ${item.occasion}`);
       detailMeta.textContent = metaParts.join("  •  ");
@@ -1850,9 +2037,15 @@
       detailPrice.textContent = item.price || "";
       detailOldPrice.textContent = item.oldPrice || "";
 
-      detailWaBtn.textContent = t.orderBtn;
-      detailWaBtn.href = buildWhatsAppUrl(item);
-      detailWaBtn.onclick = () => logWhatsAppOrder(item);
+      toggleOrderFormBtn.textContent = isOut ? t.outOfStockOrderBtn : t.orderBtn;
+      toggleOrderFormBtn.className = isOut ? "order-btn out-btn" : "order-btn";
+      orderFormNote.textContent = t.orderFormNote;
+      ordNameInput.placeholder = t.ordNamePlaceholder;
+      ordPhoneInput.placeholder = t.ordPhonePlaceholder;
+      ordCityInput.placeholder = t.ordCityPlaceholder;
+      ordNotesInput.placeholder = t.ordNotesPlaceholder;
+      confirmOrderWaBtn.textContent = t.confirmOrderWaBtn;
+      orderFormCard.classList.add("hidden");
 
       const similar = latestItems.filter((d) => d.id !== item.id && d.category === item.category).slice(0, 3);
       if (similar.length) {
@@ -1914,6 +2107,11 @@
       }, 120);
     });
 
+    sortSelect.addEventListener("change", () => {
+      activeSort = sortSelect.value;
+      renderStorefront(latestItems);
+    });
+
     function setActiveCategory(cat) {
       activeCat = cat;
       document.querySelectorAll(".cat-pill").forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
@@ -1936,6 +2134,11 @@
 
       document.getElementById("hero-subtitle").textContent = t.subtitle;
       searchInput.placeholder = t.searchPlaceholder;
+      sortSelect.options[0].textContent = t.sortOptions.featured;
+      sortSelect.options[1].textContent = t.sortOptions.rating;
+      sortSelect.options[2].textContent = t.sortOptions.price_asc;
+      sortSelect.options[3].textContent = t.sortOptions.price_desc;
+
       document.getElementById("cat-all").textContent = t.cats.all;
       document.getElementById("cat-men").textContent = t.cats.men;
       document.getElementById("cat-women").textContent = t.cats.women;
@@ -1999,7 +2202,20 @@
         return catMatch && searchMatch;
       });
 
-      filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0));
+      filtered.sort((a, b) => {
+        if (activeSort === "price_asc") {
+          return parsePriceValue(a.price) - parsePriceValue(b.price);
+        }
+        if (activeSort === "price_desc") {
+          return parsePriceValue(b.price) - parsePriceValue(a.price);
+        }
+        if (activeSort === "rating") {
+          const ra = getRatingInfo(a.id);
+          const rb = getRatingInfo(b.id);
+          return rb.avg - ra.avg || rb.count - ra.count || (b.createdAt || 0) - (a.createdAt || 0);
+        }
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0);
+      });
 
       if (!filtered.length) {
         listEl.innerHTML = "";
@@ -2019,6 +2235,8 @@
         resetBtn.addEventListener("click", () => {
           searchQuery = "";
           searchInput.value = "";
+          activeSort = "featured";
+          sortSelect.value = "featured";
           setActiveCategory("all");
         });
         emptyCard.appendChild(resetBtn);
@@ -2147,14 +2365,14 @@
         topWrap.appendChild(priceRow);
 
         const waLink = document.createElement("a");
-        waLink.className = "order-btn";
+        waLink.className = isOut ? "order-btn out-btn" : "order-btn";
         waLink.href = buildWhatsAppUrl(d);
         waLink.target = "_blank";
         waLink.rel = "noopener noreferrer";
-        waLink.textContent = t.orderBtn;
+        waLink.textContent = isOut ? t.outOfStockOrderBtn : t.orderBtn;
         waLink.addEventListener("click", (e) => {
           e.stopPropagation();
-          logWhatsAppOrder(d);
+          logOrderToFirestore(d);
         });
 
         card.addEventListener("click", () => openDetailModal(d, card));
