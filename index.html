@@ -708,7 +708,7 @@
       color: var(--muted);
     }
 
-    /* Order Form Inside Modal */
+    /* Order & Inquiry Form Inside Modal */
     .order-form-card {
       margin-top: 12px;
       padding: 14px;
@@ -717,9 +717,15 @@
       border-radius: 12px;
     }
     .order-form-note {
-      font-size: 0.8rem;
-      color: var(--muted);
+      font-size: 0.82rem;
+      color: var(--silver-bright);
       margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .order-status-msg {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: #86efac;
     }
 
     .pyramid-box {
@@ -1167,11 +1173,12 @@
 
       <div id="order-form-card" class="order-form-card hidden">
         <div id="order-form-note" class="order-form-note"></div>
-        <input id="ord-name" type="text" maxlength="100" placeholder="ناو" />
+        <input id="ord-name" type="text" maxlength="100" placeholder="ناوی کڕیار" />
         <input id="ord-phone" type="tel" maxlength="40" dir="ltr" placeholder="ژمارە مۆبایل" />
-        <input id="ord-city" type="text" maxlength="120" placeholder="شار و ناونیشان" />
-        <textarea id="ord-notes" maxlength="500" placeholder="تێبینی (ئارەزوویی)"></textarea>
+        <input id="ord-city" type="text" maxlength="120" placeholder="ناونیشان / شار" />
+        <textarea id="ord-notes" maxlength="500" placeholder="پرسیار یان داواکاری و تێبینییەکەت بنووسە..."></textarea>
         <button id="confirm-order-wa-btn" class="order-btn" type="button"></button>
+        <div id="order-status-msg" class="order-status-msg hidden"></div>
       </div>
 
       <div id="similar-section" class="similar-section" style="display: none;">
@@ -1315,14 +1322,15 @@
         noMatchTitle: "هیچ عەترێک نەدۆزرایەوە",
         noMatchDesc: "بە وشەیەکی تر بگەڕێ یان فلتەرەکە بگۆڕە.",
         resetFilterBtn: "پیشاندانی هەموو عەترەکان",
-        orderBtn: "داواکردن لە وەتسئەپ",
+        orderBtn: "داواکردن یان ناردنی پرسیار",
         outOfStockOrderBtn: "پرسیارکردن بۆ گەیشتنەوەی عەترەکە",
-        orderFormNote: "زانیارییەکانت بنووسە بۆ تۆمارکردنی داواکاری و ناردنی بۆ وەتسئەپ:",
+        orderFormNote: "ناو، ژمارە، ناونیشان و پرسیار یان داواکارییەکەت بنووسە تا لە ئەدمین تۆمار بکرێت:",
         ordNamePlaceholder: "ناوی تەواو",
         ordPhonePlaceholder: "ژمارەی مۆبایل (نموونە: 0771...)",
-        ordCityPlaceholder: "شار و ناونیشان",
-        ordNotesPlaceholder: "تێبینی یان کاتی گونجاوی گەیاندن (ئارەزوویی)",
-        confirmOrderWaBtn: "تۆمارکردن و ناردن لە وەتسئەپ",
+        ordCityPlaceholder: "ناونیشان / شار",
+        ordNotesPlaceholder: "پرسیار یان داواکاری و تێبینییەکەت بنووسە...",
+        confirmOrderWaBtn: "تۆمارکردن لە ئەدمین و ناردن لە وەتسئەپ",
+        orderLoggedMsg: "تۆمار کرا لە سیستەم؛ ئێستا دەکرێت لە وەتسئەپیش بنێردرێت.",
         copyright: "هەموو مافێک پارێزراوە بۆ",
         aboutTitle: "ناساندنی VALCONPERFUMES",
         aboutText: "لە VALCONPERFUMES عەترەکان بە وردی هەڵدەبژێردرێن لەسەر بنەمای کوالێتیی بۆن، جێگیربوون و گونجان لەگەڵ کەسایەتیی مۆدێرن و ئۆفەری تایبەتی وەک داشکاندن و گەیاندنی گونجاو بۆ کڕیاران.",
@@ -1338,7 +1346,7 @@
           },
           {
             q: "چۆن داوا بکەم و گەیاندن چۆنە؟",
-            a: "لەسەر هەر عەترێک کلیک لە «داواکردن لە وەتسئەپ» بکە تا ڕاستەوخۆ داواکارییەکەت بنێردرێت و گەیاندن ڕێک بخرێت."
+            a: "لەسەر هەر عەترێک کلیک لە «داواکردن یان ناردنی پرسیار» بکە و زانیارییەکانت بنووسە تا لە داشبۆردی ئەدمین تۆمار بکرێت و لە وەتسئەپ ڕێک بخرێت."
           },
           {
             q: "ئایا ئۆفەر و داشکاندن هەیە؟",
@@ -1347,13 +1355,14 @@
         ],
         waIntro: "سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترە داوا بکەم:",
         waRestockIntro: "سڵاو VALCONPERFUMES، دەپرسم ئەم عەترە کەی بەردەست دەبێتەوە؟",
+        waQuestionIntro: "سڵاو VALCONPERFUMES، پرسیار یان داواکاریم سەبارەت بەم عەترە هەیە:",
         waName: "ناو",
         waSize: "قەبارە",
         waPrice: "نرخ",
         waCustomer: "کڕیار",
         waPhone: "تەلەفۆن",
-        waCity: "شار و ناونیشان",
-        waNotes: "تێبینی"
+        waCity: "ناونیشان / شار",
+        waNotes: "پرسیار / تێبینی"
       },
       ar: {
         dir: "rtl",
@@ -1413,14 +1422,15 @@
         noMatchTitle: "لا توجد نتائج مطابقة",
         noMatchDesc: "جرب كلمة بحث أخرى أو غيّر التصنيف.",
         resetFilterBtn: "عرض جميع العطور",
-        orderBtn: "طلب عبر واتساب",
+        orderBtn: "طلب أو إرسال سؤال",
         outOfStockOrderBtn: "السؤال عن توفر العطر مجدداً",
-        orderFormNote: "أدخل بياناتك لتسجيل الطلب وإرساله عبر واتساب:",
+        orderFormNote: "اكتب الاسم والرقم والعنوان وسؤالك أو طلبك ليظهر في لوحة الإدارة:",
         ordNamePlaceholder: "الاسم الكامل",
         ordPhonePlaceholder: "رقم الهاتف",
-        ordCityPlaceholder: "المدينة والعنوان",
-        ordNotesPlaceholder: "ملاحظات إضافية (اختياري)",
-        confirmOrderWaBtn: "تأكيد وإرسال عبر واتساب",
+        ordCityPlaceholder: "العنوان / المدينة",
+        ordNotesPlaceholder: "اكتب سؤالك أو طلبك وملاحظاتك...",
+        confirmOrderWaBtn: "تسجيل في الإدارة وإرسال عبر واتساب",
+        orderLoggedMsg: "تم التسجيل في النظام؛ يمكنك الإرسال عبر واتساب أيضاً.",
         copyright: "جميع الحقوق محفوظة لـ",
         aboutTitle: "عن VALCONPERFUMES",
         aboutText: "في VALCONPERFUMES نختار العطور بعناية من حيث جودة الرائحة والثبات والتناغم مع الشخصية العصرية مع عروض وتخفيضات مميزة لعملائنا.",
@@ -1436,7 +1446,7 @@
           },
           {
             q: "كيف أطلب وكيف يتم التوصيل؟",
-            a: "اضغط على «طلب عبر واتساب» لأي عطر لإرسال تفاصيل الطلب وتنسيق التوصيل مباشرة."
+            a: "اضغط على «طلب أو إرسال سؤال» لأي عطر وأدخل بياناتك لتسجيلها في لوحة الإدارة وتنسيق الطلب."
           },
           {
             q: "هل تتوفر عروض وتخفيضات؟",
@@ -1445,13 +1455,14 @@
         ],
         waIntro: "مرحباً VALCONPERFUMES، أرغب بطلب هذا العطر:",
         waRestockIntro: "مرحباً VALCONPERFUMES، أستفسر عن موعد توفر هذا العطر مجدداً:",
+        waQuestionIntro: "مرحباً VALCONPERFUMES، لدي سؤال أو طلب بخصوص هذا العطر:",
         waName: "الاسم",
         waSize: "الحجم",
         waPrice: "السعر",
         waCustomer: "العميل",
         waPhone: "الهاتف",
-        waCity: "المدينة والعنوان",
-        waNotes: "ملاحظات"
+        waCity: "العنوان / المدينة",
+        waNotes: "السؤال / ملاحظات"
       },
       en: {
         dir: "ltr",
@@ -1511,14 +1522,15 @@
         noMatchTitle: "No Matching Fragrances",
         noMatchDesc: "Try another keyword or switch the category filter.",
         resetFilterBtn: "Show All Fragrances",
-        orderBtn: "Order on WhatsApp",
+        orderBtn: "Order or Ask a Question",
         outOfStockOrderBtn: "Ask When Back in Stock",
-        orderFormNote: "Enter your details to log the request and open WhatsApp:",
+        orderFormNote: "Enter your name, phone, address, and question or order so it appears in Admin:",
         ordNamePlaceholder: "Full name",
         ordPhonePlaceholder: "Phone number",
-        ordCityPlaceholder: "City & address",
-        ordNotesPlaceholder: "Notes or preferred delivery time (optional)",
-        confirmOrderWaBtn: "Log & Send on WhatsApp",
+        ordCityPlaceholder: "Address / city",
+        ordNotesPlaceholder: "Write your question, order details, or notes...",
+        confirmOrderWaBtn: "Save to Admin & Open WhatsApp",
+        orderLoggedMsg: "Saved to Admin dashboard; you can also continue on WhatsApp.",
         copyright: "All rights reserved for",
         aboutTitle: "About VALCONPERFUMES",
         aboutText: "At VALCONPERFUMES, fragrances are curated for scent character, lasting presence, and modern refinement, paired with seasonal offers and discounts.",
@@ -1534,7 +1546,7 @@
           },
           {
             q: "How do I order and arrange delivery?",
-            a: "Tap «Order on WhatsApp» on any fragrance to send your order details and coordinate delivery directly."
+            a: "Tap «Order or Ask a Question» on any fragrance and enter your details so they appear in Admin and coordinate delivery."
           },
           {
             q: "Are there offers or discounts?",
@@ -1543,13 +1555,14 @@
         ],
         waIntro: "Hello VALCONPERFUMES, I would like to order this perfume:",
         waRestockIntro: "Hello VALCONPERFUMES, when will this fragrance be back in stock?",
+        waQuestionIntro: "Hello VALCONPERFUMES, I have a question or order regarding this perfume:",
         waName: "Name",
         waSize: "Size",
         waPrice: "Price",
         waCustomer: "Customer",
         waPhone: "Phone",
-        waCity: "City & Address",
-        waNotes: "Notes"
+        waCity: "Address / City",
+        waNotes: "Question / Notes"
       }
     };
 
@@ -1594,6 +1607,7 @@
     const ordCityInput = document.getElementById("ord-city");
     const ordNotesInput = document.getElementById("ord-notes");
     const confirmOrderWaBtn = document.getElementById("confirm-order-wa-btn");
+    const orderStatusMsg = document.getElementById("order-status-msg");
 
     const closeDetailBtn = document.getElementById("close-detail-btn");
     const similarSection = document.getElementById("similar-section");
@@ -1926,8 +1940,14 @@
     function buildWhatsAppUrl(perfume, details = {}) {
       const t = translations[currentLang] || translations.ku;
       const isOut = perfume.stock === "out_of_stock";
+      const intro = isOut
+        ? t.waRestockIntro
+        : details.notes
+        ? t.waQuestionIntro
+        : t.waIntro;
+
       const parts = [
-        isOut ? t.waRestockIntro : t.waIntro,
+        intro,
         `• ${t.waName}: ${perfume.name || "-"}`
       ];
       if (perfume.size) parts.push(`• ${t.waSize}: ${perfume.size}`);
@@ -1940,10 +1960,11 @@
     }
 
     async function logOrderToFirestore(perfume, details = {}) {
+      const t = translations[currentLang] || translations.ku;
       const amount = parsePriceValue(perfume.price);
       const isOut = perfume.stock === "out_of_stock";
       const combinedNotes = [
-        isOut ? "[Restock Inquiry]" : "",
+        isOut ? "[پرسیار بۆ بەردەستبوونەوە]" : "",
         details.notes || ""
       ].filter(Boolean).join(" ").trim();
 
@@ -1959,6 +1980,8 @@
           totalPrice: isOut ? 0 : amount,
           timestamp: Date.now()
         });
+        orderStatusMsg.textContent = t.orderLoggedMsg;
+        orderStatusMsg.classList.remove("hidden");
       } catch (err) {
         console.warn("Order log skipped:", err);
       }
@@ -1967,6 +1990,7 @@
     toggleOrderFormBtn.addEventListener("click", () => {
       orderFormCard.classList.toggle("hidden");
       if (!orderFormCard.classList.contains("hidden")) {
+        orderStatusMsg.classList.add("hidden");
         ordNameInput.focus();
       }
     });
@@ -2046,6 +2070,7 @@
       ordNotesInput.placeholder = t.ordNotesPlaceholder;
       confirmOrderWaBtn.textContent = t.confirmOrderWaBtn;
       orderFormCard.classList.add("hidden");
+      orderStatusMsg.classList.add("hidden");
 
       const similar = latestItems.filter((d) => d.id !== item.id && d.category === item.category).slice(0, 3);
       if (similar.length) {
