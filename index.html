@@ -1813,12 +1813,25 @@
       });
     }
 
+    function detectDeviceType() {
+      const ua = navigator.userAgent || "";
+      const isTablet = /iPad|Tablet|PlayBook/i.test(ua);
+      const isMobile = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua) ||
+        (navigator.maxTouchPoints > 1 && window.innerWidth <= 900 && !isTablet);
+      if (isMobile) return "مۆبایل (Mobile)";
+      if (isTablet) return "تابلێت (Tablet)";
+      return "لەپتۆپ / کۆمپیوتەر (Laptop/Desktop)";
+    }
+
     async function recordVisitOncePerSession() {
       try {
         if (sessionStorage.getItem("valcon_visit_logged")) return;
         sessionStorage.setItem("valcon_visit_logged", "1");
+        const deviceLabel = detectDeviceType();
         await addDoc(collection(db, "visits"), {
-          timestamp: Date.now()
+          timestamp: Date.now(),
+          device: deviceLabel,
+          page: window.location.pathname || "/"
         });
       } catch (err) {
         console.warn("Visit log skipped:", err);
