@@ -1142,10 +1142,18 @@
     }
 
     let listenersStarted = false;
-    function initStudio(user) {
+    async function initStudio(user) {
       document.getElementById("auth-section").classList.add("hidden");
       document.getElementById("studio-section").classList.remove("hidden");
       document.getElementById("admin-user-label").textContent = "چوونەژوورەوە: " + user.email;
+      document.getElementById("firestore-permission-alert").classList.add("hidden");
+
+      try {
+        await user.getIdToken(true);
+        await new Promise((resolve) => setTimeout(resolve, 350));
+      } catch (e) {
+        console.warn("Token refresh skipped:", e);
+      }
 
       renderAnalytics();
       renderVisitorsSection();
