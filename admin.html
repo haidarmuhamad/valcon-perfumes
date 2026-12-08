@@ -1,195 +1,1039 @@
-<section id="dropshipping-analytics" style="font-family: system-ui, sans-serif; background: #0f1115; color: #f3f4f6; padding: 20px; border-radius: 14px; border: 1px solid #242933;">
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px;">
-    <div>
-      <h2 style="margin: 0; font-size: 20px;">داشبۆردی ئامار و داهات (VALCONPERFUMES)</h2>
-      <p style="margin: 4px 0 0; color: #9ca3af; font-size: 13px;">شیکاری ڕۆژانە، هەفتانە، مانگانە و ساڵانە لەسەر بنەمای داواکاری و سەردانەکان</p>
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALCON ADMIN | پانێڵی بەڕێوەبردن</title>
+  <link id="dynamic-favicon" rel="icon" href="data:," />
+
+  <!-- Firebase Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #0b0d11;
+      --card: #131720;
+      --card-2: #191e2a;
+      --border: #262d3d;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .btn {
+      padding: 9px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.15s ease;
+    }
+
+    .btn:hover { border-color: var(--gold); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .auth-box {
+      max-width: 440px;
+      margin: 60px auto;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #111;
+      border-color: var(--gold);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: start;
+      vertical-align: middle;
+    }
+
+    th { color: var(--muted); font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; }
+
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .hidden { display: none !important; }
+
+    .status-msg {
+      font-size: 13px;
+      margin-top: 10px;
+      color: #facc15;
+    }
+
+    .thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: #0f1218;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- بەشی چوونەژوورەوە + 2FA -->
+    <div id="auth-section" class="card auth-box">
+      <div class="brand" style="margin-bottom: 14px;">
+        <div class="brand-badge">V</div>
+        <div>
+          <h2 style="margin: 0; font-size: 18px;">VALCON ADMIN STUDIO</h2>
+          <div style="font-size: 12px; color: var(--muted);">چوونەژوورەوەی پارێزراو بە 2FA</div>
+        </div>
+      </div>
+
+      <form id="login-form">
+        <div class="field">
+          <label>ئیمەیڵی ئەدمین</label>
+          <input type="email" id="admin-email" value="haidar.gyan721@gmail.com" required />
+        </div>
+        <div class="field">
+          <label>وشەی تێپەڕ (Password)</label>
+          <input type="password" id="admin-password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">چوونەژوورەوە و ناردنی کۆدی 2FA</button>
+      </form>
+
+      <form id="otp-form" class="hidden" style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);">
+        <div class="field">
+          <label>کۆدی 6 ژمارەیی (نێردرا بۆ جیمەیڵەکەت)</label>
+          <input type="text" id="otp-input" maxlength="6" inputmode="numeric" placeholder="123456" required />
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="submit" class="btn btn-gold" style="flex: 1;">پشتڕاستکردنەوە</button>
+          <button type="button" id="resend-otp-btn" class="btn">ناردنەوە</button>
+        </div>
+      </form>
+
+      <div id="auth-status" class="status-msg"></div>
     </div>
 
-    <div id="analytics-range-buttons" style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <button type="button" data-range="daily" class="range-btn active-range" style="padding: 8px 14px; border-radius: 8px; border: 1px solid #d4af37; background: #d4af37; color: #111; font-weight: 600; cursor: pointer;">ڕۆژانە</button>
-      <button type="button" data-range="weekly" class="range-btn" style="padding: 8px 14px; border-radius: 8px; border: 1px solid #374151; background: #181c24; color: #e5e7eb; cursor: pointer;">هەفتانە</button>
-      <button type="button" data-range="monthly" class="range-btn" style="padding: 8px 14px; border-radius: 8px; border: 1px solid #374151; background: #181c24; color: #e5e7eb; cursor: pointer;">مانگانە</button>
-      <button type="button" data-range="yearly" class="range-btn" style="padding: 8px 14px; border-radius: 8px; border: 1px solid #374151; background: #181c24; color: #e5e7eb; cursor: pointer;">ساڵانە</button>
+    <!-- بەشی سەرەکی داشبۆرد -->
+    <div id="studio-section" class="hidden">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-badge">V</div>
+          <div>
+            <h1 style="margin: 0; font-size: 18px;">VALCONPERFUMES — Admin Studio</h1>
+            <div id="admin-user-label" style="font-size: 12px; color: var(--muted);"></div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <a href="/" class="btn" style="text-decoration: none;">بینینی فرۆشگا</a>
+          <button type="button" id="logout-btn" class="btn btn-danger">چوونەدەرەوە</button>
+        </div>
+      </header>
+
+      <!-- تابەکان -->
+      <div class="tabs">
+        <button type="button" class="btn tab-btn active" data-tab="analytics-tab">ئامار و داهات (Dropshipping)</button>
+        <button type="button" class="btn tab-btn" data-tab="perfumes-tab">بەڕێوەبردنی عەترەکان</button>
+        <button type="button" class="btn tab-btn" data-tab="orders-tab">داواکارییەکان</button>
+        <button type="button" class="btn tab-btn" data-tab="reviews-tab">کۆمێنتەکان</button>
+        <button type="button" class="btn tab-btn" data-tab="branding-tab">ڕێکخستن و ئایکۆن</button>
+      </div>
+
+      <!-- 1. داشبۆردی درۆپشۆپینگ و ئامار -->
+      <section id="analytics-tab" class="tab-panel card">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <div>
+            <h2 style="margin: 0; font-size: 18px;">ڕێژەی داهات، فرۆشتن، و سەردانیکەر</h2>
+            <div style="font-size: 12px; color: var(--muted);">شیکاری ڕۆژانە، هەفتانە، مانگانە و ساڵانە</div>
+          </div>
+          <div id="analytics-range-buttons" style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" data-range="daily" class="btn btn-gold range-btn">ڕۆژانە</button>
+            <button type="button" data-range="weekly" class="btn range-btn">هەفتانە</button>
+            <button type="button" data-range="monthly" class="btn range-btn">مانگانە</button>
+            <button type="button" data-range="yearly" class="btn range-btn">ساڵانە</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 18px;">
+          <div class="kpi-card">
+            <div class="kpi-label">کۆی داهات (ماوەی هەڵبژێردراو)</div>
+            <div id="kpi-revenue" class="kpi-value" style="color: #facc15;">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ژمارەی فرۆشتن / داواکاری</div>
+            <div id="kpi-orders" class="kpi-value" style="color: #34d399;">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ژمارەی سەردانیکەر</div>
+            <div id="kpi-visits" class="kpi-value" style="color: #60a5fa;">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">ڕێژەی گۆڕین (Conversion)</div>
+            <div id="kpi-conversion" class="kpi-value" style="color: #c084fc;">0%</div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ماوە</th>
+                <th>سەردانیکەر</th>
+                <th>فرۆشتن</th>
+                <th>داهات</th>
+              </tr>
+            </thead>
+            <tbody id="analytics-breakdown-body">
+              <tr><td colspan="4" style="color: var(--muted);">چاوەڕوانی بارکردنی داتاکان...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. بەڕێوەبردنی عەترەکان -->
+      <section id="perfumes-tab" class="tab-panel hidden">
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h2 id="perfume-form-title" style="margin: 0; font-size: 17px;">زیادکردنی عەتری نوێ</h2>
+            <button type="button" id="reset-perfume-form" class="btn hidden">پاشگەزبوونەوە لە دەستکاری</button>
+          </div>
+
+          <form id="perfume-form">
+            <input type="hidden" id="perfume-edit-id" />
+            <input type="hidden" id="perfume-existing-createdAt" />
+
+            <div class="grid-3">
+              <div class="field">
+                <label>ناوی عەتر *</label>
+                <input type="text" id="p-name" maxlength="160" required placeholder="نموونە: Dior Sauvage Elixir" />
+              </div>
+              <div class="field">
+                <label>نرخ</label>
+                <input type="text" id="p-price" maxlength="80" placeholder="نموونە: 45,000 IQD" />
+              </div>
+              <div class="field">
+                <label>نرخی کۆن (پێش داشکاندن)</label>
+                <input type="text" id="p-oldPrice" maxlength="80" placeholder="نموونە: 55,000 IQD" />
+              </div>
+              <div class="field">
+                <label>دەقی ئۆفەر</label>
+                <input type="text" id="p-offerText" maxlength="200" placeholder="نموونە: داشکاندنی تایبەت" />
+              </div>
+              <div class="field">
+                <label>قەبارە (ml)</label>
+                <input type="text" id="p-size" maxlength="60" placeholder="نموونە: 100ml" />
+              </div>
+              <div class="field">
+                <label>پۆل (Category)</label>
+                <select id="p-category">
+                  <option value="men">پیاوانە</option>
+                  <option value="women">ژنانە</option>
+                  <option value="unisex">یونیسێکس</option>
+                  <option value="niche">نیش</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>بەردەستی (Stock)</label>
+                <select id="p-stock">
+                  <option value="in_stock">بەردەستە</option>
+                  <option value="low_stock">کەم ماوە</option>
+                  <option value="out_of_stock">تەواو بووە</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>بۆنەی گونجاو (Occasion)</label>
+                <input type="text" id="p-occasion" maxlength="300" placeholder="شەوانە، فەرمی، زستان" />
+              </div>
+              <div class="field">
+                <label>مانەوە (Longevity 0-10)</label>
+                <input type="number" id="p-longevity" min="0" max="10" step="0.5" value="8" />
+              </div>
+              <div class="field">
+                <label>بڵاوبوونەوە (Sillage 0-10)</label>
+                <input type="number" id="p-sillage" min="0" max="10" step="0.5" value="8" />
+              </div>
+              <div class="field">
+                <label>نۆتەی سەرەتایی (Top Notes)</label>
+                <input type="text" id="p-topNotes" maxlength="400" />
+              </div>
+              <div class="field">
+                <label>نۆتەی ناوەڕاست (Heart Notes)</label>
+                <input type="text" id="p-heartNotes" maxlength="400" />
+              </div>
+              <div class="field">
+                <label>نۆتەی بنەڕەتی (Base Notes)</label>
+                <input type="text" id="p-baseNotes" maxlength="400" />
+              </div>
+              <div class="field">
+                <label>وێنەی عەتر (هەڵبژاردنی فایل)</label>
+                <input type="file" id="p-image-file" accept="image/*" />
+              </div>
+              <div class="field" style="display: flex; align-items: center; gap: 8px; padding-top: 22px;">
+                <input type="checkbox" id="p-featured" style="width: auto;" />
+                <label for="p-featured" style="margin: 0; color: var(--text);">عەتری هەڵبژێردراو (Featured)</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>وەسف و تێبینی عەتر</label>
+              <textarea id="p-notes" rows="3" maxlength="1200" placeholder="زانیاری دەربارەی بۆن و تایبەتمەندییەکانی عەترەکە..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold">پاشەکەوتکردنی عەتر</button>
+            <div id="perfume-status" class="status-msg"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px;">
+            <h3 style="margin: 0;">لیستی عەترەکان (<span id="perfumes-count">0</span>)</h3>
+            <input type="text" id="perfume-search" placeholder="گەڕان بەدوای ناوی عەتر..." style="max-width: 280px;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>وێنە</th>
+                  <th>ناو</th>
+                  <th>نرخ</th>
+                  <th>قەبارە</th>
+                  <th>پۆل</th>
+                  <th>کردار</th>
+                </tr>
+              </thead>
+              <tbody id="perfumes-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. داواکارییەکان -->
+      <section id="orders-tab" class="tab-panel card hidden">
+        <h2 style="margin-top: 0; font-size: 17px;">داواکاری کڕیاران (<span id="orders-count">0</span>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>کات</th>
+                <th>کڕیار</th>
+                <th>تەلەفۆن</th>
+                <th>شار / ناونیشان</th>
+                <th>عەتر / کۆی نرخ</th>
+                <th>تێبینی</th>
+                <th>سڕینەوە</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 4. کۆمێنتەکان -->
+      <section id="reviews-tab" class="tab-panel card hidden">
+        <h2 style="margin-top: 0; font-size: 17px;">کۆمێنت و هەڵسەنگاندنەکان (<span id="reviews-count">0</span>)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>نووسەر</th>
+                <th>عەتر</th>
+                <th>ئەستێرە</th>
+                <th>کۆمێنت</th>
+                <th>سڕینەوە</th>
+              </tr>
+            </thead>
+            <tbody id="reviews-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5. ڕێکخستنی براند و Favicon -->
+      <section id="branding-tab" class="tab-panel card hidden">
+        <h2 style="margin-top: 0; font-size: 17px;">ئایکۆنی وێبسایت (Favicon)</h2>
+        <div class="field" style="max-width: 400px;">
+          <label>وێنەی نوێ بۆ ئایکۆن هەڵبژێرە</label>
+          <input type="file" id="favicon-file" accept="image/*" />
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" id="save-favicon-btn" class="btn btn-gold">پاشەکەوتکردنی ئایکۆن</button>
+          <button type="button" id="delete-favicon-btn" class="btn btn-danger">سڕینەوەی ئایکۆن</button>
+        </div>
+        <div id="branding-status" class="status-msg"></div>
+      </section>
     </div>
   </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 20px;">
-    <div style="background: #171a21; padding: 14px; border-radius: 10px; border: 1px solid #262c38;">
-      <div style="font-size: 12px; color: #9ca3af;">کۆی داهات (ماوەی هەڵبژێردراو)</div>
-      <div id="kpi-revenue" style="font-size: 22px; font-weight: 700; margin-top: 6px; color: #facc15;">0</div>
-    </div>
-    <div style="background: #171a21; padding: 14px; border-radius: 10px; border: 1px solid #262c38;">
-      <div style="font-size: 12px; color: #9ca3af;">ژمارەی فرۆشتن / داواکاری</div>
-      <div id="kpi-orders" style="font-size: 22px; font-weight: 700; margin-top: 6px; color: #34d399;">0</div>
-    </div>
-    <div style="background: #171a21; padding: 14px; border-radius: 10px; border: 1px solid #262c38;">
-      <div style="font-size: 12px; color: #9ca3af;">ژمارەی سەردانیکەر</div>
-      <div id="kpi-visits" style="font-size: 22px; font-weight: 700; margin-top: 6px; color: #60a5fa;">0</div>
-    </div>
-    <div style="background: #171a21; padding: 14px; border-radius: 10px; border: 1px solid #262c38;">
-      <div style="font-size: 12px; color: #9ca3af;">ڕێژەی گۆڕین (Conversion)</div>
-      <div id="kpi-conversion" style="font-size: 22px; font-weight: 700; margin-top: 6px; color: #c084fc;">0%</div>
-    </div>
-  </div>
+  <script>
+    // 1. ڕێکخستنی Firebase (زانیارییەکانی پڕۆژەی valcon-perfumes لێرە دابنێ)
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_CONFIG_HERE",
+      authDomain: "valcon-perfumes.firebaseapp.com",
+      projectId: "valcon-perfumes",
+      storageBucket: "valcon-perfumes.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
 
-  <div style="overflow-x: auto;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-      <thead>
-        <tr style="border-bottom: 1px solid #2b313e; color: #9ca3af; text-align: start;">
-          <th style="padding: 10px;">ماوە</th>
-          <th style="padding: 10px;">سەردانیکەر</th>
-          <th style="padding: 10px;">فرۆشتن</th>
-          <th style="padding: 10px;">داهات</th>
-        </tr>
-      </thead>
-      <tbody id="analytics-breakdown-body">
-        <tr><td colspan="4" style="padding: 14px; color: #9ca3af;">چاوەڕوانی بارکردنی داتاکان...</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    window.db = db;
 
-<script>
-(function () {
-  // ئەگەر پێشتر db لە admin.html پێناسە کرابێت، هەمان بەکاردەهێنێت
-  const firestoreDb = window.db || (typeof db !== "undefined" ? db : null);
-  if (!firestoreDb || typeof firestoreDb.collection !== "function") {
-    const body = document.getElementById("analytics-breakdown-body");
-    if (body) {
-      body.innerHTML = '<tr><td colspan="4" style="padding:14px;color:#f87171;">دڵنیابە کە Firebase Firestore لە admin.html پێناسە کراوە (window.db).</td></tr>';
-    }
-    return;
-  }
+    // 2. ڕێکخستنی EmailJS بۆ 2FA
+    const ADMIN_EMAIL = "haidar.gyan721@gmail.com";
+    const EMAILJS_SERVICE_ID = "service_jmine4s";
+    const EMAILJS_TEMPLATE_ID = "template_v8k4ntj";
+    const EMAILJS_PUBLIC_KEY = "j7NuxnGijE6NguX7E";
+    emailjs.init(EMAILJS_PUBLIC_KEY);
 
-  let currentRange = "daily";
-  let ordersCache = [];
-  let visitsCache = [];
+    let generatedOtp = null;
+    let otpExpiresAt = 0;
+    let currentImageData = "";
+    let perfumesCache = [];
+    let ordersCache = [];
+    let visitsCache = [];
+    let currentRange = "daily";
 
-  function parseAmount(raw) {
-    if (typeof raw === "number" && Number.isFinite(raw)) return raw;
-    if (!raw) return 0;
-    const cleaned = String(raw).replace(/[^0-9.-]/g, "");
-    const num = parseFloat(cleaned);
-    return Number.isFinite(num) ? num : 0;
-  }
-
-  function toMillis(val) {
-    if (!val) return 0;
-    if (typeof val === "number") return val < 1e12 ? val * 1000 : val;
-    if (typeof val === "object" && typeof val.toMillis === "function") return val.toMillis();
-    const parsed = Date.parse(val);
-    return Number.isNaN(parsed) ? 0 : parsed;
-  }
-
-  function getRangeStart(range) {
-    const now = new Date();
-    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    if (range === "daily") return start.getTime();
-    if (range === "weekly") return start.getTime() - 6 * 24 * 60 * 60 * 1000;
-    if (range === "monthly") return new Date(now.getFullYear(), now.getMonth(), 1).getTime();
-    if (range === "yearly") return new Date(now.getFullYear(), 0, 1).getTime();
-    return 0;
-  }
-
-  function formatBucketKey(ms, range) {
-    const d = new Date(ms);
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, "0");
-    const dd = String(d.getDate()).padStart(2, "0");
-    if (range === "yearly") return `${yyyy}-${mm}`;
-    return `${yyyy}-${mm}-${dd}`;
-  }
-
-  function renderAnalytics() {
-    const startMs = getRangeStart(currentRange);
-    const buckets = new Map();
-
-    let totalRevenue = 0;
-    let totalOrders = 0;
-    let totalVisits = 0;
-
-    for (const v of visitsCache) {
-      const ts = toMillis(v.timestamp || v.createdAt);
-      if (!ts || ts < startMs) continue;
-      totalVisits += 1;
-      const key = formatBucketKey(ts, currentRange);
-      const item = buckets.get(key) || { visits: 0, orders: 0, revenue: 0 };
-      item.visits += 1;
-      buckets.set(key, item);
+    function generateSecureOtp() {
+      const arr = new Uint32Array(1);
+      crypto.getRandomValues(arr);
+      return String(100000 + (arr[0] % 900000));
     }
 
-    for (const o of ordersCache) {
-      const ts = toMillis(o.timestamp || o.createdAt);
-      if (!ts || ts < startMs) continue;
-      const amount = parseAmount(o.totalPrice ?? o.total ?? o.price);
-      totalOrders += 1;
-      totalRevenue += amount;
-      const key = formatBucketKey(ts, currentRange);
-      const item = buckets.get(key) || { visits: 0, orders: 0, revenue: 0 };
-      item.orders += 1;
-      item.revenue += amount;
-      buckets.set(key, item);
-    }
-
-    const conversion = totalVisits > 0 ? ((totalOrders / totalVisits) * 100).toFixed(1) : "0.0";
-
-    document.getElementById("kpi-revenue").textContent = totalRevenue.toLocaleString();
-    document.getElementById("kpi-orders").textContent = totalOrders.toLocaleString();
-    document.getElementById("kpi-visits").textContent = totalVisits.toLocaleString();
-    document.getElementById("kpi-conversion").textContent = `${conversion}%`;
-
-    const tbody = document.getElementById("analytics-breakdown-body");
-    const sortedKeys = Array.from(buckets.keys()).sort().reverse();
-
-    if (sortedKeys.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="4" style="padding:14px;color:#9ca3af;">هیچ داتایەک بۆ ئەم ماوەیە تۆمار نەکراوە.</td></tr>';
-      return;
-    }
-
-    tbody.innerHTML = sortedKeys.map((key) => {
-      const row = buckets.get(key);
-      return `
-        <tr style="border-bottom: 1px solid #1f242e;">
-          <td style="padding: 10px;">${key}</td>
-          <td style="padding: 10px;">${row.visits.toLocaleString()}</td>
-          <td style="padding: 10px;">${row.orders.toLocaleString()}</td>
-          <td style="padding: 10px; font-weight: 600; color: #facc15;">${row.revenue.toLocaleString()}</td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  document.querySelectorAll("#analytics-range-buttons .range-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentRange = btn.getAttribute("data-range");
-      document.querySelectorAll("#analytics-range-buttons .range-btn").forEach((b) => {
-        const active = b === btn;
-        b.style.background = active ? "#d4af37" : "#181c24";
-        b.style.color = active ? "#111" : "#e5e7eb";
-        b.style.borderColor = active ? "#d4af37" : "#374151";
+    async function sendOtpEmail(email) {
+      generatedOtp = generateSecureOtp();
+      otpExpiresAt = Date.now() + 5 * 60 * 1000;
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        to_email: email,
+        otp_code: generatedOtp,
+        passcode: generatedOtp,
+        code: generatedOtp
       });
-      renderAnalytics();
+    }
+
+    function is2faVerified(uid) {
+      return sessionStorage.getItem("valcon_2fa_uid") === uid;
+    }
+
+    function set2faVerified(uid) {
+      sessionStorage.setItem("valcon_2fa_uid", uid);
+    }
+
+    function clear2faVerified() {
+      sessionStorage.removeItem("valcon_2fa_uid");
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // گۆڕینی وێنە بۆ قەبارەی گونجاو تا لە سنووری Firestore Rules (850KB) تێنەپەڕێت
+    function compressImageFile(file, maxSide, maxChars) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              if (width > height) {
+                height = Math.round((height * maxSide) / width);
+                width = maxSide;
+              } else {
+                width = Math.round((width * maxSide) / height);
+                height = maxSide;
+              }
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            let quality = 0.85;
+            let dataUrl = canvas.toDataURL("image/webp", quality);
+            while (dataUrl.length > maxChars && quality > 0.3) {
+              quality -= 0.1;
+              dataUrl = canvas.toDataURL("image/webp", quality);
+            }
+            if (dataUrl.length > maxChars) {
+              reject(new Error("قەبارەی وێنەکە زۆر گەورەیە."));
+            } else {
+              resolve(dataUrl);
+            }
+          };
+          img.onerror = () => reject(new Error("خوێندنەوەی وێنەکە سەرکەوتوو نەبوو."));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error("خوێندنەوەی فایل سەرکەوتوو نەبوو."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // چوونەژوورەوە و 2FA
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("auth-status");
+      const email = document.getElementById("admin-email").value.trim();
+      const password = document.getElementById("admin-password").value;
+
+      if (email.toLowerCase() !== ADMIN_EMAIL) {
+        status.textContent = "تەنها ئیمەیڵی ئەدمینی سەرەکی ڕێگەپێدراوە.";
+        return;
+      }
+
+      try {
+        status.textContent = "چاوەڕێ بکە، پشکنین و ناردنی کۆدی 2FA...";
+        const cred = await auth.signInWithEmailAndPassword(email, password);
+        await sendOtpEmail(cred.user.email);
+        document.getElementById("otp-form").classList.remove("hidden");
+        status.textContent = "کۆدی 6 ژمارەیی نێردرا بۆ جیمەیڵەکەت؛ تکایە بینووسە.";
+      } catch (err) {
+        status.textContent = "هەڵە لە چوونەژوورەوە: " + err.message;
+      }
     });
-  });
 
-  firestoreDb.collection("orders").onSnapshot(
-    (snap) => {
-      ordersCache = snap.docs.map((doc) => doc.data());
-      renderAnalytics();
-    },
-    (err) => {
-      console.error("Orders analytics error:", err);
-    }
-  );
+    document.getElementById("resend-otp-btn").addEventListener("click", async () => {
+      const status = document.getElementById("auth-status");
+      const user = auth.currentUser;
+      if (!user) return;
+      try {
+        status.textContent = "دووبارە ناردنی کۆد...";
+        await sendOtpEmail(user.email);
+        status.textContent = "کۆدێکی نوێ نێردرا بۆ جیمەیڵەکەت.";
+      } catch (err) {
+        status.textContent = "هەڵە لە ناردنەوەی کۆد: " + err.message;
+      }
+    });
 
-  firestoreDb.collection("visits").onSnapshot(
-    (snap) => {
-      visitsCache = snap.docs.map((doc) => doc.data());
-      renderAnalytics();
-    },
-    (err) => {
-      console.error("Visits analytics error:", err);
+    document.getElementById("otp-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const status = document.getElementById("auth-status");
+      const code = document.getElementById("otp-input").value.trim();
+      const user = auth.currentUser;
+
+      if (!user || !generatedOtp || Date.now() > otpExpiresAt) {
+        status.textContent = "کۆدەکە بەسەرچووە، تکایە دووبارە داوای کۆد بکەرەوە.";
+        return;
+      }
+      if (code !== generatedOtp) {
+        status.textContent = "کۆدی 6 ژمارەیی هەڵەیە.";
+        return;
+      }
+
+      set2faVerified(user.uid);
+      generatedOtp = null;
+      status.textContent = "";
+      initStudio(user);
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      clear2faVerified();
+      await auth.signOut();
+    });
+
+    auth.onAuthStateChanged((user) => {
+      if (user && user.email === ADMIN_EMAIL && is2faVerified(user.uid)) {
+        initStudio(user);
+      } else {
+        document.getElementById("studio-section").classList.add("hidden");
+        document.getElementById("auth-section").classList.remove("hidden");
+      }
+    });
+
+    // تابەکان
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        document.querySelectorAll(".tab-panel").forEach((p) => {
+          p.classList.toggle("hidden", p.id !== target);
+        });
+      });
+    });
+
+    // داشبۆردی درۆپشۆپینگ (ڕۆژانە، هەفتانە، مانگانە، ساڵانە)
+    function parseAmount(raw) {
+      if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+      if (!raw) return 0;
+      const cleaned = String(raw).replace(/[^0-9.-]/g, "");
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) ? num : 0;
     }
-  );
-})();
-</script>
+
+    function toMillis(val) {
+      if (!val) return 0;
+      if (typeof val === "number") return val < 1e12 ? val * 1000 : val;
+      if (typeof val === "object" && typeof val.toMillis === "function") return val.toMillis();
+      const parsed = Date.parse(val);
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
+    function getRangeStart(range) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      if (range === "daily") return today;
+      if (range === "weekly") return today - 6 * 24 * 60 * 60 * 1000;
+      if (range === "monthly") return new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+      if (range === "yearly") return new Date(now.getFullYear(), 0, 1).getTime();
+      return 0;
+    }
+
+    function formatBucketKey(ms, range) {
+      const d = new Date(ms);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      return range === "yearly" ? `${yyyy}-${mm}` : `${yyyy}-${mm}-${dd}`;
+    }
+
+    function renderAnalytics() {
+      const startMs = getRangeStart(currentRange);
+      const buckets = new Map();
+      let totalRevenue = 0;
+      let totalOrders = 0;
+      let totalVisits = 0;
+
+      for (const v of visitsCache) {
+        const ts = toMillis(v.timestamp || v.createdAt);
+        if (!ts || ts < startMs) continue;
+        totalVisits += 1;
+        const key = formatBucketKey(ts, currentRange);
+        const item = buckets.get(key) || { visits: 0, orders: 0, revenue: 0 };
+        item.visits += 1;
+        buckets.set(key, item);
+      }
+
+      for (const o of ordersCache) {
+        const ts = toMillis(o.timestamp || o.createdAt);
+        if (!ts || ts < startMs) continue;
+        const amount = parseAmount(o.totalPrice ?? o.total ?? o.price);
+        totalOrders += 1;
+        totalRevenue += amount;
+        const key = formatBucketKey(ts, currentRange);
+        const item = buckets.get(key) || { visits: 0, orders: 0, revenue: 0 };
+        item.orders += 1;
+        item.revenue += amount;
+        buckets.set(key, item);
+      }
+
+      const conversion = totalVisits > 0 ? ((totalOrders / totalVisits) * 100).toFixed(1) : "0.0";
+      document.getElementById("kpi-revenue").textContent = totalRevenue.toLocaleString();
+      document.getElementById("kpi-orders").textContent = totalOrders.toLocaleString();
+      document.getElementById("kpi-visits").textContent = totalVisits.toLocaleString();
+      document.getElementById("kpi-conversion").textContent = `${conversion}%`;
+
+      const tbody = document.getElementById("analytics-breakdown-body");
+      const sortedKeys = Array.from(buckets.keys()).sort().reverse();
+      if (sortedKeys.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color: var(--muted);">هیچ داتایەک بۆ ئەم ماوەیە تۆمار نەکراوە.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = sortedKeys.map((key) => {
+        const row = buckets.get(key);
+        return `
+          <tr>
+            <td>${escapeHtml(key)}</td>
+            <td>${row.visits.toLocaleString()}</td>
+            <td>${row.orders.toLocaleString()}</td>
+            <td style="font-weight: 700; color: #facc15;">${row.revenue.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#analytics-range-buttons .range-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        currentRange = btn.getAttribute("data-range");
+        document.querySelectorAll("#analytics-range-buttons .range-btn").forEach((b) => {
+          b.classList.toggle("btn-gold", b === btn);
+        });
+        renderAnalytics();
+      });
+    });
+
+    // فۆرمی عەترەکان (گونجاو لەگەڵ Firestore Rules)
+    document.getElementById("p-image-file").addEventListener("change", async (e) => {
+      const file = e.target.files[0];
+      const status = document.getElementById("perfume-status");
+      if (!file) return;
+      try {
+        status.textContent = "ئامادەکردنی وێنە...";
+        currentImageData = await compressImageFile(file, 900, 800000);
+        status.textContent = "وێنەکە ئامادەیە بۆ پاشەکەوتکردن.";
+      } catch (err) {
+        status.textContent = err.message;
+      }
+    });
+
+    function resetPerfumeForm() {
+      document.getElementById("perfume-form").reset();
+      document.getElementById("perfume-edit-id").value = "";
+      document.getElementById("perfume-existing-createdAt").value = "";
+      currentImageData = "";
+      document.getElementById("perfume-form-title").textContent = "زیادکردنی عەتری نوێ";
+      document.getElementById("reset-perfume-form").classList.add("hidden");
+    }
+
+    document.getElementById("reset-perfume-form").addEventListener("click", resetPerfumeForm);
+
+    document.getElementById("perfume-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("perfume-status");
+      const editId = document.getElementById("perfume-edit-id").value;
+      const existingCreatedAt = Number(document.getElementById("perfume-existing-createdAt").value || 0);
+
+      const payload = {
+        name: document.getElementById("p-name").value.trim(),
+        notes: document.getElementById("p-notes").value.trim(),
+        price: document.getElementById("p-price").value.trim(),
+        oldPrice: document.getElementById("p-oldPrice").value.trim(),
+        offerText: document.getElementById("p-offerText").value.trim(),
+        size: document.getElementById("p-size").value.trim(),
+        category: document.getElementById("p-category").value,
+        stock: document.getElementById("p-stock").value,
+        topNotes: document.getElementById("p-topNotes").value.trim(),
+        heartNotes: document.getElementById("p-heartNotes").value.trim(),
+        baseNotes: document.getElementById("p-baseNotes").value.trim(),
+        occasion: document.getElementById("p-occasion").value.trim(),
+        longevity: Number(document.getElementById("p-longevity").value || 0),
+        sillage: Number(document.getElementById("p-sillage").value || 0),
+        featured: document.getElementById("p-featured").checked,
+        image: currentImageData
+      };
+
+      try {
+        status.textContent = "پاشەکەوتکردن...";
+        if (editId) {
+          if (existingCreatedAt > 0) payload.createdAt = existingCreatedAt;
+          payload.updatedAt = Date.now();
+          await db.collection("perfumes").doc(editId).set(payload);
+          status.textContent = "عەترەکە بە سەرکەوتوویی نوێ کرایەوە.";
+        } else {
+          payload.createdAt = Date.now();
+          await db.collection("perfumes").add(payload);
+          status.textContent = "عەترە نوێیەکە زیاد کرا.";
+        }
+        resetPerfumeForm();
+      } catch (err) {
+        status.textContent = "هەڵە لە پاشەکەوتکردن: " + err.message;
+      }
+    });
+
+    function renderPerfumesTable() {
+      const q = document.getElementById("perfume-search").value.trim().toLowerCase();
+      const filtered = perfumesCache.filter((p) => (p.name || "").toLowerCase().includes(q));
+      document.getElementById("perfumes-count").textContent = filtered.length;
+
+      const tbody = document.getElementById("perfumes-table-body");
+      tbody.innerHTML = filtered.map((p) => `
+        <tr>
+          <td><img class="thumb" src="${escapeHtml(p.image || "data:,")}" alt="" /></td>
+          <td><strong>${escapeHtml(p.name)}</strong></td>
+          <td>${escapeHtml(p.price || "-")}</td>
+          <td>${escapeHtml(p.size || "-")}</td>
+          <td><span class="pill">${escapeHtml(p.category || "-")}</span></td>
+          <td style="display: flex; gap: 6px;">
+            <button type="button" class="btn" onclick="editPerfume('${escapeHtml(p.id)}')">دەستکاری</button>
+            <button type="button" class="btn btn-danger" onclick="deletePerfume('${escapeHtml(p.id)}')">سڕینەوە</button>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("perfume-search").addEventListener("input", renderPerfumesTable);
+
+    window.editPerfume = function (id) {
+      const p = perfumesCache.find((item) => item.id === id);
+      if (!p) return;
+      document.getElementById("perfume-edit-id").value = p.id;
+      document.getElementById("perfume-existing-createdAt").value = p.createdAt || "";
+      document.getElementById("p-name").value = p.name || "";
+      document.getElementById("p-notes").value = p.notes || "";
+      document.getElementById("p-price").value = p.price || "";
+      document.getElementById("p-oldPrice").value = p.oldPrice || "";
+      document.getElementById("p-offerText").value = p.offerText || "";
+      document.getElementById("p-size").value = p.size || "";
+      document.getElementById("p-category").value = p.category || "men";
+      document.getElementById("p-stock").value = p.stock || "in_stock";
+      document.getElementById("p-topNotes").value = p.topNotes || "";
+      document.getElementById("p-heartNotes").value = p.heartNotes || "";
+      document.getElementById("p-baseNotes").value = p.baseNotes || "";
+      document.getElementById("p-occasion").value = p.occasion || "";
+      document.getElementById("p-longevity").value = p.longevity ?? 8;
+      document.getElementById("p-sillage").value = p.sillage ?? 8;
+      document.getElementById("p-featured").checked = Boolean(p.featured);
+      currentImageData = p.image || "";
+
+      document.getElementById("perfume-form-title").textContent = "دەستکاریکردنی عەتر: " + (p.name || "");
+      document.getElementById("reset-perfume-form").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.deletePerfume = async function (id) {
+      if (!confirm("دڵنیایت لە سڕینەوەی ئەم عەترە؟")) return;
+      await db.collection("perfumes").doc(id).delete();
+    };
+
+    window.deleteOrder = async function (id) {
+      if (!confirm("ئەم داواکارییە بسڕدرێتەوە؟")) return;
+      await db.collection("orders").doc(id).delete();
+    };
+
+    window.deleteReview = async function (id) {
+      if (!confirm("ئەم کۆمێنتە بسڕدرێتەوە؟")) return;
+      await db.collection("reviews").doc(id).delete();
+    };
+
+    // Favicon
+    document.getElementById("save-favicon-btn").addEventListener("click", async () => {
+      const file = document.getElementById("favicon-file").files[0];
+      const status = document.getElementById("branding-status");
+      if (!file) {
+        status.textContent = "تکایە سەرەتا وێنەیەک هەڵبژێرە.";
+        return;
+      }
+      try {
+        status.textContent = "پاشەکەوتکردنی ئایکۆن...";
+        const faviconData = await compressImageFile(file, 128, 300000);
+        await db.collection("settings").doc("branding").set({
+          faviconData,
+          updatedAt: Date.now()
+        });
+        document.getElementById("dynamic-favicon").href = faviconData;
+        status.textContent = "ئایکۆنی وێبسایت بە سەرکەوتوویی نوێ کرایەوە.";
+      } catch (err) {
+        status.textContent = "هەڵە: " + err.message;
+      }
+    });
+
+    document.getElementById("delete-favicon-btn").addEventListener("click", async () => {
+      const status = document.getElementById("branding-status");
+      await db.collection("settings").doc("branding").delete();
+      document.getElementById("dynamic-favicon").href = "data:,";
+      status.textContent = "ئایکۆن سڕایەوە.";
+    });
+
+    // دەستپێکردنی داتاکان دوای چوونەژوورەوە و 2FA
+    let listenersStarted = false;
+    function initStudio(user) {
+      document.getElementById("auth-section").classList.add("hidden");
+      document.getElementById("studio-section").classList.remove("hidden");
+      document.getElementById("admin-user-label").textContent = "چوونەژوورەوە: " + user.email;
+
+      if (listenersStarted) return;
+      listenersStarted = true;
+
+      db.collection("perfumes").onSnapshot((snap) => {
+        perfumesCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderPerfumesTable();
+      });
+
+      db.collection("orders").onSnapshot((snap) => {
+        ordersCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("orders-count").textContent = ordersCache.length;
+        renderAnalytics();
+
+        const tbody = document.getElementById("orders-table-body");
+        tbody.innerHTML = ordersCache.map((o) => {
+          const ts = toMillis(o.timestamp || o.createdAt);
+          const dateStr = ts ? new Date(ts).toLocaleString() : "-";
+          return `
+            <tr>
+              <td>${escapeHtml(dateStr)}</td>
+              <td>${escapeHtml(o.customerName || "-")}</td>
+              <td>${escapeHtml(o.phone || "-")}</td>
+              <td>${escapeHtml([o.city, o.address].filter(Boolean).join(" - ") || "-")}</td>
+              <td>${escapeHtml(o.perfumeName || "-")} (${escapeHtml(o.totalPrice || "0")})</td>
+              <td>${escapeHtml(o.notes || "-")}</td>
+              <td><button type="button" class="btn btn-danger" onclick="deleteOrder('${escapeHtml(o.id)}')">سڕینەوە</button></td>
+            </tr>
+          `;
+        }).join("");
+      });
+
+      db.collection("visits").onSnapshot((snap) => {
+        visitsCache = snap.docs.map((d) => d.data());
+        renderAnalytics();
+      });
+
+      db.collection("reviews").onSnapshot((snap) => {
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        document.getElementById("reviews-count").textContent = list.length;
+        document.getElementById("reviews-table-body").innerHTML = list.map((r) => `
+          <tr>
+            <td>${escapeHtml(r.author || "کڕیار")}</td>
+            <td>${escapeHtml(r.perfumeName || "-")}</td>
+            <td>${escapeHtml(r.rating ?? "-")} / 5</td>
+            <td>${escapeHtml(r.comment || "")}</td>
+            <td><button type="button" class="btn btn-danger" onclick="deleteReview('${escapeHtml(r.id)}')">سڕینەوە</button></td>
+          </tr>
+        `).join("");
+      });
+
+      db.collection("settings").doc("branding").onSnapshot((doc) => {
+        if (doc.exists && doc.data().faviconData) {
+          document.getElementById("dynamic-favicon").href = doc.data().faviconData;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
