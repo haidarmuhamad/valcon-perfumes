@@ -7,17 +7,19 @@
   <link id="site-favicon" rel="icon" href="./valcon-logo.jpg" />
   <style>
     :root {
-      --bg: #07080b;
-      --surface: #111318;
-      --surface-2: #181b22;
+      --bg: #06070a;
+      --surface: rgba(16, 18, 24, 0.78);
+      --surface-solid: #111318;
+      --surface-2: rgba(24, 27, 36, 0.85);
       --text: #f4f5f7;
-      --muted: #9fa4ae;
+      --muted: #a3a8b3;
       --silver: #d4d7dd;
       --silver-bright: #f2f4f8;
       --accent-warm: #c9b27c;
-      --accent-tint: rgba(212, 215, 221, 0.1);
-      --line: rgba(255, 255, 255, 0.08);
-      --line-silver: rgba(212, 215, 221, 0.28);
+      --accent-warm-glow: rgba(201, 178, 124, 0.22);
+      --accent-tint: rgba(201, 178, 124, 0.12);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-silver: rgba(201, 178, 124, 0.34);
       --danger: #e05252;
       --warn: #eab308;
       --wa: #25b85d;
@@ -25,18 +27,83 @@
     * {
       box-sizing: border-box;
     }
+
+    /* باکگراوەندی جوڵاو و لوکس */
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% 0%, rgba(212, 215, 221, 0.08), transparent 46%),
-        var(--bg);
+        radial-gradient(circle at 50% -15%, rgba(201, 178, 124, 0.24) 0%, rgba(12, 14, 19, 0) 58%),
+        radial-gradient(circle at 12% 35%, rgba(201, 178, 124, 0.08) 0%, rgba(12, 14, 19, 0) 48%),
+        radial-gradient(circle at 88% 72%, rgba(212, 215, 221, 0.07) 0%, rgba(12, 14, 19, 0) 48%),
+        linear-gradient(135deg, #040507 0%, #0b0d13 48%, #050609 100%);
+      background-size: 200% 200%;
+      animation: bgGradientMove 22s ease infinite alternate;
+      background-attachment: fixed;
       color: var(--text);
       line-height: 1.65;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    /* تەنۆلکە زێڕین و زیوییە جوڵاوەکان */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 18% 28%, rgba(201, 178, 124, 0.42) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 74% 18%, rgba(242, 244, 248, 0.35) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 42% 64%, rgba(201, 178, 124, 0.35) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 86% 78%, rgba(201, 178, 124, 0.4) 2px, transparent 2px),
+        radial-gradient(circle at 14% 76%, rgba(242, 244, 248, 0.28) 1.4px, transparent 1.4px),
+        radial-gradient(circle at 62% 46%, rgba(201, 178, 124, 0.3) 1px, transparent 1px);
+      background-size: 260px 260px;
+      opacity: 0.72;
+      animation: floatingParticles 42s linear infinite;
+    }
+
+    /* تیشکی نەرمی ترپەداری سەرەوە */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 10%, rgba(201, 178, 124, 0.14) 0%, rgba(10, 12, 16, 0) 62%);
+      animation: glowPulse 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgGradientMove {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 50% 100%; }
+      100% { background-position: 100% 0%; }
+    }
+
+    @keyframes floatingParticles {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-260px) rotate(12deg); }
+    }
+
+    @keyframes glowPulse {
+      0% { opacity: 0.55; transform: scale(0.97); }
+      100% { opacity: 1; transform: scale(1.04); }
+    }
+
+    @keyframes haloBreath {
+      0%, 100% {
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 22px rgba(201, 178, 124, 0.22);
+      }
+      50% {
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7), 0 0 34px rgba(201, 178, 124, 0.38);
+      }
+    }
+
     body.modal-open {
       overflow: hidden;
     }
@@ -47,8 +114,9 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 24px;
-      background: rgba(7, 8, 11, 0.86);
-      backdrop-filter: blur(12px);
+      background: rgba(7, 8, 11, 0.76);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
@@ -72,7 +140,7 @@
       transition: color 0.2s ease, background 0.2s ease;
     }
     .contact-bar a:hover {
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       background: var(--accent-tint);
     }
     .lang-switch {
@@ -93,9 +161,10 @@
       color: var(--muted);
       border: none;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
     .lang-btn.active {
-      background: var(--silver-bright);
+      background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
       color: #07080b;
       font-weight: 700;
     }
@@ -111,14 +180,13 @@
       margin: 0 auto 14px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(145deg, rgba(242, 244, 248, 0.68), rgba(201, 178, 124, 0.45), rgba(75, 80, 92, 0.55));
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 22px rgba(212, 215, 221, 0.14);
+      background: linear-gradient(145deg, rgba(242, 244, 248, 0.75), rgba(201, 178, 124, 0.7), rgba(75, 80, 92, 0.55));
+      animation: haloBreath 5s ease-in-out infinite;
       overflow: hidden;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.25s ease;
     }
     .center-circle-box:hover {
-      transform: scale(1.03);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 26px rgba(242, 244, 248, 0.2);
+      transform: scale(1.04);
     }
     .center-circle-inner {
       position: relative;
@@ -126,7 +194,7 @@
       height: 100%;
       border-radius: 50%;
       overflow: hidden;
-      background: var(--surface-2);
+      background: var(--surface-solid);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -157,9 +225,10 @@
       font-weight: 800;
       letter-spacing: 2.5px;
       color: var(--text);
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
     }
     header h1 span {
-      color: var(--silver-bright);
+      color: var(--accent-warm);
     }
     header p {
       margin: 10px auto 0;
@@ -182,6 +251,7 @@
       padding: 11px 16px;
       border-radius: 10px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
       color: var(--text);
       font-size: 0.94rem;
@@ -189,7 +259,8 @@
     .search-input:focus,
     .sort-select:focus {
       outline: none;
-      border-color: var(--silver);
+      border-color: var(--accent-warm);
+      box-shadow: 0 0 0 3px rgba(201, 178, 124, 0.14);
     }
     .sort-select {
       width: auto;
@@ -198,6 +269,7 @@
       padding: 11px 14px;
       border-radius: 10px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
       border: 1px solid var(--line);
       color: var(--text);
       font-size: 0.88rem;
@@ -218,6 +290,7 @@
       border-radius: 8px;
       font-size: 0.84rem;
       background: var(--surface);
+      backdrop-filter: blur(10px);
       color: var(--muted);
       border: 1px solid var(--line);
       cursor: pointer;
@@ -225,11 +298,11 @@
     }
     .cat-pill:hover {
       color: var(--text);
-      border-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(201, 178, 124, 0.35);
     }
     .cat-pill.active {
       background: var(--accent-tint);
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       border-color: var(--line-silver);
       font-weight: 700;
     }
@@ -247,20 +320,22 @@
     }
     .card {
       background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
       cursor: pointer;
     }
     .card:hover,
     .card:focus-visible {
       border-color: var(--line-silver);
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(201, 178, 124, 0.12);
       outline: none;
     }
     .card-badges {
@@ -278,7 +353,7 @@
       color: var(--muted);
     }
     .badge-silver {
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       border-color: var(--line-silver);
       background: var(--accent-tint);
       font-weight: 700;
@@ -300,19 +375,19 @@
       border-radius: 10px;
       margin-bottom: 12px;
       display: block;
-      background: var(--surface-2);
+      background: var(--surface-solid);
     }
     .img-placeholder {
       width: 100%;
       height: 150px;
       border-radius: 10px;
       margin-bottom: 12px;
-      border: 1px dashed var(--line);
+      border: 1px dashed var(--line-silver);
       background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       font-size: 0.85rem;
       letter-spacing: 3px;
     }
@@ -348,8 +423,8 @@
       margin-top: 8px;
       font-size: 0.82rem;
       color: #86efac;
-      background: rgba(37, 184, 93, 0.08);
-      border: 1px solid rgba(37, 184, 93, 0.25);
+      background: rgba(37, 184, 93, 0.1);
+      border: 1px solid rgba(37, 184, 93, 0.28);
       padding: 5px 8px;
       border-radius: 7px;
     }
@@ -363,7 +438,7 @@
     }
     .perf-bar-track {
       height: 4px;
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.07);
       border-radius: 99px;
       overflow: hidden;
       margin-top: 3px;
@@ -380,8 +455,8 @@
     }
     .price {
       font-weight: 800;
-      color: var(--silver-bright);
-      font-size: 1.06rem;
+      color: var(--accent-warm);
+      font-size: 1.08rem;
     }
     .old-price {
       font-size: 0.85rem;
@@ -402,7 +477,7 @@
       font-size: 0.92rem;
       border: none;
       cursor: pointer;
-      transition: filter 0.2s ease;
+      transition: filter 0.2s ease, transform 0.2s ease;
     }
     .order-btn.out-btn {
       background: var(--surface-2);
@@ -418,7 +493,7 @@
       padding: 7px 13px;
       font-size: 0.84rem;
       border-radius: 8px;
-      background: var(--silver-bright);
+      background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
       color: #07080b;
       font-weight: 700;
       border: none;
@@ -432,13 +507,14 @@
     }
     .info-box {
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       border-radius: 14px;
       padding: 20px;
     }
     .info-box h3 {
       margin: 0 0 10px;
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       font-size: 1.08rem;
     }
     .info-box p {
@@ -472,7 +548,8 @@
       padding: 24px 18px;
       margin-top: 44px;
       border-top: 1px solid var(--line);
-      background: var(--surface);
+      background: rgba(11, 13, 18, 0.82);
+      backdrop-filter: blur(14px);
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -507,11 +584,11 @@
       transition: color 0.2s ease, background 0.2s ease;
     }
     .footer-links a:hover {
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       background: var(--accent-tint);
     }
     #brand-footer {
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       font-weight: 700;
     }
 
@@ -519,8 +596,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(4, 5, 8, 0.82);
-      backdrop-filter: blur(10px);
+      background: rgba(4, 5, 8, 0.84);
+      backdrop-filter: blur(12px);
       align-items: center;
       justify-content: center;
       padding: 18px;
@@ -532,7 +609,7 @@
     }
     .modal-box {
       position: relative;
-      background: var(--surface);
+      background: var(--surface-solid);
       border: 1px solid var(--line-silver);
       border-radius: 18px;
       padding: 20px 22px 24px;
@@ -542,7 +619,7 @@
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 28px rgba(201, 178, 124, 0.14);
     }
     .modal-header-bar {
       position: sticky;
@@ -554,7 +631,7 @@
       gap: 12px;
       padding: 10px 4px 14px;
       margin: -6px 0 12px;
-      background: linear-gradient(to bottom, var(--surface) 78%, rgba(17, 19, 24, 0));
+      background: linear-gradient(to bottom, var(--surface-solid) 78%, rgba(17, 19, 24, 0));
       border-bottom: 1px solid var(--line);
     }
     .modal-eyebrow {
@@ -741,7 +818,7 @@
       margin-top: 6px;
     }
     .pyramid-box strong {
-      color: var(--silver-bright);
+      color: var(--accent-warm);
     }
     .similar-section {
       margin-top: 16px;
@@ -870,7 +947,7 @@
       width: auto;
       margin: 0;
       padding: 6px 11px;
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--muted);
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -900,7 +977,7 @@
       border-radius: 50%;
       background: linear-gradient(145deg, #272c38, #14171f);
       border: 1px solid var(--line-silver);
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       font-weight: 800;
       font-size: 0.9rem;
       display: flex;
@@ -931,7 +1008,7 @@
     }
     .verified-pill {
       font-size: 0.7rem;
-      color: var(--silver-bright);
+      color: var(--accent-warm);
       background: var(--accent-tint);
       border: 1px solid var(--line-silver);
       padding: 1px 6px;
@@ -978,7 +1055,7 @@
     }
     input,
     textarea {
-      background: var(--surface);
+      background: var(--surface-solid);
       color: var(--text);
     }
     textarea {
@@ -988,10 +1065,10 @@
     input:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--silver);
+      border-color: var(--accent-warm);
     }
     button {
-      background: var(--silver-bright);
+      background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
       color: #07080b;
       font-weight: 700;
       border: none;
