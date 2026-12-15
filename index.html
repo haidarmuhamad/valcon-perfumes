@@ -2,43 +2,59 @@
 <html lang="ku" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#06070a" />
+  <meta name="description" content="VALCONPERFUMES — عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن لە کوردستان و عێراق بە کوالێتیی بەرز و داواکردنی خێرا." />
+  <meta property="og:title" content="VALCONPERFUMES | عەتر - عطور - Perfumes" />
+  <meta property="og:description" content="عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن — VALCONPERFUMES" />
+  <meta property="og:image" content="./valcon-logo.jpg" />
+  <meta property="og:type" content="website" />
+  <title>VALCONPERFUMES | عەتر - عطور - Perfumes (4K Ultra)</title>
   <link id="site-favicon" rel="icon" href="./valcon-logo.jpg" />
   <style>
     :root {
-      --bg: #06070a;
-      --surface: rgba(16, 18, 24, 0.78);
-      --surface-solid: #111318;
-      --surface-2: rgba(24, 27, 36, 0.85);
-      --text: #f4f5f7;
-      --muted: #a3a8b3;
-      --silver: #d4d7dd;
-      --silver-bright: #f2f4f8;
-      --accent-warm: #c9b27c;
-      --accent-warm-glow: rgba(201, 178, 124, 0.22);
-      --accent-tint: rgba(201, 178, 124, 0.12);
+      --bg: #050608;
+      --surface: rgba(16, 19, 26, 0.76);
+      --surface-solid: #10131a;
+      --surface-2: rgba(24, 28, 38, 0.86);
+      --text: #f6f7f9;
+      --muted: #a6acb8;
+      --silver: #d6dae2;
+      --silver-bright: #ffffff;
+      --accent-warm: #d1b87d;
+      --accent-warm-deep: #9c8248;
+      --accent-warm-glow: rgba(209, 184, 125, 0.28);
+      --accent-tint: rgba(209, 184, 125, 0.14);
       --line: rgba(255, 255, 255, 0.09);
-      --line-silver: rgba(201, 178, 124, 0.34);
-      --danger: #e05252;
+      --line-silver: rgba(209, 184, 125, 0.38);
+      --danger: #e55353;
       --warn: #eab308;
       --wa: #25b85d;
+      --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
     }
+
     * {
       box-sizing: border-box;
     }
 
-    /* باکگراوەندی جوڵاو و لوکس */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* باکگراوەندی جوڵاو و لوکسی 4K */
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% -15%, rgba(201, 178, 124, 0.24) 0%, rgba(12, 14, 19, 0) 58%),
-        radial-gradient(circle at 12% 35%, rgba(201, 178, 124, 0.08) 0%, rgba(12, 14, 19, 0) 48%),
-        radial-gradient(circle at 88% 72%, rgba(212, 215, 221, 0.07) 0%, rgba(12, 14, 19, 0) 48%),
-        linear-gradient(135deg, #040507 0%, #0b0d13 48%, #050609 100%);
-      background-size: 200% 200%;
-      animation: bgGradientMove 22s ease infinite alternate;
+        radial-gradient(circle at 50% -12%, rgba(209, 184, 125, 0.27) 0%, rgba(12, 14, 19, 0) 60%),
+        radial-gradient(circle at 12% 35%, rgba(209, 184, 125, 0.11) 0%, rgba(12, 14, 19, 0) 50%),
+        radial-gradient(circle at 88% 72%, rgba(214, 218, 226, 0.09) 0%, rgba(12, 14, 19, 0) 50%),
+        linear-gradient(135deg, #040507 0%, #0b0e15 48%, #050609 100%);
+      background-size: 220% 220%;
+      animation: bgGradientMove 24s var(--ease-lux) infinite alternate;
       background-attachment: fixed;
       color: var(--text);
       line-height: 1.65;
@@ -57,15 +73,16 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        radial-gradient(circle at 18% 28%, rgba(201, 178, 124, 0.42) 1.2px, transparent 1.2px),
-        radial-gradient(circle at 74% 18%, rgba(242, 244, 248, 0.35) 1.5px, transparent 1.5px),
-        radial-gradient(circle at 42% 64%, rgba(201, 178, 124, 0.35) 1.2px, transparent 1.2px),
-        radial-gradient(circle at 86% 78%, rgba(201, 178, 124, 0.4) 2px, transparent 2px),
-        radial-gradient(circle at 14% 76%, rgba(242, 244, 248, 0.28) 1.4px, transparent 1.4px),
-        radial-gradient(circle at 62% 46%, rgba(201, 178, 124, 0.3) 1px, transparent 1px);
+        radial-gradient(circle at 18% 28%, rgba(209, 184, 125, 0.46) 1.3px, transparent 1.3px),
+        radial-gradient(circle at 74% 18%, rgba(255, 255, 255, 0.38) 1.5px, transparent 1.5px),
+        radial-gradient(circle at 42% 64%, rgba(209, 184, 125, 0.36) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 86% 78%, rgba(209, 184, 125, 0.44) 2px, transparent 2px),
+        radial-gradient(circle at 14% 76%, rgba(214, 218, 226, 0.3) 1.4px, transparent 1.4px),
+        radial-gradient(circle at 62% 46%, rgba(209, 184, 125, 0.32) 1.1px, transparent 1.1px);
       background-size: 260px 260px;
-      opacity: 0.72;
-      animation: floatingParticles 42s linear infinite;
+      opacity: 0.76;
+      animation: floatingParticles 44s linear infinite;
+      will-change: transform;
     }
 
     /* تیشکی نەرمی ترپەداری سەرەوە */
@@ -75,8 +92,9 @@
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 10%, rgba(201, 178, 124, 0.14) 0%, rgba(10, 12, 16, 0) 62%);
-      animation: glowPulse 8s ease-in-out infinite alternate;
+      background: radial-gradient(ellipse at 50% 10%, rgba(209, 184, 125, 0.16) 0%, rgba(10, 12, 16, 0) 64%);
+      animation: glowPulse 8s var(--ease-lux) infinite alternate;
+      will-change: opacity, transform;
     }
 
     @keyframes bgGradientMove {
@@ -86,8 +104,8 @@
     }
 
     @keyframes floatingParticles {
-      0% { transform: translateY(0) rotate(0deg); }
-      100% { transform: translateY(-260px) rotate(12deg); }
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      100% { transform: translate3d(0, -260px, 0) rotate(12deg); }
     }
 
     @keyframes glowPulse {
@@ -97,16 +115,38 @@
 
     @keyframes haloBreath {
       0%, 100% {
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 22px rgba(201, 178, 124, 0.22);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(209, 184, 125, 0.25);
       }
       50% {
-        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.7), 0 0 34px rgba(201, 178, 124, 0.38);
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.75), 0 0 38px rgba(209, 184, 125, 0.42);
       }
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 16px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -4px, 0); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-140%) skewX(-18deg); }
+      100% { transform: translateX(240%) skewX(-18deg); }
     }
 
     body.modal-open {
       overflow: hidden;
     }
+
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -114,43 +154,90 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 24px;
-      background: rgba(7, 8, 11, 0.76);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 8, 12, 0.78);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
       font-size: 0.88rem;
     }
+
     .contact-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 14px;
+      gap: 8px 12px;
     }
+
     .contact-bar a {
       color: var(--text);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      transition: color 0.2s ease, background 0.2s ease;
+      padding: 5px 9px;
+      border-radius: 8px;
+      transition: color 0.25s var(--ease-lux), background 0.25s var(--ease-lux), transform 0.25s var(--ease-lux);
     }
+
     .contact-bar a:hover {
       color: var(--accent-warm);
       background: var(--accent-tint);
+      transform: translateY(-1px);
     }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-action-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--silver-bright);
+      border: 1px solid var(--line-silver);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-lux);
+    }
+
+    .pill-action-btn:hover {
+      background: var(--accent-tint);
+      border-color: var(--accent-warm);
+      color: var(--accent-warm);
+      transform: translateY(-1px);
+    }
+
+    .pill-count-badge {
+      background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
+      color: #06070a;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
     .lang-switch {
       display: inline-flex;
       gap: 4px;
       background: var(--surface);
       padding: 3px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--line);
     }
+
     .lang-btn {
       width: auto;
       margin: 0;
@@ -161,33 +248,41 @@
       color: var(--muted);
       border: none;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.25s var(--ease-lux);
     }
+
     .lang-btn.active {
       background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
       color: #07080b;
-      font-weight: 700;
+      font-weight: 800;
+      box-shadow: 0 2px 12px rgba(209, 184, 125, 0.32);
     }
+
     header {
-      padding: 40px 20px 32px;
+      padding: 42px 20px 34px;
       text-align: center;
       border-bottom: 1px solid var(--line);
+      position: relative;
     }
+
     .center-circle-box {
       position: relative;
-      width: 118px;
-      height: 118px;
+      width: 122px;
+      height: 122px;
       margin: 0 auto 14px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(145deg, rgba(242, 244, 248, 0.75), rgba(201, 178, 124, 0.7), rgba(75, 80, 92, 0.55));
-      animation: haloBreath 5s ease-in-out infinite;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(209, 184, 125, 0.8), rgba(75, 80, 92, 0.6));
+      animation: haloBreath 5s var(--ease-lux) infinite;
       overflow: hidden;
-      transition: transform 0.25s ease;
+      transition: transform 0.35s var(--ease-lux);
+      will-change: transform;
     }
+
     .center-circle-box:hover {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
+
     .center-circle-inner {
       position: relative;
       width: 100%;
@@ -199,83 +294,111 @@
       align-items: center;
       justify-content: center;
     }
+
     .logo-icon-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
       display: block;
+      image-rendering: -webkit-optimize-contrast;
     }
+
     .circle-fallback-mark {
       color: var(--silver-bright);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 800;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
     }
+
     .kicker {
-      font-size: 0.72rem;
-      letter-spacing: 3.5px;
+      font-size: 0.74rem;
+      letter-spacing: 3.8px;
       color: var(--accent-warm);
       text-transform: uppercase;
       margin-bottom: 6px;
+      font-weight: 700;
     }
+
     header h1 {
       margin: 0;
-      font-size: clamp(1.75rem, 4vw, 2.45rem);
-      font-weight: 800;
-      letter-spacing: 2.5px;
+      font-size: clamp(1.85rem, 4.2vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: 2.6px;
       color: var(--text);
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
     }
+
     header h1 span {
-      color: var(--accent-warm);
+      background: linear-gradient(135deg, var(--accent-warm), var(--silver-bright));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
+
     header p {
       margin: 10px auto 0;
-      max-width: 580px;
+      max-width: 600px;
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.98rem;
     }
+
     .controls {
-      max-width: 780px;
+      max-width: 860px;
       margin: 24px auto 0;
     }
+
     .search-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
     }
+
     .search-input {
       flex: 1 1 280px;
       margin: 0;
-      padding: 11px 16px;
-      border-radius: 10px;
+      padding: 12px 16px;
+      border-radius: 11px;
       background: var(--surface);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       color: var(--text);
-      font-size: 0.94rem;
+      font-size: 0.95rem;
+      transition: all 0.25s var(--ease-lux);
     }
+
     .search-input:focus,
     .sort-select:focus {
       outline: none;
       border-color: var(--accent-warm);
-      box-shadow: 0 0 0 3px rgba(201, 178, 124, 0.14);
+      box-shadow: 0 0 0 3px rgba(209, 184, 125, 0.16);
+      transform: translateY(-1px);
     }
+
     .sort-select {
       width: auto;
-      min-width: 185px;
+      min-width: 195px;
       margin: 0;
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border-radius: 11px;
       background: var(--surface);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--line);
       color: var(--text);
       font-size: 0.88rem;
       font-family: inherit;
       cursor: pointer;
+      transition: all 0.25s var(--ease-lux);
     }
+
+    .sub-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .cat-pills {
       display: flex;
       flex-wrap: wrap;
@@ -283,67 +406,135 @@
       gap: 8px;
       margin-top: 12px;
     }
+
     .cat-pill {
       width: auto;
       margin: 0;
-      padding: 6px 13px;
-      border-radius: 8px;
+      padding: 6px 14px;
+      border-radius: 9px;
       font-size: 0.84rem;
       background: var(--surface);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       color: var(--muted);
       border: 1px solid var(--line);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.24s var(--ease-lux);
     }
+
     .cat-pill:hover {
       color: var(--text);
-      border-color: rgba(201, 178, 124, 0.35);
+      border-color: rgba(209, 184, 125, 0.4);
+      transform: translateY(-1.5px);
     }
+
     .cat-pill.active {
       background: var(--accent-tint);
       color: var(--accent-warm);
       border-color: var(--line-silver);
-      font-weight: 700;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(209, 184, 125, 0.15);
     }
+
     main {
-      max-width: 1120px;
+      max-width: 1240px;
       width: 100%;
-      margin: 32px auto;
+      margin: 34px auto;
       padding: 0 20px;
       flex: 1;
     }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(282px, 1fr));
+      gap: 22px;
     }
+
     .card {
+      position: relative;
+      overflow: hidden;
       background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
+      border-radius: 16px;
+      padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+      animation: cardEnter 0.55s var(--ease-lux) both;
+      transition: border-color 0.3s var(--ease-lux), transform 0.32s var(--ease-lux), box-shadow 0.32s var(--ease-lux);
       cursor: pointer;
+      will-change: transform;
     }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      transform: translateX(-160%) skewX(-18deg);
+      pointer-events: none;
+    }
+
+    .card:hover::before {
+      animation: shimmerSweep 0.9s var(--ease-lux);
+    }
+
     .card:hover,
     .card:focus-visible {
       border-color: var(--line-silver);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(201, 178, 124, 0.12);
+      transform: translateY(-5px) scale(1.008);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.52), 0 0 24px rgba(209, 184, 125, 0.16);
       outline: none;
     }
+
+    .card-top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .card-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 10px;
     }
+
+    .card-quick-icons {
+      display: inline-flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 30px;
+      height: 30px;
+      margin: 0;
+      padding: 0;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-lux);
+    }
+
+    .mini-icon-btn:hover,
+    .mini-icon-btn.active {
+      color: var(--accent-warm);
+      border-color: var(--line-silver);
+      background: var(--accent-tint);
+      transform: scale(1.06);
+    }
+
     .badge {
       font-size: 0.74rem;
       padding: 2px 8px;
@@ -352,35 +543,46 @@
       background: var(--surface-2);
       color: var(--muted);
     }
+
     .badge-silver {
       color: var(--accent-warm);
       border-color: var(--line-silver);
       background: var(--accent-tint);
       font-weight: 700;
     }
+
     .badge-low {
       color: #fde047;
       border-color: rgba(234, 179, 8, 0.35);
       background: rgba(234, 179, 8, 0.1);
     }
+
     .badge-out {
       color: var(--danger);
-      border-color: rgba(224, 82, 82, 0.35);
-      background: rgba(224, 82, 82, 0.1);
+      border-color: rgba(229, 83, 83, 0.35);
+      background: rgba(229, 83, 83, 0.1);
     }
+
     .perfume-img {
       width: 100%;
-      height: 220px;
+      height: 230px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 12px;
       margin-bottom: 12px;
       display: block;
       background: var(--surface-solid);
+      image-rendering: -webkit-optimize-contrast;
+      transition: transform 0.4s var(--ease-lux);
     }
+
+    .card:hover .perfume-img {
+      transform: scale(1.025);
+    }
+
     .img-placeholder {
       width: 100%;
-      height: 150px;
-      border-radius: 10px;
+      height: 160px;
+      border-radius: 12px;
       margin-bottom: 12px;
       border: 1px dashed var(--line-silver);
       background: var(--surface-2);
@@ -391,11 +593,14 @@
       font-size: 0.85rem;
       letter-spacing: 3px;
     }
+
     .card h3 {
       margin: 0 0 4px;
       color: var(--text);
-      font-size: 1.12rem;
+      font-size: 1.14rem;
+      font-weight: 800;
     }
+
     .rating-summary {
       display: inline-flex;
       align-items: center;
@@ -404,175 +609,245 @@
       color: var(--accent-warm);
       margin-bottom: 6px;
     }
+
     .stars-inline {
       color: var(--accent-warm);
       letter-spacing: 1px;
     }
+
     .card p {
       margin: 0;
       color: var(--muted);
       font-size: 0.9rem;
       white-space: pre-line;
     }
+
     .occasion-line {
       margin-top: 8px;
       font-size: 0.82rem;
       color: var(--silver-bright);
     }
+
     .offer-line {
       margin-top: 8px;
       font-size: 0.82rem;
       color: #86efac;
-      background: rgba(37, 184, 93, 0.1);
-      border: 1px solid rgba(37, 184, 93, 0.28);
-      padding: 5px 8px;
-      border-radius: 7px;
+      background: rgba(37, 184, 93, 0.12);
+      border: 1px solid rgba(37, 184, 93, 0.3);
+      padding: 6px 9px;
+      border-radius: 8px;
     }
+
     .perf-bars {
       margin-top: 10px;
       font-size: 0.8rem;
       color: var(--muted);
     }
+
     .perf-bar-row {
-      margin-top: 5px;
+      margin-top: 6px;
     }
+
     .perf-bar-track {
-      height: 4px;
-      background: rgba(255, 255, 255, 0.07);
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 99px;
       overflow: hidden;
       margin-top: 3px;
     }
+
     .perf-bar-fill {
       height: 100%;
+      border-radius: 99px;
       background: linear-gradient(90deg, var(--accent-warm), var(--silver-bright));
+      transition: width 0.5s var(--ease-lux);
     }
+
     .price-row {
       display: flex;
       align-items: baseline;
       gap: 8px;
       margin-top: 12px;
     }
+
     .price {
       font-weight: 800;
       color: var(--accent-warm);
-      font-size: 1.08rem;
+      font-size: 1.1rem;
     }
+
     .old-price {
       font-size: 0.85rem;
       color: var(--muted);
       text-decoration: line-through;
     }
+
+    .card-actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
     .order-btn {
       display: block;
       width: 100%;
       text-align: center;
       text-decoration: none;
-      background: var(--wa);
-      color: #06120a;
-      font-weight: 700;
-      padding: 9px 12px;
-      border-radius: 9px;
-      margin-top: 12px;
-      font-size: 0.92rem;
+      background: linear-gradient(135deg, #28c765, #1b9b4c);
+      color: #051109;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 0;
+      font-size: 0.9rem;
       border: none;
       cursor: pointer;
-      transition: filter 0.2s ease, transform 0.2s ease;
+      transition: filter 0.25s var(--ease-lux), transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux);
     }
+
     .order-btn.out-btn {
       background: var(--surface-2);
       color: var(--silver-bright);
       border: 1px solid var(--line-silver);
     }
+
     .order-btn:hover {
       filter: brightness(1.08);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 18px rgba(37, 184, 93, 0.25);
     }
+
+    .cart-add-btn {
+      width: auto;
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--accent-tint);
+      color: var(--accent-warm);
+      border: 1px solid var(--line-silver);
+      font-weight: 800;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-lux);
+    }
+
+    .cart-add-btn:hover {
+      background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
+      color: #07080b;
+      transform: translateY(-1.5px);
+    }
+
     .reset-filter-btn {
       width: auto;
       margin-top: 12px;
-      padding: 7px 13px;
+      padding: 8px 14px;
       font-size: 0.84rem;
-      border-radius: 8px;
+      border-radius: 9px;
       background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
       color: #07080b;
-      font-weight: 700;
+      font-weight: 800;
       border: none;
       cursor: pointer;
     }
+
     .info-section {
-      margin-top: 44px;
+      margin-top: 46px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
     }
+
     .info-box {
       background: var(--surface);
-      backdrop-filter: blur(14px);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px;
+      border-radius: 16px;
+      padding: 22px;
+      transition: border-color 0.25s var(--ease-lux), transform 0.25s var(--ease-lux);
     }
+
+    .info-box:hover {
+      border-color: var(--line-silver);
+      transform: translateY(-2px);
+    }
+
     .info-box h3 {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       color: var(--accent-warm);
-      font-size: 1.08rem;
+      font-size: 1.1rem;
     }
+
     .info-box p {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       margin: 0;
     }
+
     .faq-item {
-      padding: 10px 12px;
-      border-radius: 9px;
+      padding: 11px 13px;
+      border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--line);
+      transition: border-color 0.2s var(--ease-lux);
     }
+
+    .faq-item:hover {
+      border-color: rgba(209, 184, 125, 0.28);
+    }
+
     .faq-item + .faq-item {
       margin-top: 8px;
     }
+
     .faq-q {
       display: block;
       color: var(--silver-bright);
       font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 3px;
+      font-size: 0.91rem;
+      margin-bottom: 4px;
     }
+
     .faq-a {
       display: block;
       color: var(--muted);
       font-size: 0.88rem;
     }
+
     footer {
       text-align: center;
-      padding: 24px 18px;
-      margin-top: 44px;
+      padding: 26px 18px;
+      margin-top: 48px;
       border-top: 1px solid var(--line);
-      background: rgba(11, 13, 18, 0.82);
-      backdrop-filter: blur(14px);
+      background: rgba(10, 12, 18, 0.85);
+      backdrop-filter: blur(16px);
       color: var(--muted);
       font-size: 0.9rem;
     }
+
     .footer-brand {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
     }
+
     .footer-brand img {
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid var(--line-silver);
     }
+
     .footer-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 14px 18px;
+      gap: 12px 18px;
       margin-bottom: 10px;
     }
+
     .footer-links a {
       color: var(--text);
       text-decoration: none;
@@ -583,16 +858,18 @@
       border-radius: 6px;
       transition: color 0.2s ease, background 0.2s ease;
     }
+
     .footer-links a:hover {
       color: var(--accent-warm);
       background: var(--accent-tint);
     }
+
     #brand-footer {
       color: var(--accent-warm);
-      font-weight: 700;
+      font-weight: 800;
     }
 
-    /* دوگمەی جێگیری وەتسئەپ */
+    /* دوگمەی جێگیری وەتسئەپ بە جوڵەی نەرم */
     .floating-wa-btn {
       position: fixed;
       bottom: 20px;
@@ -601,37 +878,42 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 15px;
+      padding: 11px 16px;
       border-radius: 999px;
       background: linear-gradient(135deg, #25b85d, #198e45);
       color: #ffffff;
       text-decoration: none;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 0.86rem;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 16px rgba(37, 184, 93, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.58), 0 0 18px rgba(37, 184, 93, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      animation: floatSlow 4.5s var(--ease-lux) infinite;
+      transition: transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux);
     }
+
     .floating-wa-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(37, 184, 93, 0.5);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.68), 0 0 24px rgba(37, 184, 93, 0.55);
     }
 
     .overlay-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(4, 5, 8, 0.84);
-      backdrop-filter: blur(12px);
+      background: rgba(4, 5, 8, 0.86);
+      backdrop-filter: blur(14px);
       align-items: center;
       justify-content: center;
       padding: 18px;
-      z-index: 40;
+      z-index: 45;
       overscroll-behavior: contain;
     }
+
     .overlay-modal.open {
       display: flex;
+      animation: cardEnter 0.28s var(--ease-lux) both;
     }
+
     .modal-box {
       position: relative;
       background: var(--surface-solid);
@@ -639,13 +921,14 @@
       border-radius: 18px;
       padding: 20px 22px 24px;
       width: 100%;
-      max-width: 560px;
+      max-width: 620px;
       max-height: 90vh;
       overflow-y: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.78), 0 0 28px rgba(201, 178, 124, 0.14);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.82), 0 0 32px rgba(209, 184, 125, 0.16);
     }
+
     .modal-header-bar {
       position: sticky;
       top: -20px;
@@ -656,16 +939,18 @@
       gap: 12px;
       padding: 10px 4px 14px;
       margin: -6px 0 12px;
-      background: linear-gradient(to bottom, var(--surface-solid) 78%, rgba(17, 19, 24, 0));
+      background: linear-gradient(to bottom, var(--surface-solid) 80%, rgba(16, 19, 26, 0));
       border-bottom: 1px solid var(--line);
     }
+
     .modal-eyebrow {
       font-size: 0.72rem;
-      letter-spacing: 2.4px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--accent-warm);
-      font-weight: 700;
+      font-weight: 800;
     }
+
     .modal-dismiss-btn {
       width: 36px;
       height: 36px;
@@ -680,13 +965,15 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: all 0.2s var(--ease-lux);
     }
+
     .modal-dismiss-btn:hover {
       background: var(--accent-tint);
       border-color: var(--accent-warm);
-      transform: scale(1.05);
+      transform: scale(1.06) rotate(90deg);
     }
+
     .detail-img-wrap {
       position: relative;
       margin-bottom: 14px;
@@ -696,16 +983,20 @@
       background: var(--surface-2);
       cursor: zoom-in;
     }
+
     .detail-img {
       width: 100%;
-      max-height: 290px;
+      max-height: 310px;
       object-fit: cover;
       display: block;
-      transition: transform 0.25s ease;
+      image-rendering: -webkit-optimize-contrast;
+      transition: transform 0.3s var(--ease-lux);
     }
+
     .detail-img-wrap:hover .detail-img {
-      transform: scale(1.015);
+      transform: scale(1.02);
     }
+
     .detail-expand-hint {
       position: absolute;
       bottom: 10px;
@@ -715,7 +1006,7 @@
       gap: 6px;
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(7, 8, 11, 0.78);
+      background: rgba(7, 8, 11, 0.8);
       backdrop-filter: blur(8px);
       border: 1px solid var(--line-silver);
       color: var(--silver-bright);
@@ -728,17 +1019,19 @@
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 60;
-      background: rgba(3, 4, 6, 0.96);
-      backdrop-filter: blur(14px);
+      z-index: 65;
+      background: rgba(3, 4, 7, 0.97);
+      backdrop-filter: blur(16px);
       flex-direction: column;
       justify-content: space-between;
       padding: 16px 20px 22px;
       overscroll-behavior: contain;
     }
+
     .fullscreen-viewer.open {
       display: flex;
     }
+
     .fs-topbar {
       display: flex;
       align-items: center;
@@ -746,27 +1039,30 @@
       gap: 12px;
       z-index: 2;
     }
+
     .fs-title {
-      font-size: 0.92rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 800;
       color: var(--silver-bright);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .fs-controls {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
     }
+
     .fs-tool-btn {
       width: auto;
       height: 36px;
       margin: 0;
       padding: 0 11px;
       border-radius: 999px;
-      background: rgba(24, 27, 34, 0.9);
+      background: rgba(24, 27, 34, 0.92);
       color: var(--silver-bright);
       border: 1px solid var(--line-silver);
       font-size: 0.82rem;
@@ -776,10 +1072,12 @@
       justify-content: center;
       cursor: pointer;
     }
+
     .fs-tool-btn:hover {
       border-color: var(--accent-warm);
       background: var(--accent-tint);
     }
+
     .fs-stage {
       flex: 1;
       display: flex;
@@ -790,25 +1088,28 @@
       cursor: zoom-in;
       -webkit-overflow-scrolling: touch;
     }
+
     .fs-stage.zoomed {
       cursor: zoom-out;
     }
+
     .fs-image {
       max-width: 100%;
-      max-height: 82vh;
+      max-height: 84vh;
       width: auto;
       height: auto;
       object-fit: contain;
       border-radius: 10px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.9);
       transform-origin: center center;
-      transition: transform 0.2s ease;
+      transition: transform 0.22s var(--ease-lux);
       user-select: none;
       -webkit-user-drag: none;
     }
+
     .fs-caption {
       text-align: center;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -819,15 +1120,18 @@
       border: 1px solid var(--line-silver);
       border-radius: 12px;
     }
+
     .order-form-note {
       font-size: 0.82rem;
       color: var(--silver-bright);
       margin-bottom: 6px;
       font-weight: 600;
     }
+
     .size-selector-row {
       margin-top: 8px;
     }
+
     .size-selector-label {
       display: block;
       font-size: 0.8rem;
@@ -835,11 +1139,13 @@
       font-weight: 700;
       margin-bottom: 6px;
     }
+
     .size-options {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }
+
     .size-opt-btn {
       width: auto;
       margin: 0;
@@ -850,13 +1156,16 @@
       color: var(--muted);
       border: 1px solid var(--line);
       cursor: pointer;
+      transition: all 0.2s var(--ease-lux);
     }
+
     .size-opt-btn.active {
       background: var(--accent-tint);
       color: var(--accent-warm);
       border-color: var(--line-silver);
-      font-weight: 700;
+      font-weight: 800;
     }
+
     .gift-check-row {
       display: flex;
       align-items: center;
@@ -866,16 +1175,19 @@
       color: var(--silver-bright);
       cursor: pointer;
     }
+
     .gift-check-row input[type="checkbox"] {
       width: auto;
       margin: 0;
       accent-color: var(--accent-warm);
     }
+
     .order-trust-note {
       margin-top: 8px;
       font-size: 0.78rem;
       color: var(--muted);
     }
+
     .order-status-msg {
       margin-top: 8px;
       font-size: 0.82rem;
@@ -890,17 +1202,21 @@
       padding: 11px 13px;
       font-size: 0.88rem;
     }
+
     .pyramid-box div + div {
       margin-top: 6px;
     }
+
     .pyramid-box strong {
       color: var(--accent-warm);
     }
+
     .similar-section {
       margin-top: 16px;
       padding-top: 12px;
       border-top: 1px solid var(--line);
     }
+
     .similar-list {
       display: flex;
       gap: 8px;
@@ -908,19 +1224,23 @@
       padding-bottom: 4px;
       margin-top: 8px;
     }
+
     .similar-chip {
       background: var(--surface-2);
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 10px;
       padding: 8px 10px;
-      min-width: 132px;
+      min-width: 138px;
       cursor: pointer;
       font-size: 0.82rem;
-      transition: border-color 0.2s ease;
+      transition: all 0.2s var(--ease-lux);
     }
+
     .similar-chip:hover {
       border-color: var(--line-silver);
+      transform: translateY(-2px);
     }
+
     .similar-chip strong {
       display: block;
       color: var(--silver-bright);
@@ -931,6 +1251,7 @@
       padding-top: 14px;
       border-top: 1px solid var(--line);
     }
+
     .appstore-scorecard {
       display: flex;
       align-items: center;
@@ -941,32 +1262,38 @@
       border: 1px solid var(--line);
       border-radius: 12px;
     }
+
     .score-big-col {
       text-align: center;
       min-width: 84px;
     }
+
     .score-number {
       font-size: 2rem;
       font-weight: 800;
       line-height: 1.1;
       color: var(--silver-bright);
     }
+
     .score-outof {
       font-size: 0.78rem;
       color: var(--muted);
       margin-top: 2px;
     }
+
     .score-total-count {
       font-size: 0.78rem;
       color: var(--accent-warm);
       margin-top: 4px;
     }
+
     .score-bars-col {
       flex: 1;
       display: flex;
       flex-direction: column;
       gap: 5px;
     }
+
     .dist-row {
       display: flex;
       align-items: center;
@@ -974,27 +1301,32 @@
       font-size: 0.76rem;
       color: var(--muted);
     }
+
     .dist-label {
       min-width: 28px;
       text-align: center;
     }
+
     .dist-track {
       flex: 1;
       height: 6px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.07);
       overflow: hidden;
     }
+
     .dist-fill {
       height: 100%;
       border-radius: 99px;
       background: linear-gradient(90deg, var(--accent-warm), var(--silver-bright));
-      transition: width 0.25s ease;
+      transition: width 0.3s var(--ease-lux);
     }
+
     .dist-count {
       min-width: 22px;
       text-align: end;
     }
+
     .composer-card {
       margin-top: 12px;
       padding: 14px;
@@ -1002,6 +1334,7 @@
       border: 1px solid var(--line);
       border-radius: 12px;
     }
+
     .picker-header {
       display: flex;
       align-items: center;
@@ -1009,16 +1342,19 @@
       gap: 8px;
       margin-bottom: 6px;
     }
+
     .rating-mood-label {
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--accent-warm);
     }
+
     .star-picker {
       display: inline-flex;
       gap: 6px;
       margin: 4px 0 8px;
     }
+
     .star-btn {
       width: auto;
       margin: 0;
@@ -1029,14 +1365,16 @@
       border-radius: 8px;
       font-size: 1.05rem;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s var(--ease-lux);
     }
+
     .star-btn.active {
       color: var(--accent-warm);
       border-color: var(--line-silver);
       background: var(--accent-tint);
       transform: translateY(-1px);
     }
+
     .fb-comment-card {
       display: flex;
       gap: 10px;
@@ -1047,6 +1385,7 @@
       padding: 12px;
       margin-top: 10px;
     }
+
     .fb-avatar {
       width: 36px;
       height: 36px;
@@ -1061,10 +1400,12 @@
       justify-content: center;
       flex-shrink: 0;
     }
+
     .fb-comment-body {
       flex: 1;
       min-width: 0;
     }
+
     .fb-comment-head {
       display: flex;
       flex-wrap: wrap;
@@ -1072,16 +1413,19 @@
       justify-content: space-between;
       gap: 6px;
     }
+
     .fb-author-wrap {
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
+
     .review-author {
       color: var(--text);
       font-weight: 700;
       font-size: 0.88rem;
     }
+
     .verified-pill {
       font-size: 0.7rem;
       color: var(--accent-warm);
@@ -1090,6 +1434,7 @@
       padding: 1px 6px;
       border-radius: 99px;
     }
+
     .fb-meta-right {
       display: inline-flex;
       align-items: center;
@@ -1097,11 +1442,13 @@
       font-size: 0.76rem;
       color: var(--muted);
     }
+
     .review-stars {
       color: var(--accent-warm);
       font-size: 0.84rem;
       letter-spacing: 1px;
     }
+
     .review-comment {
       margin: 6px 0 0;
       color: var(--text);
@@ -1115,724 +1462,111 @@
       margin: 10px 0 6px;
       color: var(--silver-bright);
     }
+
     .modal-box h3:first-child {
       margin-top: 0;
     }
+
     input,
     textarea,
+    select,
     button {
       width: 100%;
       padding: 10px 12px;
       margin-top: 10px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--line);
       font-size: 0.94rem;
       font-family: inherit;
     }
+
     input,
-    textarea {
+    textarea,
+    select {
       background: var(--surface-solid);
       color: var(--text);
     }
+
     textarea {
       resize: vertical;
       min-height: 68px;
     }
+
     input:focus,
-    textarea:focus {
+    textarea:focus,
+    select:focus {
       outline: none;
       border-color: var(--accent-warm);
     }
+
     button {
       background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
       color: #07080b;
-      font-weight: 700;
+      font-weight: 800;
       border: none;
       cursor: pointer;
+      transition: transform 0.2s var(--ease-lux), filter 0.2s var(--ease-lux);
     }
+
+    button:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
     button:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
+
     .secondary-btn {
       background: transparent;
       color: var(--muted);
       border: 1px solid var(--line);
       font-weight: 600;
     }
-    .secondary-btn:hover {
+
+    .secondary-btn:hover:not(:disabled) {
       color: var(--text);
       border-color: var(--line-silver);
     }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .compare-col {
+      background: var(--surface-2);
+      border: 1px solid var(--line-silver);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+
     .hidden {
       display: none;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
-<body>
-  <div class="topbar">
-    <div class="contact-bar">
-      <a href="tel:+9647719993199" dir="ltr">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-        <span>+964 771 999 3199</span>
-      </a>
-      <a href="https://www.tiktok.com/@valconperfumes" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.27 8.27 0 0 0 4.84 1.56V6.79a4.85 4.85 0 0 1-1.07-.1z"/>
-        </svg>
-        <span>@valconperfumes</span>
-      </a>
-      <a href="https://www.instagram.com/valconperfumes?fqnt=Z3F5Zzh1enkwMzUx&utm_source=qr" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-        </svg>
-        <span>Instagram</span>
-      </a>
-      <a href="https://www.facebook.com/share/1Ccz8QXwSe/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-        </svg>
-        <span>Facebook</span>
-      </a>
-    </div>
-
-    <div class="lang-switch" aria-label="Language switcher">
-      <button type="button" class="lang-btn active" data-lang="ku">کوردی</button>
-      <button type="button" class="lang-btn" data-lang="ar">عربي</button>
-      <button type="button" class="lang-btn" data-lang="en">English</button>
-    </div>
-  </div>
-
-  <header>
-    <div id="center-circle-box" class="center-circle-box">
-      <div class="center-circle-inner">
-        <img
-          id="hero-brand-icon"
-          class="logo-icon-img"
-          src=""
-          alt="VALCONPERFUMES"
-          style="display: none;"
-        />
-        <span id="circle-fallback-mark" class="circle-fallback-mark">VALCON</span>
-      </div>
-    </div>
-    <div class="kicker">FORGED IN DISTINCTION</div>
-    <h1>VALCON<span>PERFUMES</span></h1>
-    <p id="hero-subtitle">عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن</p>
-
-    <div class="controls">
-      <div class="search-row">
-        <input id="search-input" class="search-input" type="search" placeholder="گەڕان بەدوای ناو، نۆتە یان بۆنەی گونجاو..." />
-        <select id="sort-select" class="sort-select" aria-label="Sort fragrances">
-          <option value="featured">هەڵبژێردراو و نوێترین</option>
-          <option value="rating">زۆرترین هەڵسەنگاندن</option>
-          <option value="price_asc">نرخ: لە کەم بۆ زۆر</option>
-          <option value="price_desc">نرخ: لە زۆر بۆ کەم</option>
-        </select>
-      </div>
-      <div id="cat-pills" class="cat-pills">
-        <button type="button" class="cat-pill active" data-cat="all" id="cat-all">هەمووی</button>
-        <button type="button" class="cat-pill" data-cat="men" id="cat-men">پیاوانە</button>
-        <button type="button" class="cat-pill" data-cat="women" id="cat-women">ژنانە</button>
-        <button type="button" class="cat-pill" data-cat="unisex" id="cat-unisex">یونیسێکس</button>
-        <button type="button" class="cat-pill" data-cat="oud" id="cat-oud">عود و نیش</button>
-        <button type="button" class="cat-pill" data-cat="featured" id="cat-featured">هەڵبژاردەی VALCON</button>
-        <button type="button" class="cat-pill" data-cat="offers" id="cat-offers">ئۆفەر و داشکاندن</button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <div id="perfumes-list" class="grid">
-      <div class="card" style="cursor: default;">
-        <div>
-          <h3>VALCON</h3>
-          <p>...</p>
-        </div>
-      </div>
-    </div>
-
-    <section class="info-section" aria-label="Brand & FAQ">
-      <div class="info-box">
-        <h3 id="about-title">ناساندنی VALCONPERFUMES</h3>
-        <p id="about-text">لە VALCONPERFUMES عەترەکان بە وردی هەڵدەبژێردرێن لەسەر بنەمای کوالێتیی بۆن، جێگیربوون و گونجان لەگەڵ کەسایەتیی مۆدێرن و ئۆفەری تایبەتی وەک داشکاندن و گەیاندنی گونجاو بۆ کڕیاران.</p>
-      </div>
-
-      <div class="info-box">
-        <h3 id="faq-title">پرسیارە باوەکان و گەیاندن</h3>
-        <div id="faq-list"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-brand">
-      <img
-        id="footer-brand-icon"
-        src="./valcon-logo.jpg"
-        alt="VALCONPERFUMES"
-        onerror="this.style.display='none';"
-      />
-      <span>VALCONPERFUMES</span>
-    </div>
-    <div class="footer-links">
-      <a href="https://www.tiktok.com/@valconperfumes" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.27 8.27 0 0 0 4.84 1.56V6.79a4.85 4.85 0 0 1-1.07-.1z"/>
-        </svg>
-        <span>TikTok: @valconperfumes</span>
-      </a>
-      <a href="https://www.instagram.com/valconperfumes?fqnt=Z3F5Zzh1enkwMzUx&utm_source=qr" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-        </svg>
-        <span>Instagram: @valconperfumes</span>
-      </a>
-      <a href="https://www.facebook.com/share/1Ccz8QXwSe/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" dir="ltr">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-        </svg>
-        <span>Facebook: VALCONPERFUMES</span>
-      </a>
-      <a href="tel:+9647719993199" dir="ltr">
-        <span>+964 771 999 3199</span>
-      </a>
-    </div>
-    <div>
-      <span id="copyright-text">هەموو مافێک پارێزراوە بۆ</span>
-      <span id="brand-footer">VALCONPERFUMES</span>
-    </div>
-  </footer>
-
-  <a
-    id="floating-wa-btn"
-    class="floating-wa-btn"
-    href="https://wa.me/9647719993199"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.25.7-1.43 1.34-1.97 1.42-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.26-5.06-4.46-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.52.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/>
-    </svg>
-    <span id="floating-wa-label">پەیوەندی و ڕاوێژ</span>
-  </a>
-
-  <div id="detail-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-    <div class="modal-box">
-      <div class="modal-header-bar">
-        <span id="modal-eyebrow" class="modal-eyebrow">VALCON COLLECTION</span>
-        <button
-          id="top-close-detail-btn"
-          class="modal-dismiss-btn"
-          type="button"
-          aria-label="داخستنی وردەکاری"
-          title="داخستن (Esc)"
-        >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M18 6L6 18M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <div id="detail-img-wrap" class="detail-img-wrap" style="display: none;" role="button" tabindex="0">
-        <img id="detail-img" class="detail-img" src="" alt="" />
-        <span id="detail-expand-hint" class="detail-expand-hint">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-          </svg>
-          <span id="expand-hint-text">Full Screen</span>
-        </span>
-      </div>
-
-      <h3 id="detail-title"></h3>
-      <div id="detail-rating-summary" class="rating-summary"></div>
-      <p id="detail-notes" style="color: var(--muted); white-space: pre-line; margin: 6px 0 0;"></p>
-
-      <div id="detail-pyramid" class="pyramid-box" style="display: none;"></div>
-      <div id="detail-meta" style="margin-top: 10px; font-size: 0.88rem; color: var(--muted);"></div>
-      <div id="detail-offer" class="offer-line" style="display: none;"></div>
-
-      <div class="price-row">
-        <div id="detail-price" class="price" style="margin-top: 0;"></div>
-        <div id="detail-old-price" class="old-price"></div>
-      </div>
-
-      <button id="toggle-order-form-btn" class="order-btn" type="button"></button>
-
-      <div id="order-form-card" class="order-form-card hidden">
-        <div id="order-form-note" class="order-form-note"></div>
-
-        <div class="size-selector-row">
-          <span id="size-selector-label" class="size-selector-label">قەبارەی هەڵبژێردراو:</span>
-          <div id="size-options" class="size-options"></div>
-        </div>
-
-        <input id="ord-name" type="text" maxlength="100" placeholder="ناوی کڕیار" />
-        <input id="ord-phone" type="tel" maxlength="40" dir="ltr" placeholder="ژمارە مۆبایل" />
-        <input id="ord-city" type="text" maxlength="120" placeholder="ناونیشان / شار" />
-
-        <label class="gift-check-row">
-          <input id="ord-gift" type="checkbox" />
-          <span id="ord-gift-label">ناردن وەک دیاری (Gift)</span>
-        </label>
-
-        <textarea id="ord-notes" maxlength="500" placeholder="پرسیار یان داواکاری و تێبینییەکەت بنووسە..."></textarea>
-        <div id="order-trust-note" class="order-trust-note"></div>
-        <button id="confirm-order-wa-btn" class="order-btn" type="button"></button>
-        <div id="order-status-msg" class="order-status-msg hidden"></div>
-      </div>
-
-      <div id="similar-section" class="similar-section" style="display: none;">
-        <h4 id="similar-heading" style="margin: 0;">عەتری هاوشێوە</h4>
-        <div id="similar-list" class="similar-list"></div>
-      </div>
-
-      <div id="reviews-section" class="reviews-section">
-        <h4 id="reviews-heading" style="margin: 0;">هەڵسەنگاندن و ڕای بەکارهێنەران</h4>
-
-        <div class="appstore-scorecard">
-          <div class="score-big-col">
-            <div id="score-avg-num" class="score-number">—</div>
-            <div id="score-out-of" class="score-outof">لە 5.0</div>
-            <div id="score-total-text" class="score-total-count">0 هەڵسەنگاندن</div>
-          </div>
-          <div id="score-distribution" class="score-bars-col"></div>
-        </div>
-
-        <div class="composer-card">
-          <div class="picker-header">
-            <span id="picker-prompt" style="font-size: 0.84rem; color: var(--muted);">هەڵسەنگاندنت دیاری بکە:</span>
-            <span id="rating-mood-text" class="rating-mood-label">نایاب</span>
-          </div>
-          <div id="star-picker" class="star-picker" role="group" aria-label="Star rating">
-            <button type="button" class="star-btn active" data-star="1">★</button>
-            <button type="button" class="star-btn active" data-star="2">★</button>
-            <button type="button" class="star-btn active" data-star="3">★</button>
-            <button type="button" class="star-btn active" data-star="4">★</button>
-            <button type="button" class="star-btn active" data-star="5">★</button>
-          </div>
-
-          <input id="rev-author" type="text" maxlength="80" placeholder="ناوەکەت (ئارەزوویی)" />
-          <textarea id="rev-comment" maxlength="1200" placeholder="ڕای خۆت لەسەر بۆن، مانەوە و ئەزموونت بنووسە..."></textarea>
-          <button id="submit-review-btn" type="button">ناردنی هەڵسەنگاندن</button>
-        </div>
-
-        <div id="reviews-list"></div>
-      </div>
-
-      <button id="close-detail-btn" class="secondary-btn" type="button">گەڕانەوە بۆ فرۆشگا</button>
-    </div>
-  </div>
-
-  <div id="fullscreen-viewer" class="fullscreen-viewer" role="dialog" aria-modal="true" aria-label="Full screen image viewer">
-    <div class="fs-topbar">
-      <div id="fs-title" class="fs-title">VALCONPERFUMES</div>
-      <div class="fs-controls">
-        <button id="fs-zoom-out" class="fs-tool-btn" type="button" title="Zoom Out">-</button>
-        <span id="fs-zoom-label" class="fs-tool-btn" style="cursor: default;">100%</span>
-        <button id="fs-zoom-in" class="fs-tool-btn" type="button" title="Zoom In">+</button>
-        <button id="fs-close-btn" class="fs-tool-btn" type="button">✕</button>
-      </div>
-    </div>
-    <div id="fs-stage" class="fs-stage">
-      <img id="fs-image" class="fs-image" src="" alt="" />
-    </div>
-    <div id="fs-caption" class="fs-caption"></div>
-  </div>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      onSnapshot,
-      doc
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-
-    const WHATSAPP_NUMBER = "9647719993199";
-    const DEFAULT_ICON = "./valcon-logo.jpg";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
-      authDomain: "valcon-perfumes.firebaseapp.com",
-      projectId: "valcon-perfumes",
-      storageBucket: "valcon-perfumes.firebasestorage.app",
-      messagingSenderId: "160711601534",
-      appId: "1:160711601534:web:6d545641438852ed9c172f",
-      measurementId: "G-07FP38QWGC"
-    };
-
-    const translations = {
-      ku: {
-        dir: "rtl",
-        langAttr: "ku",
-        subtitle: "عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن",
-        searchPlaceholder: "گەڕان بەدوای ناو، نۆتە یان بۆنەی گونجاو (شەوانە، زستانە، دیاری)...",
-        sortOptions: {
-          featured: "ڕیزکردن: هەڵبژێردراو و نوێترین",
-          rating: "ڕیزکردن: زۆرترین هەڵسەنگاندن",
-          price_asc: "نرخ: لە کەم بۆ زۆر",
-          price_desc: "نرخ: لە زۆر بۆ کەم"
-        },
-        cats: {
-          all: "هەمووی",
-          men: "پیاوانە",
-          women: "ژنانە",
-          unisex: "یونیسێکس",
-          oud: "عود و نیش",
-          featured: "هەڵبژاردەی VALCON",
-          offers: "ئۆفەر و داشکاندن"
-        },
-        inStock: "بەردەستە",
-        lowStock: "کەم ماوە",
-        outOfStock: "تەواو بووە",
-        featuredBadge: "هەڵبژاردەی VALCON",
-        longevityLabel: "جێگیربوون",
-        sillageLabel: "بڵاوبوونەوە",
-        topLabel: "سەرەتایی",
-        heartLabel: "ناوەند",
-        baseLabel: "بنەڕەتی",
-        occasionLabel: "کاتی گونجاو",
-        sizeLabel: "قەبارە",
-        sizeSelectorLabel: "قەبارەی هەڵبژێردراو:",
-        giftLabel: "ناردن وەک دیاری (Gift)",
-        giftYes: "بەڵێ (دیاری)",
-        orderTrustNote: "پێش ناردن عەترەکە دەپشکنرێت و لە وەتسئەپ گەیاندن و وردەکاریی داواکاری پشتڕاست دەکرێتەوە.",
-        floatingWaLabel: "پەیوەندی و ڕاوێژ",
-        modalEyebrow: "کۆلێکشنی VALCON",
-        closeAriaLabel: "داخستنی وردەکاری عەتر",
-        closeBtnLabel: "گەڕانەوە بۆ فرۆشگا",
-        expandHint: "بینینی تەواو شاشە",
-        fsCaption: "کرتە بکە بۆ گەورەکردن یان Esc دابگرە بۆ گەڕانەوە",
-        similarHeading: "عەتری هاوشێوە",
-        reviewsHeading: "هەڵسەنگاندن و ڕای بەکارهێنەران",
-        outOfFive: "لە 5.0",
-        pickerPrompt: "هەڵسەنگاندنت دیاری بکە:",
-        moods: { 1: "لاواز", 2: "مامناوەند", 3: "باش", 4: "زۆر باش", 5: "نایاب" },
-        verifiedReviewer: "کڕیار",
-        justNow: "ئێستا",
-        minutesAgo: "خولەک لەمەوپێش",
-        hoursAgo: "کاتژمێر لەمەوپێش",
-        daysAgo: "ڕۆژ لەمەوپێش",
-        noReviews: "هێشتا هیچ ڕایەک بۆ ئەم عەترە تۆمار نەکراوە. یەکەم کەس بە کە ڕای خۆت دەڵێیت.",
-        anonymousName: "کڕیارێک",
-        reviewCountWord: "هەڵسەنگاندن",
-        noRatingYet: "بێ هەڵسەنگاندن",
-        authorPlaceholder: "ناوەکەت (ئارەزوویی)",
-        commentPlaceholder: "ڕای خۆت لەسەر بۆن، مانەوە و ئەزموونت بنووسە...",
-        submitReviewBtn: "ناردنی هەڵسەنگاندن",
-        emptyTitle: "فرۆشگا ئامادەیە",
-        emptyDesc: "هێشتا هیچ عەترێک زیاد نەکراوە.",
-        noMatchTitle: "هیچ عەترێک نەدۆزرایەوە",
-        noMatchDesc: "بە وشەیەکی تر بگەڕێ یان فلتەرەکە بگۆڕە.",
-        resetFilterBtn: "پیشاندانی هەموو عەترەکان",
-        orderBtn: "داواکردن یان ناردنی پرسیار",
-        outOfStockOrderBtn: "پرسیارکردن بۆ گەیشتنەوەی عەترەکە",
-        orderFormNote: "ناو، ژمارە، ناونیشان و پرسیار یان داواکارییەکەت بنووسە تا لە ئەدمین تۆمار بکرێت:",
-        ordNamePlaceholder: "ناوی تەواو",
-        ordPhonePlaceholder: "ژمارەی مۆبایل (نموونە: 0771...)",
-        ordCityPlaceholder: "ناونیشان / شار",
-        ordNotesPlaceholder: "پرسیار یان داواکاری و تێبینییەکەت بنووسە...",
-        confirmOrderWaBtn: "تۆمارکردن لە ئەدمین و ناردن لە وەتسئەپ",
-        orderLoggedMsg: "تۆمار کرا لە سیستەم؛ ئێستا دەکرێت لە وەتسئەپیش بنێردرێت.",
-        copyright: "هەموو مافێک پارێزراوە بۆ",
-        aboutTitle: "ناساندنی VALCONPERFUMES",
-        aboutText: "لە VALCONPERFUMES عەترەکان بە وردی هەڵدەبژێردرێن لەسەر بنەمای کوالێتیی بۆن، جێگیربوون و گونجان لەگەڵ کەسایەتیی مۆدێرن و ئۆفەری تایبەتی وەک داشکاندن و گەیاندنی گونجاو بۆ کڕیاران.",
-        faqTitle: "پرسیارە باوەکان و گەیاندن",
-        faqItems: [
-          {
-            q: "عەترەکان چۆنن و چۆن هەڵدەبژێردرێن؟",
-            a: "بە وردی هەڵدەبژێردرێن لەسەر بنەمای کوالێتیی بۆن، جێگیربوون و گونجان لەگەڵ کەسایەتیی مۆدێرن، و پێش ناردن پشکنینیان بۆ دەکرێت."
-          },
-          {
-            q: "چۆن بزانم عەترەکە چەند دەمێنێتەوە و چەند بڵاو دەبێتەوە؟",
-            a: "لەسەر کارتی هەر عەترێک هێڵ و ڕێژەی جێگیربوون و بڵاوبوونەوە (لە 1 تا 10) لەگەڵ کاتی گونجاوی بەکارهێنان دیاری کراوە."
-          },
-          {
-            q: "چۆن داوا بکەم و گەیاندن چۆنە؟",
-            a: "لەسەر هەر عەترێک کلیک لە «داواکردن یان ناردنی پرسیار» بکە و زانیارییەکانت بنووسە تا لە داشبۆردی ئەدمین تۆمار بکرێت و لە وەتسئەپ ڕێک بخرێت."
-          },
-          {
-            q: "ئایا ئۆفەر و داشکاندن هەیە؟",
-            a: "بەڵێ، هەندێک عەتر نرخی پێشوو و نرخی داشکێنراو یان ئۆفەری تایبەتیان هەیە."
-          }
-        ],
-        waIntro: "سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترە داوا بکەم:",
-        waRestockIntro: "سڵاو VALCONPERFUMES، دەپرسم ئەم عەترە کەی بەردەست دەبێتەوە؟",
-        waQuestionIntro: "سڵاو VALCONPERFUMES، پرسیار یان داواکاریم سەبارەت بەم عەترە هەیە:",
-        waName: "ناو",
-        waSize: "قەبارە",
-        waPrice: "نرخ",
-        waGift: "دیاری",
-        waCustomer: "کڕیار",
-        waPhone: "تەلەفۆن",
-        waCity: "ناونیشان / شار",
-        waNotes: "پرسیار / تێبینی"
-      },
-      ar: {
-        dir: "rtl",
-        langAttr: "ar",
-        subtitle: "عطور أصلية مختارة للشخصية العصرية",
-        searchPlaceholder: "ابحث عن اسم العطر، النوتات أو المناسبة...",
-        sortOptions: {
-          featured: "الترتيب: المختار والأحدث",
-          rating: "الترتيب: الأعلى تقييماً",
-          price_asc: "السعر: من الأقل إلى الأعلى",
-          price_desc: "السعر: من الأعلى إلى الأقل"
-        },
-        cats: {
-          all: "الكل",
-          men: "رجالي",
-          women: "نسائي",
-          unisex: "للجنسين",
-          oud: "عود ونيش",
-          featured: "اختيار VALCON",
-          offers: "عروض وتخفيضات"
-        },
-        inStock: "متوفر",
-        lowStock: "كمية محدودة",
-        outOfStock: "نفد",
-        featuredBadge: "اختيار VALCON",
-        longevityLabel: "الثبات",
-        sillageLabel: "الفوحان",
-        topLabel: "الافتتاحية",
-        heartLabel: "القلب",
-        baseLabel: "القاعدة",
-        occasionLabel: "الوقت المناسب",
-        sizeLabel: "الحجم",
-        sizeSelectorLabel: "الحجم المختار:",
-        giftLabel: "إرسال كهدية (Gift)",
-        giftYes: "نعم (هدية)",
-        orderTrustNote: "يتم فحص العطر قبل الإرسال وتأكيد تفاصيل الطلب والتوصيل عبر واتساب.",
-        floatingWaLabel: "تواصل واستشارة",
-        modalEyebrow: "مجموعة VALCON",
-        closeAriaLabel: "إغلاق تفاصيل العطر",
-        closeBtnLabel: "العودة إلى المتجر",
-        expandHint: "عرض بملء الشاشة",
-        fsCaption: "انقر للتكبير أو اضغط Esc للعودة",
-        similarHeading: "عطور مشابهة",
-        reviewsHeading: "التقييمات وآراء المستخدمين",
-        outOfFive: "من 5.0",
-        pickerPrompt: "اختر تقييمك:",
-        moods: { 1: "ضعيف", 2: "مقبول", 3: "جيد", 4: "جيد جداً", 5: "ممتاز" },
-        verifiedReviewer: "عميل",
-        justNow: "الآن",
-        minutesAgo: "دقيقة مضت",
-        hoursAgo: "ساعة مضت",
-        daysAgo: "يوم مضى",
-        noReviews: "لا توجد تقييمات لهذا العطر بعد. كن أول من يشارك رأيه.",
-        anonymousName: "عميل",
-        reviewCountWord: "تقييم",
-        noRatingYet: "بدون تقييم بعد",
-        authorPlaceholder: "اسمك (اختياري)",
-        commentPlaceholder: "اكتب رأيك حول الرائحة والثبات وتجربتك...",
-        submitReviewBtn: "إرسال التقييم",
-        emptyTitle: "المتجر جاهز",
-        emptyDesc: "لم يتم إضافة أي عطر بعد.",
-        noMatchTitle: "لا توجد نتائج مطابقة",
-        noMatchDesc: "جرب كلمة بحث أخرى أو غيّر التصنيف.",
-        resetFilterBtn: "عرض جميع العطور",
-        orderBtn: "طلب أو إرسال سؤال",
-        outOfStockOrderBtn: "السؤال عن توفر العطر مجدداً",
-        orderFormNote: "اكتب الاسم والرقم والعنوان وسؤالك أو طلبك ليظهر في لوحة الإدارة:",
-        ordNamePlaceholder: "الاسم الكامل",
-        ordPhonePlaceholder: "رقم الهاتف",
-        ordCityPlaceholder: "العنوان / المدينة",
-        ordNotesPlaceholder: "اكتب سؤالك أو طلبك وملاحظاتك...",
-        confirmOrderWaBtn: "تسجيل في الإدارة وإرسال عبر واتساب",
-        orderLoggedMsg: "تم التسجيل في النظام؛ يمكنك الإرسال عبر واتساب أيضاً.",
-        copyright: "جميع الحقوق محفوظة لـ",
-        aboutTitle: "عن VALCONPERFUMES",
-        aboutText: "في VALCONPERFUMES نختار العطور بعناية من حيث جودة الرائحة والثبات والتناغم مع الشخصية العصرية مع عروض وتخفيضات مميزة لعملائنا.",
-        faqTitle: "الأسئلة الشائعة والتوصيل",
-        faqItems: [
-          {
-            q: "كيف يتم اختيار العطور وما جودتها؟",
-            a: "نختارها بعناية من حيث جودة الرائحة والثبات والتناغم مع الشخصية العصرية، ونفحصها قبل التجهيز والإرسال."
-          },
-          {
-            q: "كيف أعرف مستوى الثبات والفوحان؟",
-            a: "يظهر مؤشر الثبات والفوحان (من 1 إلى 10) مع الوقت المناسب للاستخدام على بطاقة كل عطر."
-          },
-          {
-            q: "كيف أطلب وكيف يتم التوصيل؟",
-            a: "اضغط على «طلب أو إرسال سؤال» لأي عطر وأدخل بياناتك لتسجيلها في لوحة الإدارة وتنسيق الطلب."
-          },
-          {
-            q: "هل تتوفر عروض وتخفيضات؟",
-            a: "نعم، تتوفر أسعار مخفضة وعروض خاصة على بعض العطور."
-          }
-        ],
-        waIntro: "مرحباً VALCONPERFUMES، أرغب بطلب هذا العطر:",
-        waRestockIntro: "مرحباً VALCONPERFUMES، أستفسر عن موعد توفر هذا العطر مجدداً:",
-        waQuestionIntro: "مرحباً VALCONPERFUMES، لدي سؤال أو طلب بخصوص هذا العطر:",
-        waName: "الاسم",
-        waSize: "الحجم",
-        waPrice: "السعر",
-        waGift: "هدية",
-        waCustomer: "العميل",
-        waPhone: "الهاتف",
-        waCity: "العنوان / المدينة",
-        waNotes: "السؤال / ملاحظات"
-      },
-      en: {
-        dir: "ltr",
-        langAttr: "en",
-        subtitle: "Authentic & refined fragrances crafted for the modern presence",
-        searchPlaceholder: "Search by fragrance name, notes, or occasion...",
-        sortOptions: {
-          featured: "Sort: Featured & Newest",
-          rating: "Sort: Highest Rated",
-          price_asc: "Price: Low to High",
-          price_desc: "Price: High to Low"
-        },
-        cats: {
-          all: "All",
-          men: "Men",
-          women: "Women",
-          unisex: "Unisex",
-          oud: "Oud & Niche",
-          featured: "VALCON Pick",
-          offers: "Offers & Deals"
-        },
-        inStock: "In Stock",
-        lowStock: "Low Stock",
-        outOfStock: "Sold Out",
-        featuredBadge: "VALCON Pick",
-        longevityLabel: "Longevity",
-        sillageLabel: "Sillage",
-        topLabel: "Top Notes",
-        heartLabel: "Heart Notes",
-        baseLabel: "Base Notes",
-        occasionLabel: "Occasion",
-        sizeLabel: "Size",
-        sizeSelectorLabel: "Selected Size:",
-        giftLabel: "Send as a Gift",
-        giftYes: "Yes (Gift)",
-        orderTrustNote: "Each fragrance is checked prior to dispatch and delivery details are confirmed on WhatsApp.",
-        floatingWaLabel: "Chat & Advice",
-        modalEyebrow: "VALCON COLLECTION",
-        closeAriaLabel: "Close fragrance details",
-        closeBtnLabel: "Back to Storefront",
-        expandHint: "Full Screen",
-        fsCaption: "Tap to zoom or press Esc to return",
-        similarHeading: "Similar Fragrances",
-        reviewsHeading: "Ratings & User Reviews",
-        outOfFive: "out of 5.0",
-        pickerPrompt: "Tap to rate:",
-        moods: { 1: "Poor", 2: "Fair", 3: "Good", 4: "Very Good", 5: "Excellent" },
-        verifiedReviewer: "Reviewer",
-        justNow: "Just now",
-        minutesAgo: "m ago",
-        hoursAgo: "h ago",
-        daysAgo: "d ago",
-        noReviews: "No reviews for this fragrance yet. Be the first to share your impression.",
-        anonymousName: "Customer",
-        reviewCountWord: "reviews",
-        noRatingYet: "No ratings yet",
-        authorPlaceholder: "Your name (optional)",
-        commentPlaceholder: "Share your thoughts on scent, longevity, and experience...",
-        submitReviewBtn: "Submit Review",
-        emptyTitle: "Storefront Ready",
-        emptyDesc: "No fragrances added yet.",
-        noMatchTitle: "No Matching Fragrances",
-        noMatchDesc: "Try another keyword or switch the category filter.",
-        resetFilterBtn: "Show All Fragrances",
-        orderBtn: "Order or Ask a Question",
-        outOfStockOrderBtn: "Ask When Back in Stock",
-        orderFormNote: "Enter your name, phone, address, and question or order so it appears in Admin:",
-        ordNamePlaceholder: "Full name",
-        ordPhonePlaceholder: "Phone number",
-        ordCityPlaceholder: "Address / city",
-        ordNotesPlaceholder: "Write your question, order details, or notes...",
-        confirmOrderWaBtn: "Save to Admin & Open WhatsApp",
-        orderLoggedMsg: "Saved to Admin dashboard; you can also continue on WhatsApp.",
-        copyright: "All rights reserved for",
-        aboutTitle: "About VALCONPERFUMES",
-        aboutText: "At VALCONPERFUMES, fragrances are curated for scent character, lasting presence, and modern refinement, paired with seasonal offers and discounts.",
-        faqTitle: "FAQ & Delivery",
-        faqItems: [
-          {
-            q: "How are fragrances selected and ensured?",
-            a: "Each bottle is curated for scent character, lasting presence, and modern refinement, and inspected before dispatch."
-          },
-          {
-            q: "How can I check longevity and sillage?",
-            a: "Each card shows longevity and sillage bars (1 to 10) along with the suited occasion."
-          },
-          {
-            q: "How do I order and arrange delivery?",
-            a: "Tap «Order or Ask a Question» on any fragrance and enter your details so they appear in Admin and coordinate delivery."
-          },
-          {
-            q: "Are there offers or discounts?",
-            a: "Yes, selected fragrances feature special pricing and offers."
-          }
-        ],
-        waIntro: "Hello VALCONPERFUMES, I would like to order this perfume:",
-        waRestockIntro: "Hello VALCONPERFUMES, when will this fragrance be back in stock?",
-        waQuestionIntro: "Hello VALCONPERFUMES, I have a question or order regarding this perfume:",
-        waName: "Name",
-        waSize: "Size",
-        waPrice: "Price",
-        waGift: "Gift",
-        waCustomer: "Customer",
-        waPhone: "Phone",
-        waCity: "Address / City",
-        waNotes: "Question / Notes"
-      }
-    };
-
-    let currentLang = "ku";
-    let activeCat = "all";
-    let activeSort = "featured";
-    let searchQuery = "";
-    let lastTriggerEl = null;
-
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-
-    const listEl = document.getElementById("perfumes-list");
-    const searchInput = document.getElementById("search-input");
-    const sortSelect = document.getElementById("sort-select");
-
-    const heroBrandIcon = document.getElementById("hero-brand-icon");
-    const circleFallbackMark = document.getElementById("circle-fallback-mark");
-    const footerBrandIcon = document.getElementById("footer-brand-icon");
-    const siteFaviconEl = document.getElementById("site-favicon");
-    const floatingWaLabel = document.getElementById("floating-wa-label");
-
-    const detailModal = document.getElementById("detail-modal");
-    const modalEyebrow = document.getElementById("modal-eyebrow");
-    const topCloseDetailBtn = document.getElementById("top-close-detail-btn");
-    const detailImgWrap = document.getElementById("detail-img-wrap");
-    const detailImg = document.getElementById("detail-img");
-    const expandHintText = document.getElementById("expand-hint-text");
-    const detailTitle = document.getElementById("detail-title");
-    const detailRatingSummary = document.getElementById("detail-rating-summary");
-    const detailNotes = document.getElementById("detail-notes");
-    const detailPyramid = document.getElementById("detail-pyramid");
-    const detailMeta = document.getElementById("detail-meta");
-    const detailOffer = document.getElementById("detail-offer");
-    const detailPrice = document.getElementById("detail-price");
-    const detailOldPrice = document.getElementById("detail-old-price");
-
-    const toggleOrderFormBtn = document.getElementById("toggle-order-form-btn");
-    const orderFormCard = document.getElementById("order-form-card");
-    const orderFormNote = document.getElementById("order-form-note");
-    const sizeSelectorLabel = document.getElementById("size-selector-label");
-    const sizeOptionsEl = document.getElementById("size-options");
-    const ordNameInput = document.getElementById("ord-name");
-    const ordPhoneInput = document.getElementById("ord-phone");
-    const ordCityInput = document.getElementById("ord-city");
-    const ordGiftInput = document.getElementById("ord-gift");
-    const ordGiftLabel = document.getElementById("ord-gift-label");
-    const ordNotesInput = document.getElementById("ord-notes");
-    const orderTrustNote = document.getElementById("order-trust-note");
