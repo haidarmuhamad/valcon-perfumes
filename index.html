@@ -433,7 +433,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -480,16 +480,16 @@
 
     .card-top-bar {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
     }
 
-    .card-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .card-status-label {
+      font-size: 0.75rem;
+      color: var(--accent-warm);
+      font-weight: 700;
     }
 
     .mini-icon-btn {
@@ -518,37 +518,9 @@
       transform: scale(1.06);
     }
 
-    .badge {
-      font-size: 0.74rem;
-      padding: 2px 8px;
-      border-radius: 6px;
-      border: 1px solid var(--line);
-      background: var(--surface-2);
-      color: var(--muted);
-    }
-
-    .badge-silver {
-      color: var(--accent-warm);
-      border-color: var(--line-silver);
-      background: var(--accent-tint);
-      font-weight: 700;
-    }
-
-    .badge-low {
-      color: #fde047;
-      border-color: rgba(234, 179, 8, 0.35);
-      background: rgba(234, 179, 8, 0.1);
-    }
-
-    .badge-out {
-      color: var(--danger);
-      border-color: rgba(229, 83, 83, 0.35);
-      background: rgba(229, 83, 83, 0.1);
-    }
-
     .perfume-img {
       width: 100%;
-      height: 225px;
+      height: 220px;
       object-fit: cover;
       border-radius: 12px;
       margin-bottom: 12px;
@@ -564,7 +536,7 @@
 
     .img-placeholder {
       width: 100%;
-      height: 155px;
+      height: 160px;
       border-radius: 12px;
       margin-bottom: 12px;
       border: 1px dashed var(--line-silver);
@@ -580,87 +552,25 @@
     .card h3 {
       margin: 0 0 4px;
       color: var(--text);
-      font-size: 1.14rem;
+      font-size: 1.12rem;
       font-weight: 800;
-    }
-
-    .rating-summary {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.82rem;
-      color: var(--accent-warm);
-      margin-bottom: 6px;
-    }
-
-    .stars-inline {
-      color: var(--accent-warm);
-      letter-spacing: 1px;
-    }
-
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 0.9rem;
-      white-space: pre-line;
-    }
-
-    .occasion-line {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: var(--silver-bright);
-    }
-
-    .offer-line {
-      margin-top: 8px;
-      font-size: 0.82rem;
-      color: #86efac;
-      background: rgba(37, 184, 93, 0.12);
-      border: 1px solid rgba(37, 184, 93, 0.3);
-      padding: 6px 9px;
-      border-radius: 8px;
-    }
-
-    .perf-bars {
-      margin-top: 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .perf-bar-row {
-      margin-top: 6px;
-    }
-
-    .perf-bar-track {
-      height: 5px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 3px;
-    }
-
-    .perf-bar-fill {
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--accent-warm), var(--silver-bright));
-      transition: width 0.5s var(--ease-lux);
     }
 
     .price-row {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 8px;
     }
 
     .price {
       font-weight: 800;
       color: var(--accent-warm);
-      font-size: 1.1rem;
+      font-size: 1.08rem;
     }
 
     .old-price {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       text-decoration: line-through;
     }
@@ -676,7 +586,7 @@
       padding: 10px 12px;
       border-radius: 10px;
       margin-top: 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       border: none;
       cursor: pointer;
       transition: filter 0.25s var(--ease-lux), transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux);
@@ -1078,44 +988,6 @@
       font-weight: 600;
     }
 
-    .size-selector-row {
-      margin-top: 8px;
-    }
-
-    .size-selector-label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--accent-warm);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .size-options {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .size-opt-btn {
-      width: auto;
-      margin: 0;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      background: var(--surface-solid);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      cursor: pointer;
-      transition: all 0.2s var(--ease-lux);
-    }
-
-    .size-opt-btn.active {
-      background: var(--accent-tint);
-      color: var(--accent-warm);
-      border-color: var(--line-silver);
-      font-weight: 800;
-    }
-
     .gift-check-row {
       display: flex;
       align-items: center;
@@ -1159,6 +1031,39 @@
 
     .pyramid-box strong {
       color: var(--accent-warm);
+    }
+
+    .detail-bars-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .perf-bar-row {
+      margin-top: 6px;
+    }
+
+    .perf-bar-row:first-child {
+      margin-top: 0;
+    }
+
+    .perf-bar-track {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+
+    .perf-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-warm), var(--silver-bright));
+      transition: width 0.5s var(--ease-lux);
     }
 
     .similar-section {
@@ -1492,32 +1397,54 @@
       border: 1px solid var(--line);
     }
 
-    /* هاوئاهەنگی شێوازی مۆبایل و لەپتۆپ */
-    @media (max-width: 768px) {
+    /* ڕێکخستنی مۆبایل بۆ ئەوەی هەمان ڕێکیی لاپتۆپ هەبێت */
+    @media (max-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    @media (max-width: 600px) {
       .topbar {
-        padding: 10px 14px;
+        padding: 10px 12px;
         gap: 8px;
       }
       header {
-        padding: 32px 14px 26px;
+        padding: 28px 12px 24px;
       }
       main {
-        margin: 24px auto;
-        padding: 0 14px;
+        margin: 22px auto;
+        padding: 0 12px;
       }
       .grid {
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 16px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
-      .sort-select {
-        flex: 1 1 160px;
-        min-width: 0;
+      .card {
+        padding: 11px;
+        border-radius: 14px;
+      }
+      .perfume-img {
+        height: 155px;
+        margin-bottom: 10px;
+      }
+      .card h3 {
+        font-size: 0.98rem;
+      }
+      .price {
+        font-size: 0.96rem;
+      }
+      .order-btn {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+        margin-top: 10px;
       }
       .floating-wa-btn {
         bottom: 14px;
         inset-inline-start: 14px;
         padding: 10px 14px;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
       }
     }
 
@@ -1746,6 +1673,7 @@
       <p id="detail-notes" style="color: var(--muted); white-space: pre-line; margin: 6px 0 0;"></p>
 
       <div id="detail-pyramid" class="pyramid-box" style="display: none;"></div>
+      <div id="detail-bars" class="detail-bars-box"></div>
       <div id="detail-meta" style="margin-top: 10px; font-size: 0.88rem; color: var(--muted);"></div>
       <div id="detail-offer" class="offer-line" style="display: none;"></div>
 
@@ -1758,11 +1686,6 @@
 
       <div id="order-form-card" class="order-form-card hidden">
         <div id="order-form-note" class="order-form-note"></div>
-
-        <div class="size-selector-row">
-          <span id="size-selector-label" class="size-selector-label">قەبارەی هەڵبژێردراو:</span>
-          <div id="size-options" class="size-options"></div>
-        </div>
 
         <input id="ord-name" type="text" maxlength="100" placeholder="ناوی کڕیار" />
         <input id="ord-phone" type="tel" maxlength="40" dir="ltr" placeholder="ژمارە مۆبایل" />
@@ -1914,7 +1837,6 @@
         inStock: "بەردەستە",
         lowStock: "کەم ماوە",
         outOfStock: "تەواو بووە",
-        featuredBadge: "هەڵبژاردەی VALCON",
         longevityLabel: "جێگیربوون",
         sillageLabel: "بڵاوبوونەوە",
         topLabel: "سەرەتایی",
@@ -1922,7 +1844,6 @@
         baseLabel: "بنەڕەتی",
         occasionLabel: "کاتی گونجاو",
         sizeLabel: "قەبارە",
-        sizeSelectorLabel: "قەبارەی هەڵبژێردراو:",
         giftLabel: "ناردن وەک دیاری (Gift)",
         giftYes: "بەڵێ (دیاری)",
         orderTrustNote: "پێش ناردن عەترەکە دەپشکنرێت و لە وەتسئەپ گەیاندن و وردەکاریی داواکاری پشتڕاست دەکرێتەوە.",
@@ -1954,8 +1875,8 @@
         noMatchTitle: "هیچ عەترێک نەدۆزرایەوە",
         noMatchDesc: "بە وشەیەکی تر بگەڕێ یان فلتەرەکە بگۆڕە.",
         resetFilterBtn: "پیشاندانی هەموو عەترەکان",
-        orderBtn: "داواکردن یان ناردنی پرسیار",
-        outOfStockOrderBtn: "پرسیارکردن بۆ گەیشتنەوەی عەترەکە",
+        orderBtn: "داواکردن",
+        outOfStockOrderBtn: "پرسیارکردن بۆ گەیشتنەوە",
         orderFormNote: "ناو، ژمارە، ناوی شار و پرسیار یان داواکارییەکەت بنووسە تا لە ئەدمین تۆمار بکرێت و لە وەتسئەپ بنێردرێت:",
         ordNamePlaceholder: "ناوی تەواو",
         ordPhonePlaceholder: "ژمارەی مۆبایل (نموونە: 0771...)",
@@ -1974,11 +1895,11 @@
           },
           {
             q: "چۆن بزانم عەترەکە چەند دەمێنێتەوە و چەند بڵاو دەبێتەوە؟",
-            a: "لەسەر کارتی هەر عەترێک هێڵ و ڕێژەی جێگیربوون و بڵاوبوونەوە (لە 1 تا 10) لەگەڵ کاتی گونجاوی بەکارهێنان دیاری کراوە."
+            a: "کاتێک دەست دەنێیت بە عەترەکە لە بەشی وردەکاری هێڵ و ڕێژەی جێگیربوون و بڵاوبوونەوە (لە 1 تا 10) لەگەڵ نۆتەکان دیاری کراوە."
           },
           {
             q: "چۆن داوا بکەم و گەیاندن چۆنە؟",
-            a: "لەسەر هەر عەترێک کلیک لە «داواکردن یان ناردنی پرسیار» بکە و ناو، ژمارە و ناوی شارەکەت بنووسە تا لە داشبۆردی ئەدمین تۆمار بکرێت و لە وەتسئەپ نامە بێت."
+            a: "کلیک لە «داواکردن» بکە و ناو، ژمارە و ناوی شارەکەت بنووسە تا لە داشبۆردی ئەدمین تۆمار بکرێت و لە وەتسئەپ نامە بێت."
           },
           {
             q: "ئایا ئۆفەر و داشکاندن هەیە؟",
@@ -2022,7 +1943,6 @@
         inStock: "متوفر",
         lowStock: "كمية محدودة",
         outOfStock: "نفد",
-        featuredBadge: "اختيار VALCON",
         longevityLabel: "الثبات",
         sillageLabel: "الفوحان",
         topLabel: "الافتتاحية",
@@ -2030,7 +1950,6 @@
         baseLabel: "القاعدة",
         occasionLabel: "الوقت المناسب",
         sizeLabel: "الحجم",
-        sizeSelectorLabel: "الحجم المختار:",
         giftLabel: "إرسال كهدية (Gift)",
         giftYes: "نعم (هدية)",
         orderTrustNote: "يتم فحص العطر قبل الإرسال وتأكيد تفاصيل الطلب والتوصيل عبر واتساب.",
@@ -2062,8 +1981,8 @@
         noMatchTitle: "لا توجد نتائج مطابقة",
         noMatchDesc: "جرب كلمة بحث أخرى أو غيّر التصنيف.",
         resetFilterBtn: "عرض جميع العطور",
-        orderBtn: "طلب أو إرسال سؤال",
-        outOfStockOrderBtn: "السؤال عن توفر العطر مجدداً",
+        orderBtn: "طلب",
+        outOfStockOrderBtn: "السؤال عن التوفر",
         orderFormNote: "اكتب الاسم والرقم واسم المدينة وسؤالك أو طلبك ليظهر في لوحة الإدارة ويُرسل عبر واتساب:",
         ordNamePlaceholder: "الاسم الكامل",
         ordPhonePlaceholder: "رقم الهاتف",
@@ -2082,11 +2001,11 @@
           },
           {
             q: "كيف أعرف مستوى الثبات والفوحان؟",
-            a: "يظهر مؤشر الثبات والفوحان (من 1 إلى 10) مع الوقت المناسب للاستخدام على بطاقة كل عطر."
+            a: "عند فتح تفاصيل العطر يظهر مؤشر الثبات والفوحان (من 1 إلى 10) مع النوتات."
           },
           {
             q: "كيف أطلب وكيف يتم التوصيل؟",
-            a: "اضغط على «طلب أو إرسال سؤال» لأي عطر واكتب اسمك ورقمك واسم المدينة ليُسجل في لوحة الإدارة ويُرسل عبر واتساب."
+            a: "اضغط على «طلب» لأي عطر واكتب اسمك ورقمك واسم المدينة ليُسجل في لوحة الإدارة ويُرسل عبر واتساب."
           },
           {
             q: "هل تتوفر عروض وتخفيضات؟",
@@ -2130,7 +2049,6 @@
         inStock: "In Stock",
         lowStock: "Low Stock",
         outOfStock: "Sold Out",
-        featuredBadge: "VALCON Pick",
         longevityLabel: "Longevity",
         sillageLabel: "Sillage",
         topLabel: "Top Notes",
@@ -2138,7 +2056,6 @@
         baseLabel: "Base Notes",
         occasionLabel: "Occasion",
         sizeLabel: "Size",
-        sizeSelectorLabel: "Selected Size:",
         giftLabel: "Send as a Gift",
         giftYes: "Yes (Gift)",
         orderTrustNote: "Each fragrance is checked prior to dispatch and delivery details are confirmed on WhatsApp.",
@@ -2170,8 +2087,8 @@
         noMatchTitle: "No Matching Fragrances",
         noMatchDesc: "Try another keyword or switch the category filter.",
         resetFilterBtn: "Show All Fragrances",
-        orderBtn: "Order or Ask a Question",
-        outOfStockOrderBtn: "Ask When Back in Stock",
+        orderBtn: "Order",
+        outOfStockOrderBtn: "Ask Availability",
         orderFormNote: "Enter your name, phone, city, and question or order so it logs in Admin and opens WhatsApp:",
         ordNamePlaceholder: "Full name",
         ordPhonePlaceholder: "Phone number",
@@ -2190,11 +2107,11 @@
           },
           {
             q: "How can I check longevity and sillage?",
-            a: "Each card shows longevity and sillage bars (1 to 10) along with the suited occasion."
+            a: "Tap a fragrance to view longevity and sillage bars (1 to 10) along with scent notes."
           },
           {
             q: "How do I order and arrange delivery?",
-            a: "Tap «Order or Ask a Question» on any fragrance and type your name, phone, and city so it logs in Admin and sends via WhatsApp."
+            a: "Tap «Order» on any fragrance and type your name, phone, and city so it logs in Admin and sends via WhatsApp."
           },
           {
             q: "Are there offers or discounts?",
@@ -2250,6 +2167,7 @@
     const detailRatingSummary = document.getElementById("detail-rating-summary");
     const detailNotes = document.getElementById("detail-notes");
     const detailPyramid = document.getElementById("detail-pyramid");
+    const detailBars = document.getElementById("detail-bars");
     const detailMeta = document.getElementById("detail-meta");
     const detailOffer = document.getElementById("detail-offer");
     const detailPrice = document.getElementById("detail-price");
@@ -2258,8 +2176,6 @@
     const toggleOrderFormBtn = document.getElementById("toggle-order-form-btn");
     const orderFormCard = document.getElementById("order-form-card");
     const orderFormNote = document.getElementById("order-form-note");
-    const sizeSelectorLabel = document.getElementById("size-selector-label");
-    const sizeOptionsEl = document.getElementById("size-options");
     const ordNameInput = document.getElementById("ord-name");
     const ordPhoneInput = document.getElementById("ord-phone");
     const ordCityInput = document.getElementById("ord-city");
@@ -2306,7 +2222,6 @@
     let latestItems = [];
     let latestReviews = [];
     let activeDetailItem = null;
-    let selectedSize = "";
     let selectedStar = 5;
     let fsScale = 1;
 
@@ -2360,30 +2275,6 @@
       if (!raw) return 0;
       const num = parseFloat(String(raw).replace(/[^0-9.-]/g, ""));
       return Number.isFinite(num) ? num : 0;
-    }
-
-    function renderSizeOptions(perfumeSize) {
-      const defaults = ["50ml", "100ml"];
-      const list = [];
-      if (perfumeSize && perfumeSize.trim()) list.push(perfumeSize.trim());
-      defaults.forEach((s) => {
-        if (!list.includes(s)) list.push(s);
-      });
-      selectedSize = list[0] || "";
-      sizeOptionsEl.innerHTML = "";
-      list.forEach((sz, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = idx === 0 ? "size-opt-btn active" : "size-opt-btn";
-        btn.textContent = sz;
-        btn.addEventListener("click", () => {
-          selectedSize = sz;
-          sizeOptionsEl.querySelectorAll(".size-opt-btn").forEach((b) => {
-            b.classList.toggle("active", b.textContent === sz);
-          });
-        });
-        sizeOptionsEl.appendChild(btn);
-      });
     }
 
     function applyFsZoom(nextScale) {
@@ -2685,12 +2576,11 @@
         ? t.waQuestionIntro
         : t.waIntro;
 
-      const chosenSize = details.size || perfume.size || "";
       const parts = [
         intro,
         `• ${t.waName}: ${perfume.name || "-"}`
       ];
-      if (chosenSize) parts.push(`• ${t.waSize}: ${chosenSize}`);
+      if (perfume.size) parts.push(`• ${t.waSize}: ${perfume.size}`);
       if (perfume.price) parts.push(`• ${t.waPrice}: ${perfume.price}`);
       if (details.isGift) parts.push(`• ${t.waGift}: ${t.giftYes}`);
       if (details.customerName) parts.push(`• ${t.waCustomer}: ${details.customerName}`);
@@ -2704,10 +2594,9 @@
       const t = translations[currentLang] || translations.ku;
       const amount = parsePriceValue(perfume.price);
       const isOut = perfume.stock === "out_of_stock";
-      const chosenSize = details.size || perfume.size || "";
       const combinedNotes = [
         isOut ? "[پرسیار بۆ بەردەستبوونەوە]" : "",
-        chosenSize ? `[قەبارە: ${chosenSize}]` : "",
+        perfume.size ? `[قەبارە: ${perfume.size}]` : "",
         details.isGift ? "[دیاری / Gift]" : "",
         details.notes || ""
       ].filter(Boolean).join(" ").trim();
@@ -2716,7 +2605,7 @@
         await addDoc(collection(db, "orders"), {
           perfumeId: perfume.id || "",
           perfumeName: perfume.name || "",
-          size: chosenSize,
+          size: perfume.size || "",
           isGift: Boolean(details.isGift),
           customerName: details.customerName || "",
           phone: details.phone || "",
@@ -2744,7 +2633,6 @@
     confirmOrderWaBtn.addEventListener("click", async () => {
       if (!activeDetailItem) return;
       const details = {
-        size: selectedSize,
         isGift: Boolean(ordGiftInput.checked),
         customerName: ordNameInput.value.trim(),
         phone: ordPhoneInput.value.trim(),
@@ -2792,6 +2680,19 @@
         detailPyramid.style.display = "none";
       }
 
+      const lon = Math.min(10, Math.max(1, Number(item.longevity || 8)));
+      const sil = Math.min(10, Math.max(1, Number(item.sillage || 8)));
+      detailBars.innerHTML = `
+        <div class="perf-bar-row">
+          <span>${escapeHtml(t.longevityLabel)}: ${lon}/10</span>
+          <div class="perf-bar-track"><div class="perf-bar-fill" style="width:${lon * 10}%"></div></div>
+        </div>
+        <div class="perf-bar-row">
+          <span>${escapeHtml(t.sillageLabel)}: ${sil}/10</span>
+          <div class="perf-bar-track"><div class="perf-bar-fill" style="width:${sil * 10}%"></div></div>
+        </div>
+      `;
+
       const stockLabel = isOut ? t.outOfStock : item.stock === "low_stock" ? t.lowStock : t.inStock;
       const metaParts = [stockLabel];
       if (item.size) metaParts.push(`${t.sizeLabel}: ${item.size}`);
@@ -2812,8 +2713,6 @@
       toggleOrderFormBtn.textContent = isOut ? t.outOfStockOrderBtn : t.orderBtn;
       toggleOrderFormBtn.className = isOut ? "order-btn out-btn" : "order-btn";
       orderFormNote.textContent = t.orderFormNote;
-      sizeSelectorLabel.textContent = t.sizeSelectorLabel;
-      renderSizeOptions(item.size);
       ordGiftLabel.textContent = t.giftLabel;
       ordGiftInput.checked = false;
       orderTrustNote.textContent = t.orderTrustNote;
@@ -3087,33 +2986,11 @@
         const topBar = document.createElement("div");
         topBar.className = "card-top-bar";
 
-        const badgesDiv = document.createElement("div");
-        badgesDiv.className = "card-badges";
-        if (d.featured) {
-          const fb = document.createElement("span");
-          fb.className = "badge badge-silver";
-          fb.textContent = t.featuredBadge;
-          badgesDiv.appendChild(fb);
-        }
-        const catLabel = t.cats[d.category] || t.cats.men;
-        const cb = document.createElement("span");
-        cb.className = "badge";
-        cb.textContent = catLabel;
-        badgesDiv.appendChild(cb);
-
-        if (d.size) {
-          const sb = document.createElement("span");
-          sb.className = "badge";
-          sb.textContent = d.size;
-          badgesDiv.appendChild(sb);
-        }
-
         const isOut = d.stock === "out_of_stock";
         const isLow = d.stock === "low_stock";
-        const stb = document.createElement("span");
-        stb.className = isOut ? "badge badge-out" : isLow ? "badge badge-low" : "badge";
-        stb.textContent = isOut ? t.outOfStock : isLow ? t.lowStock : t.inStock;
-        badgesDiv.appendChild(stb);
+        const statusLabel = document.createElement("span");
+        statusLabel.className = "card-status-label";
+        statusLabel.textContent = isOut ? t.outOfStock : isLow ? t.lowStock : t.inStock;
 
         const wishBtn = document.createElement("button");
         wishBtn.type = "button";
@@ -3132,7 +3009,7 @@
           renderStorefront(latestItems);
         });
 
-        topBar.appendChild(badgesDiv);
+        topBar.appendChild(statusLabel);
         topBar.appendChild(wishBtn);
         topWrap.appendChild(topBar);
 
@@ -3153,54 +3030,6 @@
         const h3 = document.createElement("h3");
         h3.textContent = d.name || "";
 
-        const ratingInfo = getRatingInfo(d.id);
-        const ratingDiv = document.createElement("div");
-        ratingDiv.className = "rating-summary";
-        if (ratingInfo.count) {
-          const rounded = Math.round(ratingInfo.avg);
-          const starsStr = "★".repeat(rounded) + "☆".repeat(5 - rounded);
-          ratingDiv.innerHTML = `<span class="stars-inline">${starsStr}</span> <strong>${ratingInfo.avg}</strong> <span>(${ratingInfo.count} ${escapeHtml(t.reviewCountWord)})</span>`;
-        } else {
-          ratingDiv.innerHTML = `<span class="stars-inline">☆☆☆☆☆</span> <span>${escapeHtml(t.noRatingYet)}</span>`;
-        }
-
-        const p = document.createElement("p");
-        p.textContent = d.notes || "";
-
-        topWrap.appendChild(h3);
-        topWrap.appendChild(ratingDiv);
-        topWrap.appendChild(p);
-
-        if (d.occasion) {
-          const occDiv = document.createElement("div");
-          occDiv.className = "occasion-line";
-          occDiv.textContent = `${t.occasionLabel}: ${d.occasion}`;
-          topWrap.appendChild(occDiv);
-        }
-
-        if (d.offerText) {
-          const offDiv = document.createElement("div");
-          offDiv.className = "offer-line";
-          offDiv.textContent = d.offerText;
-          topWrap.appendChild(offDiv);
-        }
-
-        const lon = Math.min(10, Math.max(1, Number(d.longevity || 8)));
-        const sil = Math.min(10, Math.max(1, Number(d.sillage || 8)));
-
-        const barsDiv = document.createElement("div");
-        barsDiv.className = "perf-bars";
-        barsDiv.innerHTML = `
-          <div class="perf-bar-row">
-            <span>${escapeHtml(t.longevityLabel)}: ${lon}/10</span>
-            <div class="perf-bar-track"><div class="perf-bar-fill" style="width:${lon * 10}%"></div></div>
-          </div>
-          <div class="perf-bar-row">
-            <span>${escapeHtml(t.sillageLabel)}: ${sil}/10</span>
-            <div class="perf-bar-track"><div class="perf-bar-fill" style="width:${sil * 10}%"></div></div>
-          </div>
-        `;
-
         const priceRow = document.createElement("div");
         priceRow.className = "price-row";
         const priceDiv = document.createElement("div");
@@ -3214,7 +3043,7 @@
           priceRow.appendChild(oldDiv);
         }
 
-        topWrap.appendChild(barsDiv);
+        topWrap.appendChild(h3);
         topWrap.appendChild(priceRow);
 
         const waBtn = document.createElement("button");
