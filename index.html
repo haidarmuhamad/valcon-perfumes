@@ -329,27 +329,29 @@
       font-size: 0.98rem;
     }
 
+    /* شێوازی پاک و سادەی بەشی گەڕان */
     .controls {
-      max-width: 900px;
-      margin: 24px auto 0;
+      max-width: 620px;
+      margin: 22px auto 0;
     }
 
     .search-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
+      justify-content: center;
     }
 
     .search-input {
-      flex: 1 1 280px;
+      width: 100%;
       margin: 0;
-      padding: 12px 16px;
-      border-radius: 11px;
+      padding: 13px 18px;
+      border-radius: 14px;
       background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--line-silver);
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
       transition: all 0.25s var(--ease-lux);
     }
 
@@ -357,7 +359,7 @@
     .sort-select:focus {
       outline: none;
       border-color: var(--accent-warm);
-      box-shadow: 0 0 0 3px rgba(209, 184, 125, 0.16);
+      box-shadow: 0 0 0 3px rgba(209, 184, 125, 0.18), 0 12px 30px rgba(0, 0, 0, 0.45);
       transform: translateY(-1px);
     }
 
@@ -1520,7 +1522,7 @@
     }
 
     .hidden {
-      display: none;
+      display: none !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1595,8 +1597,8 @@
 
     <div class="controls">
       <div class="search-row">
-        <input id="search-input" class="search-input" type="search" placeholder="گەڕان بەدوای ناو، نۆتە یان بۆنەی گونجاو..." />
-        <select id="sort-select" class="sort-select" aria-label="Sort fragrances">
+        <input id="search-input" class="search-input" type="search" placeholder="گەڕان بەدوای ناو یان نۆتەی عەتر..." />
+        <select id="sort-select" class="sort-select hidden" aria-label="Sort fragrances">
           <option value="featured">هەڵبژێردراو و نوێترین</option>
           <option value="rating">زۆرترین هەڵسەنگاندن</option>
           <option value="price_asc">نرخ: لە کەم بۆ زۆر</option>
@@ -1604,7 +1606,7 @@
         </select>
       </div>
 
-      <div class="sub-filters">
+      <div class="sub-filters hidden">
         <select id="season-select" class="sort-select" aria-label="Season filter">
           <option value="all">هەموو کات و وەرزێک</option>
           <option value="night">شەوانە و بۆنە</option>
@@ -1621,7 +1623,7 @@
         </select>
       </div>
 
-      <div id="cat-pills" class="cat-pills">
+      <div id="cat-pills" class="cat-pills hidden">
         <button type="button" class="cat-pill active" data-cat="all" id="cat-all">هەمووی</button>
         <button type="button" class="cat-pill" data-cat="men" id="cat-men">پیاوانە</button>
         <button type="button" class="cat-pill" data-cat="women" id="cat-women">ژنانە</button>
@@ -1891,7 +1893,7 @@
         dir: "rtl",
         langAttr: "ku",
         subtitle: "عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن",
-        searchPlaceholder: "گەڕان بەدوای ناو، نۆتە یان بۆنەی گونجاو (شەوانە، زستانە، دیاری)...",
+        searchPlaceholder: "گەڕان بەدوای ناو یان نۆتەی عەتر...",
         sortOptions: {
           featured: "ڕیزکردن: هەڵبژێردراو و نوێترین",
           rating: "ڕیزکردن: زۆرترین هەڵسەنگاندن",
@@ -1999,7 +2001,7 @@
         dir: "rtl",
         langAttr: "ar",
         subtitle: "عطور أصلية مختارة للشخصية العصرية",
-        searchPlaceholder: "ابحث عن اسم العطر، النوتات أو المناسبة...",
+        searchPlaceholder: "ابحث عن اسم العطر أو النوتات...",
         sortOptions: {
           featured: "الترتيب: المختار والأحدث",
           rating: "الترتيب: الأعلى تقييماً",
@@ -2107,7 +2109,7 @@
         dir: "ltr",
         langAttr: "en",
         subtitle: "Authentic & refined fragrances crafted for the modern presence",
-        searchPlaceholder: "Search by fragrance name, notes, or occasion...",
+        searchPlaceholder: "Search by fragrance name or notes...",
         sortOptions: {
           featured: "Sort: Featured & Newest",
           rating: "Sort: Highest Rated",
