@@ -4,17 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#06070a" />
-  <meta name="description" content="VALCONPERFUMES — عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن لە کوردستان و عێراق بە کوالێتیی بەرز و داواکردنی خێرا." />
+  <meta name="description" content="VALCONPERFUMES — عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن" />
   <meta property="og:title" content="VALCONPERFUMES | عەتر - عطور - Perfumes" />
   <meta property="og:description" content="عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن — VALCONPERFUMES" />
   <meta property="og:image" content="./valcon-logo.jpg" />
   <meta property="og:type" content="website" />
-  <title>VALCONPERFUMES | عەتر - عطور - Perfumes (4K Ultra)</title>
+  <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
   <link id="site-favicon" rel="icon" href="./valcon-logo.jpg" />
   <style>
     :root {
       --bg: #050608;
-      --surface: rgba(16, 19, 26, 0.76);
+      --surface: rgba(16, 19, 26, 0.78);
       --surface-solid: #10131a;
       --surface-2: rgba(24, 28, 38, 0.86);
       --text: #f6f7f9;
@@ -22,7 +22,6 @@
       --silver: #d6dae2;
       --silver-bright: #ffffff;
       --accent-warm: #d1b87d;
-      --accent-warm-deep: #9c8248;
       --accent-warm-glow: rgba(209, 184, 125, 0.28);
       --accent-tint: rgba(209, 184, 125, 0.14);
       --line: rgba(255, 255, 255, 0.09);
@@ -44,14 +43,13 @@
       text-rendering: optimizeLegibility;
     }
 
-    /* باکگراوەندی جوڵاو و لوکسی 4K */
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 50% -12%, rgba(209, 184, 125, 0.27) 0%, rgba(12, 14, 19, 0) 60%),
-        radial-gradient(circle at 12% 35%, rgba(209, 184, 125, 0.11) 0%, rgba(12, 14, 19, 0) 50%),
-        radial-gradient(circle at 88% 72%, rgba(214, 218, 226, 0.09) 0%, rgba(12, 14, 19, 0) 50%),
+        radial-gradient(circle at 50% -12%, rgba(209, 184, 125, 0.26) 0%, rgba(12, 14, 19, 0) 60%),
+        radial-gradient(circle at 12% 35%, rgba(209, 184, 125, 0.10) 0%, rgba(12, 14, 19, 0) 50%),
+        radial-gradient(circle at 88% 72%, rgba(214, 218, 226, 0.08) 0%, rgba(12, 14, 19, 0) 50%),
         linear-gradient(135deg, #040507 0%, #0b0e15 48%, #050609 100%);
       background-size: 220% 220%;
       animation: bgGradientMove 24s var(--ease-lux) infinite alternate;
@@ -65,7 +63,6 @@
       overflow-x: hidden;
     }
 
-    /* تەنۆلکە زێڕین و زیوییە جوڵاوەکان */
     body::before {
       content: "";
       position: fixed;
@@ -73,26 +70,25 @@
       z-index: -1;
       pointer-events: none;
       background-image:
-        radial-gradient(circle at 18% 28%, rgba(209, 184, 125, 0.46) 1.3px, transparent 1.3px),
+        radial-gradient(circle at 18% 28%, rgba(209, 184, 125, 0.45) 1.3px, transparent 1.3px),
         radial-gradient(circle at 74% 18%, rgba(255, 255, 255, 0.38) 1.5px, transparent 1.5px),
-        radial-gradient(circle at 42% 64%, rgba(209, 184, 125, 0.36) 1.2px, transparent 1.2px),
-        radial-gradient(circle at 86% 78%, rgba(209, 184, 125, 0.44) 2px, transparent 2px),
+        radial-gradient(circle at 42% 64%, rgba(209, 184, 125, 0.35) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 86% 78%, rgba(209, 184, 125, 0.42) 2px, transparent 2px),
         radial-gradient(circle at 14% 76%, rgba(214, 218, 226, 0.3) 1.4px, transparent 1.4px),
         radial-gradient(circle at 62% 46%, rgba(209, 184, 125, 0.32) 1.1px, transparent 1.1px);
       background-size: 260px 260px;
-      opacity: 0.76;
+      opacity: 0.75;
       animation: floatingParticles 44s linear infinite;
       will-change: transform;
     }
 
-    /* تیشکی نەرمی ترپەداری سەرەوە */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
-      background: radial-gradient(ellipse at 50% 10%, rgba(209, 184, 125, 0.16) 0%, rgba(10, 12, 16, 0) 64%);
+      background: radial-gradient(ellipse at 50% 10%, rgba(209, 184, 125, 0.15) 0%, rgba(10, 12, 16, 0) 64%);
       animation: glowPulse 8s var(--ease-lux) infinite alternate;
       will-change: opacity, transform;
     }
@@ -115,17 +111,17 @@
 
     @keyframes haloBreath {
       0%, 100% {
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(209, 184, 125, 0.25);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65), 0 0 24px rgba(209, 184, 125, 0.24);
       }
       50% {
-        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.75), 0 0 38px rgba(209, 184, 125, 0.42);
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.75), 0 0 36px rgba(209, 184, 125, 0.4);
       }
     }
 
     @keyframes cardEnter {
       from {
         opacity: 0;
-        transform: translate3d(0, 16px, 0) scale(0.985);
+        transform: translate3d(0, 14px, 0) scale(0.985);
       }
       to {
         opacity: 1;
@@ -135,7 +131,7 @@
 
     @keyframes floatSlow {
       0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -4px, 0); }
+      50% { transform: translate3d(0, -3px, 0); }
     }
 
     @keyframes shimmerSweep {
@@ -219,16 +215,6 @@
       transform: translateY(-1px);
     }
 
-    .pill-count-badge {
-      background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
-      color: #06070a;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 999px;
-      line-height: 1.3;
-    }
-
     .lang-switch {
       display: inline-flex;
       gap: 4px;
@@ -267,8 +253,8 @@
 
     .center-circle-box {
       position: relative;
-      width: 122px;
-      height: 122px;
+      width: 120px;
+      height: 120px;
       margin: 0 auto 14px;
       border-radius: 50%;
       padding: 3px;
@@ -312,8 +298,8 @@
     }
 
     .kicker {
-      font-size: 0.74rem;
-      letter-spacing: 3.8px;
+      font-size: 0.72rem;
+      letter-spacing: 3.6px;
       color: var(--accent-warm);
       text-transform: uppercase;
       margin-bottom: 6px;
@@ -322,7 +308,7 @@
 
     header h1 {
       margin: 0;
-      font-size: clamp(1.85rem, 4.2vw, 2.6rem);
+      font-size: clamp(1.85rem, 4.2vw, 2.55rem);
       font-weight: 900;
       letter-spacing: 2.6px;
       color: var(--text);
@@ -436,7 +422,7 @@
     }
 
     main {
-      max-width: 1240px;
+      max-width: 1180px;
       width: 100%;
       margin: 34px auto;
       padding: 0 20px;
@@ -445,8 +431,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(282px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
     }
 
     .card {
@@ -461,8 +447,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      animation: cardEnter 0.55s var(--ease-lux) both;
-      transition: border-color 0.3s var(--ease-lux), transform 0.32s var(--ease-lux), box-shadow 0.32s var(--ease-lux);
+      animation: cardEnter 0.5s var(--ease-lux) both;
+      transition: border-color 0.3s var(--ease-lux), transform 0.3s var(--ease-lux), box-shadow 0.3s var(--ease-lux);
       cursor: pointer;
       will-change: transform;
     }
@@ -485,8 +471,8 @@
     .card:hover,
     .card:focus-visible {
       border-color: var(--line-silver);
-      transform: translateY(-5px) scale(1.008);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.52), 0 0 24px rgba(209, 184, 125, 0.16);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 0 22px rgba(209, 184, 125, 0.15);
       outline: none;
     }
 
@@ -504,12 +490,6 @@
       gap: 6px;
     }
 
-    .card-quick-icons {
-      display: inline-flex;
-      gap: 5px;
-      flex-shrink: 0;
-    }
-
     .mini-icon-btn {
       width: 30px;
       height: 30px;
@@ -524,6 +504,7 @@
       justify-content: center;
       font-size: 0.85rem;
       cursor: pointer;
+      flex-shrink: 0;
       transition: all 0.2s var(--ease-lux);
     }
 
@@ -565,7 +546,7 @@
 
     .perfume-img {
       width: 100%;
-      height: 230px;
+      height: 225px;
       object-fit: cover;
       border-radius: 12px;
       margin-bottom: 12px;
@@ -576,12 +557,12 @@
     }
 
     .card:hover .perfume-img {
-      transform: scale(1.025);
+      transform: scale(1.02);
     }
 
     .img-placeholder {
       width: 100%;
-      height: 160px;
+      height: 155px;
       border-radius: 12px;
       margin-bottom: 12px;
       border: 1px dashed var(--line-silver);
@@ -682,12 +663,6 @@
       text-decoration: line-through;
     }
 
-    .card-actions-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
     .order-btn {
       display: block;
       width: 100%;
@@ -698,8 +673,8 @@
       font-weight: 800;
       padding: 10px 12px;
       border-radius: 10px;
-      margin-top: 0;
-      font-size: 0.9rem;
+      margin-top: 12px;
+      font-size: 0.92rem;
       border: none;
       cursor: pointer;
       transition: filter 0.25s var(--ease-lux), transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux);
@@ -715,27 +690,6 @@
       filter: brightness(1.08);
       transform: translateY(-1.5px);
       box-shadow: 0 6px 18px rgba(37, 184, 93, 0.25);
-    }
-
-    .cart-add-btn {
-      width: auto;
-      margin: 0;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--accent-tint);
-      color: var(--accent-warm);
-      border: 1px solid var(--line-silver);
-      font-weight: 800;
-      font-size: 0.84rem;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.22s var(--ease-lux);
-    }
-
-    .cart-add-btn:hover {
-      background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
-      color: #07080b;
-      transform: translateY(-1.5px);
     }
 
     .reset-filter-btn {
@@ -789,11 +743,6 @@
       border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--line);
-      transition: border-color 0.2s var(--ease-lux);
-    }
-
-    .faq-item:hover {
-      border-color: rgba(209, 184, 125, 0.28);
     }
 
     .faq-item + .faq-item {
@@ -869,7 +818,6 @@
       font-weight: 800;
     }
 
-    /* دوگمەی جێگیری وەتسئەپ بە جوڵەی نەرم */
     .floating-wa-btn {
       position: fixed;
       bottom: 20px;
@@ -921,7 +869,7 @@
       border-radius: 18px;
       padding: 20px 22px 24px;
       width: 100%;
-      max-width: 620px;
+      max-width: 580px;
       max-height: 90vh;
       overflow-y: auto;
       overscroll-behavior: contain;
@@ -986,7 +934,7 @@
 
     .detail-img {
       width: 100%;
-      max-height: 310px;
+      max-height: 300px;
       object-fit: cover;
       display: block;
       image-rendering: -webkit-optimize-contrast;
@@ -1542,19 +1490,33 @@
       border: 1px solid var(--line);
     }
 
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .compare-col {
-      background: var(--surface-2);
-      border: 1px solid var(--line-silver);
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 0.86rem;
+    /* هاوئاهەنگی شێوازی مۆبایل و لەپتۆپ */
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 10px 14px;
+        gap: 8px;
+      }
+      header {
+        padding: 32px 14px 26px;
+      }
+      main {
+        margin: 24px auto;
+        padding: 0 14px;
+      }
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      .sort-select {
+        flex: 1 1 160px;
+        min-width: 0;
+      }
+      .floating-wa-btn {
+        bottom: 14px;
+        inset-inline-start: 14px;
+        padding: 10px 14px;
+        font-size: 0.82rem;
+      }
     }
 
     .hidden {
@@ -1606,16 +1568,6 @@
         <span>✦</span>
         <span id="finder-btn-text">عەتری گونجاو بۆ تۆ</span>
       </button>
-      <button id="open-compare-btn" class="pill-action-btn" type="button">
-        <span>⚖</span>
-        <span id="compare-btn-text">بەراورد</span>
-        <span id="compare-count-badge" class="pill-count-badge">0</span>
-      </button>
-      <button id="open-cart-btn" class="pill-action-btn" type="button">
-        <span>🛒</span>
-        <span id="cart-btn-text">سەبەتە</span>
-        <span id="cart-count-badge" class="pill-count-badge">0</span>
-      </button>
       <div class="lang-switch" aria-label="Language switcher">
         <button type="button" class="lang-btn active" data-lang="ku">کوردی</button>
         <button type="button" class="lang-btn" data-lang="ar">عربي</button>
@@ -1637,7 +1589,7 @@
         <span id="circle-fallback-mark" class="circle-fallback-mark">VALCON</span>
       </div>
     </div>
-    <div class="kicker">FORGED IN DISTINCTION • 4K ULTRA</div>
+    <div class="kicker">FORGED IN DISTINCTION</div>
     <h1>VALCON<span>PERFUMES</span></h1>
     <p id="hero-subtitle">عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن</p>
 
@@ -1759,7 +1711,7 @@
     <span id="floating-wa-label">پەیوەندی و ڕاوێژ</span>
   </a>
 
-  <!-- مۆدالی وردەکاری عەتر -->
+  <!-- مۆدالی وردەکاری عەتر و داواکاری وەتسئەپ + تۆمارکردن لە ئەدمین -->
   <div id="detail-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
     <div class="modal-box">
       <div class="modal-header-bar">
@@ -1800,10 +1752,7 @@
         <div id="detail-old-price" class="old-price"></div>
       </div>
 
-      <div class="card-actions-row">
-        <button id="toggle-order-form-btn" class="order-btn" type="button"></button>
-        <button id="detail-add-cart-btn" class="cart-add-btn" type="button">+ سەبەتە</button>
-      </div>
+      <button id="toggle-order-form-btn" class="order-btn" type="button"></button>
 
       <div id="order-form-card" class="order-form-card hidden">
         <div id="order-form-note" class="order-form-note"></div>
@@ -1815,16 +1764,7 @@
 
         <input id="ord-name" type="text" maxlength="100" placeholder="ناوی کڕیار" />
         <input id="ord-phone" type="tel" maxlength="40" dir="ltr" placeholder="ژمارە مۆبایل" />
-        <select id="ord-city-select">
-          <option value="">شار / ناوچەی گەیاندن هەڵبژێرە...</option>
-          <option value="کەلار / گەرمیان">کەلار / گەرمیان</option>
-          <option value="سلێمانی">سلێمانی</option>
-          <option value="هەولێر">هەولێر</option>
-          <option value="دهۆک">دهۆک</option>
-          <option value="کەرکوک">کەرکوک</option>
-          <option value="بەغدا">بەغدا</option>
-          <option value="شارەکانی تر">شارەکانی تر</option>
-        </select>
+        <input id="ord-city" type="text" maxlength="120" placeholder="ناوی شار / ناونیشان" />
 
         <label class="gift-check-row">
           <input id="ord-gift" type="checkbox" />
@@ -1879,46 +1819,11 @@
     </div>
   </div>
 
-  <!-- مۆدالی سەبەتەی کڕین -->
-  <div id="cart-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
-    <div class="modal-box">
-      <div class="modal-header-bar">
-        <span class="modal-eyebrow">VALCON CART</span>
-        <button id="close-cart-top-btn" class="modal-dismiss-btn" type="button" aria-label="داخستنی سەبەتە">✕</button>
-      </div>
-      <h3 id="cart-modal-title">سەبەتەی داواکردن</h3>
-      <div id="cart-items-list"></div>
-      <div id="cart-total-box" class="price-row" style="justify-content: space-between; margin-top: 14px;">
-        <span>کۆی گشتی:</span>
-        <span id="cart-total-price" class="price">0</span>
-      </div>
-      <input id="cart-name" type="text" maxlength="100" placeholder="ناوی تەواو" />
-      <input id="cart-phone" type="tel" maxlength="40" dir="ltr" placeholder="ژمارەی مۆبایل" />
-      <select id="cart-city">
-        <option value="">شار / ناوچەی گەیاندن...</option>
-        <option value="کەلار / گەرمیان">کەلار / گەرمیان</option>
-        <option value="سلێمانی">سلێمانی</option>
-        <option value="هەولێر">هەولێر</option>
-        <option value="دهۆک">دهۆک</option>
-        <option value="کەرکوک">کەرکوک</option>
-        <option value="بەغدا">بەغدا</option>
-        <option value="شارەکانی تر">شارەکانی تر</option>
-      </select>
-      <label class="gift-check-row">
-        <input id="cart-gift" type="checkbox" />
-        <span>پاکێجکردن وەک دیاری (Gift)</span>
-      </label>
-      <textarea id="cart-notes" maxlength="500" placeholder="تێبینی یان کورتەنامەی دیاری..."></textarea>
-      <button id="cart-checkout-wa-btn" class="order-btn" style="margin-top: 12px;" type="button">تۆمارکردنی هەموو سەبەتە و ناردن لە وەتسئەپ</button>
-      <button id="cart-clear-btn" class="secondary-btn" type="button">بەتاڵکردنەوەی سەبەتە</button>
-    </div>
-  </div>
-
-  <!-- مۆدالی دۆزینەوەی عەتری گونجاو (Quiz) -->
+  <!-- مۆدالی دۆزینەوەی عەتری گونجاو -->
   <div id="finder-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="finder-modal-title">
     <div class="modal-box">
       <div class="modal-header-bar">
-        <span class="modal-eyebrow">VALCON SMART FINDER</span>
+        <span class="modal-eyebrow">VALCON FINDER</span>
         <button id="close-finder-top-btn" class="modal-dismiss-btn" type="button" aria-label="داخستن">✕</button>
       </div>
       <h3 id="finder-modal-title">عەتری گونجاو بۆ تۆ بدۆزەرەوە</h3>
@@ -1938,19 +1843,6 @@
       </select>
       <button id="quiz-match-btn" type="button">دۆزینەوەی عەترە گونجاوەکان</button>
       <div id="quiz-results" style="margin-top: 14px;"></div>
-    </div>
-  </div>
-
-  <!-- مۆدالی بەراوردکردنی عەترەکان -->
-  <div id="compare-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
-    <div class="modal-box" style="max-width: 720px;">
-      <div class="modal-header-bar">
-        <span class="modal-eyebrow">VALCON COMPARE</span>
-        <button id="close-compare-top-btn" class="modal-dismiss-btn" type="button" aria-label="داخستن">✕</button>
-      </div>
-      <h3 id="compare-modal-title">بەراوردکردنی عەترە هەڵبژێردراوەکان</h3>
-      <div id="compare-content"></div>
-      <button id="compare-clear-btn" class="secondary-btn" type="button">پاککردنەوەی لیستی بەراورد</button>
     </div>
   </div>
 
@@ -2017,8 +1909,6 @@
           wishlist: "دڵخوازەکان ♥"
         },
         finderBtnText: "عەتری گونجاو بۆ تۆ",
-        compareBtnText: "بەراورد",
-        cartBtnText: "سەبەتە",
         inStock: "بەردەستە",
         lowStock: "کەم ماوە",
         outOfStock: "تەواو بووە",
@@ -2064,12 +1954,13 @@
         resetFilterBtn: "پیشاندانی هەموو عەترەکان",
         orderBtn: "داواکردن یان ناردنی پرسیار",
         outOfStockOrderBtn: "پرسیارکردن بۆ گەیشتنەوەی عەترەکە",
-        orderFormNote: "ناو، ژمارە، ناونیشان و پرسیار یان داواکارییەکەت بنووسە تا لە ئەدمین تۆمار بکرێت:",
+        orderFormNote: "ناو، ژمارە، ناوی شار و پرسیار یان داواکارییەکەت بنووسە تا لە ئەدمین تۆمار بکرێت و لە وەتسئەپ بنێردرێت:",
         ordNamePlaceholder: "ناوی تەواو",
         ordPhonePlaceholder: "ژمارەی مۆبایل (نموونە: 0771...)",
+        ordCityPlaceholder: "ناوی شار / ناونیشان",
         ordNotesPlaceholder: "پرسیار یان داواکاری و تێبینییەکەت بنووسە...",
         confirmOrderWaBtn: "تۆمارکردن لە ئەدمین و ناردن لە وەتسئەپ",
-        orderLoggedMsg: "تۆمار کرا لە سیستەم؛ ئێستا دەکرێت لە وەتسئەپیش بنێردرێت.",
+        orderLoggedMsg: "تۆمار کرا لە ئەدمین؛ ئێستا لە وەتسئەپیش دەکرێتەوە.",
         copyright: "هەموو مافێک پارێزراوە بۆ",
         aboutTitle: "ناساندنی VALCONPERFUMES",
         aboutText: "لە VALCONPERFUMES عەترەکان بە وردی هەڵدەبژێردرێن لەسەر بنەمای کوالێتیی بۆن، جێگیربوون و گونجان لەگەڵ کەسایەتیی مۆدێرن و ئۆفەری تایبەتی وەک داشکاندن و گەیاندنی گونجاو بۆ کڕیاران.",
@@ -2085,7 +1976,7 @@
           },
           {
             q: "چۆن داوا بکەم و گەیاندن چۆنە؟",
-            a: "لەسەر هەر عەترێک کلیک لە «داواکردن یان ناردنی پرسیار» بکە یان بیخە ناو سەبەتەوە تا لە داشبۆردی ئەدمین تۆمار بکرێت و لە وەتسئەپ ڕێک بخرێت."
+            a: "لەسەر هەر عەترێک کلیک لە «داواکردن یان ناردنی پرسیار» بکە و ناو، ژمارە و ناوی شارەکەت بنووسە تا لە داشبۆردی ئەدمین تۆمار بکرێت و لە وەتسئەپ نامە بێت."
           },
           {
             q: "ئایا ئۆفەر و داشکاندن هەیە؟",
@@ -2095,14 +1986,13 @@
         waIntro: "سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترە داوا بکەم:",
         waRestockIntro: "سڵاو VALCONPERFUMES، دەپرسم ئەم عەترە کەی بەردەست دەبێتەوە؟",
         waQuestionIntro: "سڵاو VALCONPERFUMES، پرسیار یان داواکاریم سەبارەت بەم عەترە هەیە:",
-        waCartIntro: "سڵاو VALCONPERFUMES، دەمەوێت ئەم عەترانەی سەبەتەکەم داوا بکەم:",
         waName: "ناو",
         waSize: "قەبارە",
         waPrice: "نرخ",
         waGift: "دیاری",
         waCustomer: "کڕیار",
         waPhone: "تەلەفۆن",
-        waCity: "ناونیشان / شار",
+        waCity: "شار / ناونیشان",
         waNotes: "پرسیار / تێبینی"
       },
       ar: {
@@ -2127,8 +2017,6 @@
           wishlist: "المفضلة ♥"
         },
         finderBtnText: "اكتشف عطرك المناسب",
-        compareBtnText: "مقارنة",
-        cartBtnText: "السلة",
         inStock: "متوفر",
         lowStock: "كمية محدودة",
         outOfStock: "نفد",
@@ -2174,12 +2062,13 @@
         resetFilterBtn: "عرض جميع العطور",
         orderBtn: "طلب أو إرسال سؤال",
         outOfStockOrderBtn: "السؤال عن توفر العطر مجدداً",
-        orderFormNote: "اكتب الاسم والرقم والعنوان وسؤالك أو طلبك ليظهر في لوحة الإدارة:",
+        orderFormNote: "اكتب الاسم والرقم واسم المدينة وسؤالك أو طلبك ليظهر في لوحة الإدارة ويُرسل عبر واتساب:",
         ordNamePlaceholder: "الاسم الكامل",
         ordPhonePlaceholder: "رقم الهاتف",
+        ordCityPlaceholder: "اسم المدينة / العنوان",
         ordNotesPlaceholder: "اكتب سؤالك أو طلبك وملاحظاتك...",
         confirmOrderWaBtn: "تسجيل في الإدارة وإرسال عبر واتساب",
-        orderLoggedMsg: "تم التسجيل في النظام؛ يمكنك الإرسال عبر واتساب أيضاً.",
+        orderLoggedMsg: "تم التسجيل في الإدارة؛ والآن يُفتح واتساب.",
         copyright: "جميع الحقوق محفوظة لـ",
         aboutTitle: "عن VALCONPERFUMES",
         aboutText: "في VALCONPERFUMES نختار العطور بعناية من حيث جودة الرائحة والثبات والتناغم مع الشخصية العصرية مع عروض وتخفيضات مميزة لعملائنا.",
@@ -2195,7 +2084,7 @@
           },
           {
             q: "كيف أطلب وكيف يتم التوصيل؟",
-            a: "اضغط على «طلب أو إرسال سؤال» لأي عطر أو أضفه إلى السلة لتسجيله في لوحة الإدارة وتنسيق الطلب."
+            a: "اضغط على «طلب أو إرسال سؤال» لأي عطر واكتب اسمك ورقمك واسم المدينة ليُسجل في لوحة الإدارة ويُرسل عبر واتساب."
           },
           {
             q: "هل تتوفر عروض وتخفيضات؟",
@@ -2205,14 +2094,13 @@
         waIntro: "مرحباً VALCONPERFUMES، أرغب بطلب هذا العطر:",
         waRestockIntro: "مرحباً VALCONPERFUMES، أستفسر عن موعد توفر هذا العطر مجدداً:",
         waQuestionIntro: "مرحباً VALCONPERFUMES، لدي سؤال أو طلب بخصوص هذا العطر:",
-        waCartIntro: "مرحباً VALCONPERFUMES، أرغب بطلب هذه العطور من السلة:",
         waName: "الاسم",
         waSize: "الحجم",
         waPrice: "السعر",
         waGift: "هدية",
         waCustomer: "العميل",
         waPhone: "الهاتف",
-        waCity: "العنوان / المدينة",
+        waCity: "المدينة / العنوان",
         waNotes: "السؤال / ملاحظات"
       },
       en: {
@@ -2237,8 +2125,6 @@
           wishlist: "Wishlist ♥"
         },
         finderBtnText: "Find Your Match",
-        compareBtnText: "Compare",
-        cartBtnText: "Cart",
         inStock: "In Stock",
         lowStock: "Low Stock",
         outOfStock: "Sold Out",
@@ -2284,12 +2170,13 @@
         resetFilterBtn: "Show All Fragrances",
         orderBtn: "Order or Ask a Question",
         outOfStockOrderBtn: "Ask When Back in Stock",
-        orderFormNote: "Enter your name, phone, address, and question or order so it appears in Admin:",
+        orderFormNote: "Enter your name, phone, city, and question or order so it logs in Admin and opens WhatsApp:",
         ordNamePlaceholder: "Full name",
         ordPhonePlaceholder: "Phone number",
+        ordCityPlaceholder: "City / address",
         ordNotesPlaceholder: "Write your question, order details, or notes...",
         confirmOrderWaBtn: "Save to Admin & Open WhatsApp",
-        orderLoggedMsg: "Saved to Admin dashboard; you can also continue on WhatsApp.",
+        orderLoggedMsg: "Saved to Admin dashboard; opening WhatsApp.",
         copyright: "All rights reserved for",
         aboutTitle: "About VALCONPERFUMES",
         aboutText: "At VALCONPERFUMES, fragrances are curated for scent character, lasting presence, and modern refinement, paired with seasonal offers and discounts.",
@@ -2305,7 +2192,7 @@
           },
           {
             q: "How do I order and arrange delivery?",
-            a: "Tap «Order or Ask a Question» on any fragrance or add to cart to log in Admin and coordinate delivery."
+            a: "Tap «Order or Ask a Question» on any fragrance and type your name, phone, and city so it logs in Admin and sends via WhatsApp."
           },
           {
             q: "Are there offers or discounts?",
@@ -2315,14 +2202,13 @@
         waIntro: "Hello VALCONPERFUMES, I would like to order this perfume:",
         waRestockIntro: "Hello VALCONPERFUMES, when will this fragrance be back in stock?",
         waQuestionIntro: "Hello VALCONPERFUMES, I have a question or order regarding this perfume:",
-        waCartIntro: "Hello VALCONPERFUMES, I would like to order these items from my cart:",
         waName: "Name",
         waSize: "Size",
         waPrice: "Price",
         waGift: "Gift",
         waCustomer: "Customer",
         waPhone: "Phone",
-        waCity: "Address / City",
+        waCity: "City / Address",
         waNotes: "Question / Notes"
       }
     };
@@ -2336,8 +2222,6 @@
     let lastTriggerEl = null;
 
     let wishlistIds = JSON.parse(localStorage.getItem("valcon_wishlist") || "[]");
-    let compareIds = JSON.parse(localStorage.getItem("valcon_compare") || "[]");
-    let cartItems = JSON.parse(localStorage.getItem("valcon_cart") || "[]");
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -2370,14 +2254,13 @@
     const detailOldPrice = document.getElementById("detail-old-price");
 
     const toggleOrderFormBtn = document.getElementById("toggle-order-form-btn");
-    const detailAddCartBtn = document.getElementById("detail-add-cart-btn");
     const orderFormCard = document.getElementById("order-form-card");
     const orderFormNote = document.getElementById("order-form-note");
     const sizeSelectorLabel = document.getElementById("size-selector-label");
     const sizeOptionsEl = document.getElementById("size-options");
     const ordNameInput = document.getElementById("ord-name");
     const ordPhoneInput = document.getElementById("ord-phone");
-    const ordCitySelect = document.getElementById("ord-city-select");
+    const ordCityInput = document.getElementById("ord-city");
     const ordGiftInput = document.getElementById("ord-gift");
     const ordGiftLabel = document.getElementById("ord-gift-label");
     const ordNotesInput = document.getElementById("ord-notes");
@@ -2389,20 +2272,6 @@
     const similarSection = document.getElementById("similar-section");
     const similarList = document.getElementById("similar-list");
 
-    const cartModal = document.getElementById("cart-modal");
-    const openCartBtn = document.getElementById("open-cart-btn");
-    const closeCartTopBtn = document.getElementById("close-cart-top-btn");
-    const cartCountBadge = document.getElementById("cart-count-badge");
-    const cartItemsList = document.getElementById("cart-items-list");
-    const cartTotalPrice = document.getElementById("cart-total-price");
-    const cartNameInput = document.getElementById("cart-name");
-    const cartPhoneInput = document.getElementById("cart-phone");
-    const cartCitySelect = document.getElementById("cart-city");
-    const cartGiftInput = document.getElementById("cart-gift");
-    const cartNotesInput = document.getElementById("cart-notes");
-    const cartCheckoutWaBtn = document.getElementById("cart-checkout-wa-btn");
-    const cartClearBtn = document.getElementById("cart-clear-btn");
-
     const finderModal = document.getElementById("finder-modal");
     const openFinderBtn = document.getElementById("open-finder-btn");
     const closeFinderTopBtn = document.getElementById("close-finder-top-btn");
@@ -2410,13 +2279,6 @@
     const quizVibe = document.getElementById("quiz-vibe");
     const quizMatchBtn = document.getElementById("quiz-match-btn");
     const quizResults = document.getElementById("quiz-results");
-
-    const compareModal = document.getElementById("compare-modal");
-    const openCompareBtn = document.getElementById("open-compare-btn");
-    const closeCompareTopBtn = document.getElementById("close-compare-top-btn");
-    const compareCountBadge = document.getElementById("compare-count-badge");
-    const compareContent = document.getElementById("compare-content");
-    const compareClearBtn = document.getElementById("compare-clear-btn");
 
     const fullscreenViewer = document.getElementById("fullscreen-viewer");
     const fsTitle = document.getElementById("fs-title");
@@ -2446,107 +2308,9 @@
     let selectedStar = 5;
     let fsScale = 1;
 
-    function syncLocalStorage() {
+    function syncWishlist() {
       localStorage.setItem("valcon_wishlist", JSON.stringify(wishlistIds));
-      localStorage.setItem("valcon_compare", JSON.stringify(compareIds));
-      localStorage.setItem("valcon_cart", JSON.stringify(cartItems));
-      cartCountBadge.textContent = String(cartItems.length);
-      compareCountBadge.textContent = String(compareIds.length);
     }
-
-    function addToCart(perfume, size = "") {
-      if (!perfume) return;
-      const chosenSize = size || perfume.size || "100ml";
-      cartItems.push({
-        id: perfume.id,
-        name: perfume.name || "",
-        size: chosenSize,
-        price: perfume.price || "",
-        priceNum: parsePriceValue(perfume.price)
-      });
-      syncLocalStorage();
-      renderCartModal();
-    }
-
-    function renderCartModal() {
-      if (!cartItems.length) {
-        cartItemsList.innerHTML = `<p style="color:var(--muted);">سەبەتەکەت بەتاڵە.</p>`;
-        cartTotalPrice.textContent = "0";
-        return;
-      }
-      let total = 0;
-      cartItemsList.innerHTML = "";
-      cartItems.forEach((c, idx) => {
-        total += Number(c.priceNum || 0);
-        const row = document.createElement("div");
-        row.className = "cart-item-row";
-        row.innerHTML = `
-          <div>
-            <strong style="color:var(--silver-bright);">${escapeHtml(c.name)}</strong>
-            <div style="font-size:0.8rem;color:var(--muted);">${escapeHtml(c.size)} • ${escapeHtml(c.price)}</div>
-          </div>
-          <button type="button" class="secondary-btn" style="width:auto;margin:0;padding:5px 10px;">✕</button>
-        `;
-        row.querySelector("button").addEventListener("click", () => {
-          cartItems.splice(idx, 1);
-          syncLocalStorage();
-          renderCartModal();
-        });
-        cartItemsList.appendChild(row);
-      });
-      cartTotalPrice.textContent = total ? total.toLocaleString() : "—";
-    }
-
-    openCartBtn.addEventListener("click", () => {
-      renderCartModal();
-      openOverlay(cartModal);
-    });
-    closeCartTopBtn.addEventListener("click", () => closeOverlay(cartModal));
-    cartModal.addEventListener("click", (e) => { if (e.target === cartModal) closeOverlay(cartModal); });
-    cartClearBtn.addEventListener("click", () => {
-      cartItems = [];
-      syncLocalStorage();
-      renderCartModal();
-    });
-
-    cartCheckoutWaBtn.addEventListener("click", async () => {
-      if (!cartItems.length) return;
-      const t = translations[currentLang] || translations.ku;
-      const summaryNames = cartItems.map((i) => `${i.name} (${i.size})`).join(" + ");
-      const totalAmt = cartItems.reduce((acc, i) => acc + Number(i.priceNum || 0), 0);
-      const cityVal = cartCitySelect.value;
-      const isGift = Boolean(cartGiftInput.checked);
-      const notesVal = cartNotesInput.value.trim();
-
-      const lines = [
-        t.waCartIntro,
-        ...cartItems.map((i) => `• ${i.name} [${i.size}] — ${i.price || "-"}`),
-        isGift ? `• ${t.waGift}: ${t.giftYes}` : "",
-        cartNameInput.value.trim() ? `• ${t.waCustomer}: ${cartNameInput.value.trim()}` : "",
-        cartPhoneInput.value.trim() ? `• ${t.waPhone}: ${cartPhoneInput.value.trim()}` : "",
-        cityVal ? `• ${t.waCity}: ${cityVal}` : "",
-        notesVal ? `• ${t.waNotes}: ${notesVal}` : ""
-      ].filter(Boolean);
-
-      try {
-        await addDoc(collection(db, "orders"), {
-          perfumeId: cartItems.map((i) => i.id).join(","),
-          perfumeName: summaryNames,
-          isGift,
-          customerName: cartNameInput.value.trim(),
-          phone: cartPhoneInput.value.trim(),
-          city: cityVal,
-          address: cityVal,
-          notes: `[سەبەتە] ${isGift ? "[دیاری] " : ""}${notesVal}`,
-          totalPrice: totalAmt,
-          timestamp: Date.now()
-        });
-      } catch (err) {
-        console.warn("Cart order log skipped:", err);
-      }
-
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
-    });
 
     openFinderBtn.addEventListener("click", () => {
       quizResults.innerHTML = "";
@@ -2587,37 +2351,6 @@
         });
         quizResults.appendChild(card);
       });
-    });
-
-    function renderCompareModal() {
-      const cols = latestItems.filter((d) => compareIds.includes(d.id)).slice(0, 3);
-      if (!cols.length) {
-        compareContent.innerHTML = `<p style="color:var(--muted);">هیچ عەترێک بۆ بەراورد دیاری نەکراوە (دوگمەی ⚖ لەسەر کارتی عەترەکان دابگرە).</p>`;
-        return;
-      }
-      compareContent.innerHTML = `<div class="compare-grid">${cols.map((c) => `
-        <div class="compare-col">
-          <strong style="color:var(--accent-warm);font-size:1rem;">${escapeHtml(c.name || "")}</strong>
-          <div style="margin-top:6px;color:var(--silver-bright);">${escapeHtml(c.price || "")}</div>
-          <div style="margin-top:6px;color:var(--muted);">قەبارە: ${escapeHtml(c.size || "-")}</div>
-          <div style="color:var(--muted);">جێگیربوون: ${escapeHtml(String(c.longevity || 8))}/10</div>
-          <div style="color:var(--muted);">بڵاوبوونەوە: ${escapeHtml(String(c.sillage || 8))}/10</div>
-          <div style="margin-top:6px;color:var(--muted);">${escapeHtml(c.notes || "")}</div>
-        </div>
-      `).join("")}</div>`;
-    }
-
-    openCompareBtn.addEventListener("click", () => {
-      renderCompareModal();
-      openOverlay(compareModal);
-    });
-    closeCompareTopBtn.addEventListener("click", () => closeOverlay(compareModal));
-    compareModal.addEventListener("click", (e) => { if (e.target === compareModal) closeOverlay(compareModal); });
-    compareClearBtn.addEventListener("click", () => {
-      compareIds = [];
-      syncLocalStorage();
-      renderCompareModal();
-      renderStorefront(latestItems);
     });
 
     function parsePriceValue(raw) {
@@ -3006,12 +2739,6 @@
       }
     });
 
-    detailAddCartBtn.addEventListener("click", () => {
-      if (!activeDetailItem) return;
-      addToCart(activeDetailItem, selectedSize || activeDetailItem.size || "100ml");
-      openOverlay(cartModal);
-    });
-
     confirmOrderWaBtn.addEventListener("click", async () => {
       if (!activeDetailItem) return;
       const details = {
@@ -3019,7 +2746,7 @@
         isGift: Boolean(ordGiftInput.checked),
         customerName: ordNameInput.value.trim(),
         phone: ordPhoneInput.value.trim(),
-        city: ordCitySelect.value,
+        city: ordCityInput.value.trim(),
         notes: ordNotesInput.value.trim()
       };
       const waUrl = buildWhatsAppUrl(activeDetailItem, details);
@@ -3090,6 +2817,7 @@
       orderTrustNote.textContent = t.orderTrustNote;
       ordNameInput.placeholder = t.ordNamePlaceholder;
       ordPhoneInput.placeholder = t.ordPhonePlaceholder;
+      ordCityInput.placeholder = t.ordCityPlaceholder;
       ordNotesInput.placeholder = t.ordNotesPlaceholder;
       confirmOrderWaBtn.textContent = t.confirmOrderWaBtn;
 
@@ -3151,12 +2879,8 @@
           closeFullscreenViewer();
         } else if (detailModal.classList.contains("open")) {
           closeOverlay(detailModal);
-        } else if (cartModal.classList.contains("open")) {
-          closeOverlay(cartModal);
         } else if (finderModal.classList.contains("open")) {
           closeOverlay(finderModal);
-        } else if (compareModal.classList.contains("open")) {
-          closeOverlay(compareModal);
         }
       }
     });
@@ -3222,8 +2946,6 @@
       document.getElementById("cat-wishlist").textContent = t.cats.wishlist;
 
       document.getElementById("finder-btn-text").textContent = t.finderBtnText;
-      document.getElementById("compare-btn-text").textContent = t.compareBtnText;
-      document.getElementById("cart-btn-text").textContent = t.cartBtnText;
       floatingWaLabel.textContent = t.floatingWaLabel;
 
       document.getElementById("about-title").textContent = t.aboutTitle;
@@ -3254,7 +2976,6 @@
 
     function renderStorefront(items) {
       const t = translations[currentLang] || translations.ku;
-      syncLocalStorage();
 
       if (!items.length) {
         listEl.innerHTML = `
@@ -3392,9 +3113,6 @@
         stb.textContent = isOut ? t.outOfStock : isLow ? t.lowStock : t.inStock;
         badgesDiv.appendChild(stb);
 
-        const quickIcons = document.createElement("div");
-        quickIcons.className = "card-quick-icons";
-
         const wishBtn = document.createElement("button");
         wishBtn.type = "button";
         const isWished = wishlistIds.includes(d.id);
@@ -3408,33 +3126,12 @@
           } else {
             wishlistIds.push(d.id);
           }
-          syncLocalStorage();
+          syncWishlist();
           renderStorefront(latestItems);
         });
-
-        const compBtn = document.createElement("button");
-        compBtn.type = "button";
-        const isComp = compareIds.includes(d.id);
-        compBtn.className = isComp ? "mini-icon-btn active" : "mini-icon-btn";
-        compBtn.textContent = "⚖";
-        compBtn.title = "بەراورد";
-        compBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          if (compareIds.includes(d.id)) {
-            compareIds = compareIds.filter((id) => id !== d.id);
-          } else {
-            if (compareIds.length >= 3) compareIds.shift();
-            compareIds.push(d.id);
-          }
-          syncLocalStorage();
-          renderStorefront(latestItems);
-        });
-
-        quickIcons.appendChild(wishBtn);
-        quickIcons.appendChild(compBtn);
 
         topBar.appendChild(badgesDiv);
-        topBar.appendChild(quickIcons);
+        topBar.appendChild(wishBtn);
         topWrap.appendChild(topBar);
 
         if (isSafeImageSrc(d.image)) {
@@ -3518,9 +3215,6 @@
         topWrap.appendChild(barsDiv);
         topWrap.appendChild(priceRow);
 
-        const actionsRow = document.createElement("div");
-        actionsRow.className = "card-actions-row";
-
         const waBtn = document.createElement("button");
         waBtn.type = "button";
         waBtn.className = isOut ? "order-btn out-btn" : "order-btn";
@@ -3530,22 +3224,6 @@
           openDetailModal(d, waBtn, true);
         });
 
-        const addCartBtn = document.createElement("button");
-        addCartBtn.type = "button";
-        addCartBtn.className = "cart-add-btn";
-        addCartBtn.textContent = `+ ${t.cartBtnText}`;
-        addCartBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          addToCart(d, d.size || "100ml");
-          addCartBtn.textContent = "✓";
-          setTimeout(() => {
-            addCartBtn.textContent = `+ ${t.cartBtnText}`;
-          }, 900);
-        });
-
-        actionsRow.appendChild(waBtn);
-        if (!isOut) actionsRow.appendChild(addCartBtn);
-
         card.addEventListener("click", () => openDetailModal(d, card, false));
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
@@ -3554,7 +3232,7 @@
           }
         });
         card.appendChild(topWrap);
-        card.appendChild(actionsRow);
+        card.appendChild(waBtn);
         listEl.appendChild(card);
       });
     }
