@@ -297,23 +297,31 @@
   </style>
 </head>
 <body>
-  <!-- چوونەژوورەوەی ئەدمین بە کۆدی جیمیل -->
+  <!-- چوونەژوورەوەی ئەدمین: سەرەتا پاسۆرد، پاشان کۆدی جیمیل بەبێ دەرخستنی جیمیل -->
   <div id="login-screen" class="login-box">
     <h2 style="margin:0 0 8px;">VALCON <span style="color:var(--accent-warm);">ADMIN</span></h2>
     <p style="margin:0 0 12px; color:var(--muted); font-size:0.88rem;">
-      کۆدی چوونەژوورەوە بۆ جیمیلەکەت دەنێردرێت:
-      <strong style="color:var(--silver-bright);" dir="ltr">haidar.gyan721@gmail.com</strong>
+      سەرەتا پاسۆردی ئەدمین بنووسە تا کۆد بنێردرێت.
     </p>
 
-    <button id="send-otp-btn" class="btn-ai" style="width:100%;" type="button">ناردنی کۆد بۆ جیمیل</button>
-    <div id="otp-status-msg" class="status-note"></div>
-    <div id="otp-debug-box" class="otp-badge hidden"></div>
+    <div id="step-password-box">
+      <label for="admin-pass-input">پاسۆردی ئەدمین</label>
+      <input id="admin-pass-input" type="password" dir="ltr" placeholder="••••••••••" />
+      <button id="verify-pass-btn" class="btn-ai" style="width:100%; margin-top:12px;" type="button">ناردنی کۆد</button>
+    </div>
 
-    <label for="admin-otp-input">کۆدی پشتڕاستکردنەوەی جیمیل (6 ژمارە)</label>
-    <input id="admin-otp-input" type="text" inputmode="numeric" maxlength="6" dir="ltr" placeholder="------" />
+    <div id="step-otp-box" class="hidden">
+      <div id="otp-status-msg" class="status-note"></div>
+      <div id="otp-debug-box" class="otp-badge hidden"></div>
 
-    <button id="admin-login-btn" class="btn-primary" style="width:100%; margin-top:12px;" type="button">پشتڕاستکردنەوە و چوونەژوورەوە</button>
-    <div id="login-err" style="color:#ff9a9a; font-size:0.82rem; margin-top:8px;"></div>
+      <label for="admin-otp-input">کۆدی پشتڕاستکردنەوە (6 ژمارە)</label>
+      <input id="admin-otp-input" type="text" inputmode="numeric" maxlength="6" dir="ltr" placeholder="------" />
+
+      <button id="admin-login-btn" class="btn-primary" style="width:100%; margin-top:12px;" type="button">پشتڕاستکردنەوە و کردنەوە</button>
+      <button id="back-pass-btn" class="btn-secondary" style="width:100%; margin-top:8px;" type="button">گۆڕینی پاسۆرد</button>
+    </div>
+
+    <div id="login-err" style="color:#ff9a9a; font-size:0.82rem; margin-top:10px;"></div>
   </div>
 
   <!-- داشبۆردی سەرەکی ئەدمین -->
@@ -349,7 +357,7 @@
       <button class="tab-btn active" data-tab="tab-perfumes" type="button">عەترەکان و AI</button>
       <button class="tab-btn" data-tab="tab-orders" type="button">داواکارییەکان</button>
       <button class="tab-btn" data-tab="tab-reviews" type="button">ڕا و هەڵسەنگاندن</button>
-      <button class="tab-btn" data-tab="tab-settings" type="button">لۆگۆ، جیمیل و AI</button>
+      <button class="tab-btn" data-tab="tab-settings" type="button">لۆگۆ، کۆد و AI</button>
     </div>
 
     <!-- بەشی عەترەکان + زیادکردنی زیرەک بە AI -->
@@ -502,7 +510,7 @@
       <div id="reviews-admin-list" class="item-list"></div>
     </div>
 
-    <!-- بەشی لۆگۆ، جیمیل و ڕێکخستنی AI -->
+    <!-- بەشی لۆگۆ، ڕێکخستنی ناردنی کۆد و AI -->
     <div id="tab-settings" class="panel hidden">
       <h3 style="margin:0 0 8px; color:var(--accent-warm);">لۆگۆی بڕاند</h3>
 
@@ -514,8 +522,8 @@
 
       <hr style="border:0; border-top:1px solid var(--line); margin:22px 0;" />
 
-      <h3 style="margin:0 0 8px; color:var(--accent-warm);">ڕێکخستنی ناردنی کۆدی جیمیل (EmailJS) و ئەکاونتی Firebase Auth</h3>
-      <div class="grid-2">
+      <h3 style="margin:0 0 8px; color:var(--accent-warm);">ڕێکخستنی ناردنی کۆد (EmailJS)</h3>
+      <div class="grid-3">
         <div>
           <label for="emailjs-public-key">EmailJS Public Key</label>
           <input id="emailjs-public-key" type="text" dir="ltr" placeholder="Public Key" />
@@ -528,12 +536,8 @@
           <label for="emailjs-template-id">EmailJS Template ID</label>
           <input id="emailjs-template-id" type="text" dir="ltr" placeholder="Template ID" />
         </div>
-        <div>
-          <label for="firebase-admin-pass">پاسۆردی Firebase Auth بۆ haidar.gyan721@gmail.com</label>
-          <input id="firebase-admin-pass" type="password" dir="ltr" placeholder="بۆ چالاکبوونی isAdmin() لە Firestore" />
-        </div>
       </div>
-      <button id="save-auth-settings-btn" class="btn-primary" style="margin-top:12px;" type="button">پاشەکەوتکردنی ڕێکخستنی جیمیل و Auth</button>
+      <button id="save-auth-settings-btn" class="btn-primary" style="margin-top:12px;" type="button">پاشەکەوتکردنی ڕێکخستنی کۆد</button>
       <div id="auth-settings-status" class="status-note"></div>
 
       <hr style="border:0; border-top:1px solid var(--line); margin:22px 0;" />
@@ -548,12 +552,6 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import {
-      getAuth,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-    import {
       getFirestore,
       collection,
       addDoc,
@@ -564,7 +562,8 @@
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-    const ADMIN_EMAIL = "haidar.gyan721@gmail.com";
+    const ADMIN_PASSCODE = "Haidar@aya";
+    const TARGET_EMAIL = "haidar.gyan721@gmail.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
@@ -577,12 +576,15 @@
     };
 
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
 
     const loginScreen = document.getElementById("login-screen");
     const adminApp = document.getElementById("admin-app");
-    const sendOtpBtn = document.getElementById("send-otp-btn");
+    const stepPasswordBox = document.getElementById("step-password-box");
+    const stepOtpBox = document.getElementById("step-otp-box");
+    const passInput = document.getElementById("admin-pass-input");
+    const verifyPassBtn = document.getElementById("verify-pass-btn");
+    const backPassBtn = document.getElementById("back-pass-btn");
     const otpStatusMsg = document.getElementById("otp-status-msg");
     const otpDebugBox = document.getElementById("otp-debug-box");
     const otpInput = document.getElementById("admin-otp-input");
@@ -602,22 +604,20 @@
       return {
         publicKey: localStorage.getItem("valcon_emailjs_pk") || "",
         serviceId: localStorage.getItem("valcon_emailjs_sid") || "",
-        templateId: localStorage.getItem("valcon_emailjs_tid") || "",
-        authPass: localStorage.getItem("valcon_fb_admin_pass") || ""
+        templateId: localStorage.getItem("valcon_emailjs_tid") || ""
       };
     }
 
-    sendOtpBtn.addEventListener("click", async () => {
-      loginErr.textContent = "";
-      otpDebugBox.classList.add("hidden");
+    async function sendOtpToEmail() {
       const code = String(Math.floor(100000 + Math.random() * 900000));
       currentOtpCode = code;
       otpExpiresAt = Date.now() + 10 * 60 * 1000;
+      otpDebugBox.classList.add("hidden");
 
       const cfg = getEmailJsConfig();
       if (cfg.publicKey && cfg.serviceId && cfg.templateId) {
-        sendOtpBtn.disabled = true;
-        otpStatusMsg.textContent = "خەریکی ناردنی کۆدە بۆ جیمیلەکەت...";
+        verifyPassBtn.disabled = true;
+        otpStatusMsg.textContent = "پاسۆرد ڕاست بوو؛ خەریکی ناردنی کۆدە...";
         try {
           const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
             method: "POST",
@@ -627,8 +627,8 @@
               template_id: cfg.templateId,
               user_id: cfg.publicKey,
               template_params: {
-                to_email: ADMIN_EMAIL,
-                email: ADMIN_EMAIL,
+                to_email: TARGET_EMAIL,
+                email: TARGET_EMAIL,
                 otp_code: code,
                 code: code,
                 app_name: "VALCONPERFUMES"
@@ -636,19 +636,40 @@
             })
           });
           if (!res.ok) throw new Error("EmailJS response error");
-          otpStatusMsg.textContent = `کۆدی 6 ژمارەیی نێردرا بۆ ${ADMIN_EMAIL} (بۆ ماوەی 10 خولەک کارایە).`;
+          otpStatusMsg.textContent = "پاسۆرد ڕاست بوو و کۆدی 6 ژمارەیی نێردرا؛ کۆدەکە داخل بکە.";
         } catch (err) {
-          otpStatusMsg.textContent = "ناردنی ڕاستەوخۆی جیمیل سەرکەوتوو نەبوو؛ کۆدەکە لە خوارەوە دیارە:";
-          otpDebugBox.textContent = `کۆدی چوونەژوورەوە: ${code}`;
+          otpStatusMsg.textContent = "ناردنی کۆد سەرکەوتوو نەبوو؛ کۆدەکە لە خوارەوە دیارە:";
+          otpDebugBox.textContent = `کۆدی پشتڕاستکردنەوە: ${code}`;
           otpDebugBox.classList.remove("hidden");
         } finally {
-          sendOtpBtn.disabled = false;
+          verifyPassBtn.disabled = false;
         }
       } else {
-        otpStatusMsg.textContent = "کۆدی چوونەژوورەوە دروست کرا (بۆ ناردن بۆ جیمیل، ڕێکخستنی EmailJS لە ناو پانێڵ پڕ بکەرەوە):";
-        otpDebugBox.textContent = `کۆدی چوونەژوورەوە: ${code}`;
+        otpStatusMsg.textContent = "پاسۆرد ڕاست بوو؛ کۆدی پشتڕاستکردنەوە دروست کرا:";
+        otpDebugBox.textContent = `کۆدی پشتڕاستکردنەوە: ${code}`;
         otpDebugBox.classList.remove("hidden");
       }
+    }
+
+    verifyPassBtn.addEventListener("click", async () => {
+      loginErr.textContent = "";
+      if (passInput.value !== ADMIN_PASSCODE) {
+        loginErr.textContent = "پاسۆرد هەڵەیە.";
+        return;
+      }
+      stepPasswordBox.classList.add("hidden");
+      stepOtpBox.classList.remove("hidden");
+      otpInput.value = "";
+      await sendOtpToEmail();
+      otpInput.focus();
+    });
+
+    backPassBtn.addEventListener("click", () => {
+      loginErr.textContent = "";
+      currentOtpCode = "";
+      stepOtpBox.classList.add("hidden");
+      stepPasswordBox.classList.remove("hidden");
+      passInput.focus();
     });
 
     function showDashboard() {
@@ -657,47 +678,28 @@
       adminApp.classList.remove("hidden");
     }
 
-    loginBtn.addEventListener("click", async () => {
+    loginBtn.addEventListener("click", () => {
       loginErr.textContent = "";
       const entered = otpInput.value.trim();
 
       if (!currentOtpCode || Date.now() > otpExpiresAt) {
-        loginErr.textContent = "سەرەتا کلیک لە «ناردنی کۆد بۆ جیمیل» بکە.";
+        loginErr.textContent = "کۆدەکە بەسەرچووە؛ سەرەتا پاسۆرد بنووسە بۆ ناردنی کۆدی نوێ.";
         return;
       }
       if (entered !== currentOtpCode) {
-        loginErr.textContent = "کۆدی جیمیل هەڵەیە.";
+        loginErr.textContent = "کۆدی داخلکراو هەڵەیە.";
         return;
       }
 
-      const cfg = getEmailJsConfig();
-      if (cfg.authPass) {
-        try {
-          await signInWithEmailAndPassword(auth, ADMIN_EMAIL, cfg.authPass);
-        } catch (err) {
-          loginErr.textContent = "کۆدی جیمیل ڕاست بوو بەڵام Firebase Auth کێشەی هەبوو: " + err.message;
-          return;
-        }
-      }
-
       showDashboard();
-    });
-
-    onAuthStateChanged(auth, (user) => {
-      if (user && user.email === ADMIN_EMAIL && sessionStorage.getItem("valcon_admin_auth") === "1") {
-        showDashboard();
-      }
     });
 
     if (sessionStorage.getItem("valcon_admin_auth") === "1") {
       showDashboard();
     }
 
-    logoutBtn.addEventListener("click", async () => {
+    logoutBtn.addEventListener("click", () => {
       sessionStorage.removeItem("valcon_admin_auth");
-      try {
-        await signOut(auth);
-      } catch (_) {}
       location.reload();
     });
 
@@ -966,26 +968,17 @@
     document.getElementById("emailjs-public-key").value = localStorage.getItem("valcon_emailjs_pk") || "";
     document.getElementById("emailjs-service-id").value = localStorage.getItem("valcon_emailjs_sid") || "";
     document.getElementById("emailjs-template-id").value = localStorage.getItem("valcon_emailjs_tid") || "";
-    document.getElementById("firebase-admin-pass").value = localStorage.getItem("valcon_fb_admin_pass") || "";
 
-    document.getElementById("save-auth-settings-btn").addEventListener("click", async () => {
+    document.getElementById("save-auth-settings-btn").addEventListener("click", () => {
       const pk = document.getElementById("emailjs-public-key").value.trim();
       const sid = document.getElementById("emailjs-service-id").value.trim();
       const tid = document.getElementById("emailjs-template-id").value.trim();
-      const pass = document.getElementById("firebase-admin-pass").value.trim();
 
       localStorage.setItem("valcon_emailjs_pk", pk);
       localStorage.setItem("valcon_emailjs_sid", sid);
       localStorage.setItem("valcon_emailjs_tid", tid);
-      localStorage.setItem("valcon_fb_admin_pass", pass);
 
-      if (pass && !auth.currentUser) {
-        try {
-          await signInWithEmailAndPassword(auth, ADMIN_EMAIL, pass);
-        } catch (_) {}
-      }
-
-      document.getElementById("auth-settings-status").textContent = "ڕێکخستنی جیمیل و Auth پاشەکەوت کرا.";
+      document.getElementById("auth-settings-status").textContent = "ڕێکخستنی کۆد پاشەکەوت کرا.";
     });
 
     document.getElementById("gemini-key-input").value = localStorage.getItem("valcon_gemini_key") || "";
