@@ -592,6 +592,31 @@
       font-weight: 700;
     }
 
+    /* دوگمەی جێگیری وەتسئەپ */
+    .floating-wa-btn {
+      position: fixed;
+      bottom: 20px;
+      inset-inline-start: 20px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25b85d, #198e45);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 16px rgba(37, 184, 93, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .floating-wa-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(37, 184, 93, 0.5);
+    }
+
     .overlay-modal {
       display: none;
       position: fixed;
@@ -799,6 +824,57 @@
       color: var(--silver-bright);
       margin-bottom: 6px;
       font-weight: 600;
+    }
+    .size-selector-row {
+      margin-top: 8px;
+    }
+    .size-selector-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--accent-warm);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .size-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .size-opt-btn {
+      width: auto;
+      margin: 0;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: var(--surface-solid);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+    .size-opt-btn.active {
+      background: var(--accent-tint);
+      color: var(--accent-warm);
+      border-color: var(--line-silver);
+      font-weight: 700;
+    }
+    .gift-check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--silver-bright);
+      cursor: pointer;
+    }
+    .gift-check-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      accent-color: var(--accent-warm);
+    }
+    .order-trust-note {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
     .order-status-msg {
       margin-top: 8px;
@@ -1234,6 +1310,19 @@
     </div>
   </footer>
 
+  <a
+    id="floating-wa-btn"
+    class="floating-wa-btn"
+    href="https://wa.me/9647719993199"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.02c-.25.7-1.43 1.34-1.97 1.42-.5.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.26-5.06-4.46-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .58.01.19.01.44-.07.69.52.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.18-.31.4-.45.54-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.12.08.7-.17 1.4z"/>
+    </svg>
+    <span id="floating-wa-label">پەیوەندی و ڕاوێژ</span>
+  </a>
+
   <div id="detail-modal" class="overlay-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
     <div class="modal-box">
       <div class="modal-header-bar">
@@ -1278,10 +1367,23 @@
 
       <div id="order-form-card" class="order-form-card hidden">
         <div id="order-form-note" class="order-form-note"></div>
+
+        <div class="size-selector-row">
+          <span id="size-selector-label" class="size-selector-label">قەبارەی هەڵبژێردراو:</span>
+          <div id="size-options" class="size-options"></div>
+        </div>
+
         <input id="ord-name" type="text" maxlength="100" placeholder="ناوی کڕیار" />
         <input id="ord-phone" type="tel" maxlength="40" dir="ltr" placeholder="ژمارە مۆبایل" />
         <input id="ord-city" type="text" maxlength="120" placeholder="ناونیشان / شار" />
+
+        <label class="gift-check-row">
+          <input id="ord-gift" type="checkbox" />
+          <span id="ord-gift-label">ناردن وەک دیاری (Gift)</span>
+        </label>
+
         <textarea id="ord-notes" maxlength="500" placeholder="پرسیار یان داواکاری و تێبینییەکەت بنووسە..."></textarea>
+        <div id="order-trust-note" class="order-trust-note"></div>
         <button id="confirm-order-wa-btn" class="order-btn" type="button"></button>
         <div id="order-status-msg" class="order-status-msg hidden"></div>
       </div>
@@ -1399,6 +1501,11 @@
         baseLabel: "بنەڕەتی",
         occasionLabel: "کاتی گونجاو",
         sizeLabel: "قەبارە",
+        sizeSelectorLabel: "قەبارەی هەڵبژێردراو:",
+        giftLabel: "ناردن وەک دیاری (Gift)",
+        giftYes: "بەڵێ (دیاری)",
+        orderTrustNote: "پێش ناردن عەترەکە دەپشکنرێت و لە وەتسئەپ گەیاندن و وردەکاریی داواکاری پشتڕاست دەکرێتەوە.",
+        floatingWaLabel: "پەیوەندی و ڕاوێژ",
         modalEyebrow: "کۆلێکشنی VALCON",
         closeAriaLabel: "داخستنی وردەکاری عەتر",
         closeBtnLabel: "گەڕانەوە بۆ فرۆشگا",
@@ -1463,6 +1570,7 @@
         waName: "ناو",
         waSize: "قەبارە",
         waPrice: "نرخ",
+        waGift: "دیاری",
         waCustomer: "کڕیار",
         waPhone: "تەلەفۆن",
         waCity: "ناونیشان / شار",
@@ -1499,6 +1607,11 @@
         baseLabel: "القاعدة",
         occasionLabel: "الوقت المناسب",
         sizeLabel: "الحجم",
+        sizeSelectorLabel: "الحجم المختار:",
+        giftLabel: "إرسال كهدية (Gift)",
+        giftYes: "نعم (هدية)",
+        orderTrustNote: "يتم فحص العطر قبل الإرسال وتأكيد تفاصيل الطلب والتوصيل عبر واتساب.",
+        floatingWaLabel: "تواصل واستشارة",
         modalEyebrow: "مجموعة VALCON",
         closeAriaLabel: "إغلاق تفاصيل العطر",
         closeBtnLabel: "العودة إلى المتجر",
@@ -1563,6 +1676,7 @@
         waName: "الاسم",
         waSize: "الحجم",
         waPrice: "السعر",
+        waGift: "هدية",
         waCustomer: "العميل",
         waPhone: "الهاتف",
         waCity: "العنوان / المدينة",
@@ -1599,6 +1713,11 @@
         baseLabel: "Base Notes",
         occasionLabel: "Occasion",
         sizeLabel: "Size",
+        sizeSelectorLabel: "Selected Size:",
+        giftLabel: "Send as a Gift",
+        giftYes: "Yes (Gift)",
+        orderTrustNote: "Each fragrance is checked prior to dispatch and delivery details are confirmed on WhatsApp.",
+        floatingWaLabel: "Chat & Advice",
         modalEyebrow: "VALCON COLLECTION",
         closeAriaLabel: "Close fragrance details",
         closeBtnLabel: "Back to Storefront",
@@ -1663,6 +1782,7 @@
         waName: "Name",
         waSize: "Size",
         waPrice: "Price",
+        waGift: "Gift",
         waCustomer: "Customer",
         waPhone: "Phone",
         waCity: "Address / City",
@@ -1687,6 +1807,7 @@
     const circleFallbackMark = document.getElementById("circle-fallback-mark");
     const footerBrandIcon = document.getElementById("footer-brand-icon");
     const siteFaviconEl = document.getElementById("site-favicon");
+    const floatingWaLabel = document.getElementById("floating-wa-label");
 
     const detailModal = document.getElementById("detail-modal");
     const modalEyebrow = document.getElementById("modal-eyebrow");
@@ -1706,907 +1827,12 @@
     const toggleOrderFormBtn = document.getElementById("toggle-order-form-btn");
     const orderFormCard = document.getElementById("order-form-card");
     const orderFormNote = document.getElementById("order-form-note");
+    const sizeSelectorLabel = document.getElementById("size-selector-label");
+    const sizeOptionsEl = document.getElementById("size-options");
     const ordNameInput = document.getElementById("ord-name");
     const ordPhoneInput = document.getElementById("ord-phone");
     const ordCityInput = document.getElementById("ord-city");
+    const ordGiftInput = document.getElementById("ord-gift");
+    const ordGiftLabel = document.getElementById("ord-gift-label");
     const ordNotesInput = document.getElementById("ord-notes");
-    const confirmOrderWaBtn = document.getElementById("confirm-order-wa-btn");
-    const orderStatusMsg = document.getElementById("order-status-msg");
-
-    const closeDetailBtn = document.getElementById("close-detail-btn");
-    const similarSection = document.getElementById("similar-section");
-    const similarList = document.getElementById("similar-list");
-
-    const fullscreenViewer = document.getElementById("fullscreen-viewer");
-    const fsTitle = document.getElementById("fs-title");
-    const fsStage = document.getElementById("fs-stage");
-    const fsImage = document.getElementById("fs-image");
-    const fsCaption = document.getElementById("fs-caption");
-    const fsZoomLabel = document.getElementById("fs-zoom-label");
-    const fsZoomIn = document.getElementById("fs-zoom-in");
-    const fsZoomOut = document.getElementById("fs-zoom-out");
-    const fsCloseBtn = document.getElementById("fs-close-btn");
-
-    const scoreAvgNum = document.getElementById("score-avg-num");
-    const scoreOutOf = document.getElementById("score-out-of");
-    const scoreTotalText = document.getElementById("score-total-text");
-    const scoreDistributionEl = document.getElementById("score-distribution");
-    const ratingMoodText = document.getElementById("rating-mood-text");
-
-    const revAuthorInput = document.getElementById("rev-author");
-    const revCommentInput = document.getElementById("rev-comment");
-    const submitReviewBtn = document.getElementById("submit-review-btn");
-    const reviewsListEl = document.getElementById("reviews-list");
-
-    let latestItems = [];
-    let latestReviews = [];
-    let activeDetailItem = null;
-    let selectedStar = 5;
-    let fsScale = 1;
-
-    function parsePriceValue(raw) {
-      if (typeof raw === "number" && Number.isFinite(raw)) return raw;
-      if (!raw) return 0;
-      const num = parseFloat(String(raw).replace(/[^0-9.-]/g, ""));
-      return Number.isFinite(num) ? num : 0;
-    }
-
-    function applyFsZoom(nextScale) {
-      fsScale = Math.min(2.5, Math.max(1, Number(nextScale.toFixed(2))));
-      fsImage.style.transform = `scale(${fsScale})`;
-      fsZoomLabel.textContent = `${Math.round(fsScale * 100)}%`;
-      fsStage.classList.toggle("zoomed", fsScale > 1);
-      if (fsScale <= 1) {
-        fsStage.scrollTop = 0;
-        fsStage.scrollLeft = 0;
-      }
-    }
-
-    function openFullscreenViewer(src, title) {
-      if (!isSafeImageSrc(src)) return;
-      const t = translations[currentLang] || translations.ku;
-      fsImage.src = src;
-      fsImage.alt = title || "VALCONPERFUMES";
-      fsTitle.textContent = title || "VALCONPERFUMES";
-      fsCaption.textContent = t.fsCaption;
-      applyFsZoom(1);
-      fullscreenViewer.classList.add("open");
-      document.body.classList.add("modal-open");
-    }
-
-    function closeFullscreenViewer() {
-      fullscreenViewer.classList.remove("open");
-      applyFsZoom(1);
-      if (!detailModal.classList.contains("open") && !document.querySelector(".overlay-modal.open")) {
-        document.body.classList.remove("modal-open");
-      }
-    }
-
-    detailImgWrap.addEventListener("click", () => {
-      if (isSafeImageSrc(detailImg.src)) {
-        openFullscreenViewer(detailImg.src, detailTitle.textContent);
-      }
-    });
-
-    detailImgWrap.addEventListener("keydown", (e) => {
-      if ((e.key === "Enter" || e.key === " ") && isSafeImageSrc(detailImg.src)) {
-        e.preventDefault();
-        openFullscreenViewer(detailImg.src, detailTitle.textContent);
-      }
-    });
-
-    fsCloseBtn.addEventListener("click", closeFullscreenViewer);
-
-    fsStage.addEventListener("click", (e) => {
-      if (e.target === fsStage) {
-        closeFullscreenViewer();
-      } else {
-        applyFsZoom(fsScale > 1 ? 1 : 1.75);
-      }
-    });
-
-    fsZoomIn.addEventListener("click", () => applyFsZoom(fsScale + 0.25));
-    fsZoomOut.addEventListener("click", () => applyFsZoom(fsScale - 0.25));
-
-    fsStage.addEventListener("wheel", (e) => {
-      if (!fullscreenViewer.classList.contains("open")) return;
-      e.preventDefault();
-      applyFsZoom(fsScale + (e.deltaY < 0 ? 0.2 : -0.2));
-    }, { passive: false });
-
-    function isSafeImageSrc(src) {
-      if (!src) return false;
-      if (src.startsWith("data:image/")) return true;
-      if (src.startsWith("./") || src.startsWith("/")) return true;
-      try {
-        const parsed = new URL(src);
-        return parsed.protocol === "https:" || parsed.protocol === "http:";
-      } catch {
-        return false;
-      }
-    }
-
-    function setCircleIconLoaded(loaded) {
-      if (loaded) {
-        heroBrandIcon.style.display = "block";
-        circleFallbackMark.style.display = "none";
-      } else {
-        heroBrandIcon.style.display = "none";
-        circleFallbackMark.style.display = "block";
-      }
-    }
-
-    heroBrandIcon.addEventListener("load", () => {
-      setCircleIconLoaded(true);
-    });
-
-    heroBrandIcon.addEventListener("error", () => {
-      setCircleIconLoaded(false);
-    });
-
-    function applyBrandIcon(src) {
-      if (isSafeImageSrc(src)) {
-        if (siteFaviconEl) siteFaviconEl.href = src;
-        heroBrandIcon.src = src;
-        if (footerBrandIcon) {
-          footerBrandIcon.src = src;
-          footerBrandIcon.style.display = "block";
-        }
-      } else {
-        if (siteFaviconEl) siteFaviconEl.href = DEFAULT_ICON;
-        heroBrandIcon.removeAttribute("src");
-        setCircleIconLoaded(false);
-        if (footerBrandIcon) {
-          footerBrandIcon.src = DEFAULT_ICON;
-        }
-      }
-    }
-
-    function openOverlay(el) {
-      el.classList.add("open");
-      document.body.classList.add("modal-open");
-      const box = el.querySelector(".modal-box");
-      if (box) box.scrollTop = 0;
-    }
-
-    function closeOverlay(el) {
-      el.classList.remove("open");
-      if (!fullscreenViewer.classList.contains("open") && !document.querySelector(".overlay-modal.open")) {
-        document.body.classList.remove("modal-open");
-      }
-      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
-        const target = lastTriggerEl;
-        lastTriggerEl = null;
-        target.focus();
-      }
-    }
-
-    function updateMoodLabel() {
-      const t = translations[currentLang] || translations.ku;
-      ratingMoodText.textContent = t.moods[selectedStar] || t.moods[5];
-    }
-
-    function setStarPicker(val) {
-      selectedStar = Math.min(5, Math.max(1, Number(val || 5)));
-      document.querySelectorAll(".star-btn").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.star) <= selectedStar);
-      });
-      updateMoodLabel();
-    }
-
-    document.querySelectorAll(".star-btn").forEach((btn) => {
-      btn.addEventListener("click", () => setStarPicker(btn.dataset.star));
-    });
-
-    function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    function formatRelativeTime(createdAt) {
-      const t = translations[currentLang] || translations.ku;
-      const ts = Number(createdAt || 0);
-      if (!ts) return "";
-      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-      if (diffSec < 60) return t.justNow;
-      const diffMin = Math.floor(diffSec / 60);
-      if (diffMin < 60) return currentLang === "en" ? `${diffMin}${t.minutesAgo}` : `${diffMin} ${t.minutesAgo}`;
-      const diffHr = Math.floor(diffMin / 60);
-      if (diffHr < 24) return currentLang === "en" ? `${diffHr}${t.hoursAgo}` : `${diffHr} ${t.hoursAgo}`;
-      const diffDay = Math.floor(diffHr / 24);
-      return currentLang === "en" ? `${diffDay}${t.daysAgo}` : `${diffDay} ${t.daysAgo}`;
-    }
-
-    function getPerfumeReviews(perfumeId) {
-      if (!perfumeId) return [];
-      return latestReviews
-        .filter((r) => r.perfumeId === perfumeId)
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-    }
-
-    function getRatingInfo(perfumeId) {
-      const revs = getPerfumeReviews(perfumeId);
-      const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
-      if (!revs.length) return { avg: 0, count: 0, counts };
-      let sum = 0;
-      revs.forEach((r) => {
-        const val = Math.min(5, Math.max(1, Number(r.rating || 5)));
-        sum += val;
-        counts[val] = (counts[val] || 0) + 1;
-      });
-      return { avg: Number((sum / revs.length).toFixed(1)), count: revs.length, counts };
-    }
-
-    function renderDetailReviews(perfumeId) {
-      const t = translations[currentLang] || translations.ku;
-      const info = getRatingInfo(perfumeId);
-      const revs = getPerfumeReviews(perfumeId);
-
-      if (!info.count) {
-        detailRatingSummary.innerHTML = `<span class="stars-inline">☆☆☆☆☆</span> <span>${escapeHtml(t.noRatingYet)}</span>`;
-        scoreAvgNum.textContent = "—";
-        scoreTotalText.textContent = `0 ${t.reviewCountWord}`;
-      } else {
-        const rounded = Math.round(info.avg);
-        const starsStr = "★".repeat(rounded) + "☆".repeat(5 - rounded);
-        detailRatingSummary.innerHTML = `<span class="stars-inline">${starsStr}</span> <strong>${info.avg}</strong> <span>(${info.count} ${escapeHtml(t.reviewCountWord)})</span>`;
-        scoreAvgNum.textContent = info.avg.toFixed(1);
-        scoreTotalText.textContent = `${info.count} ${t.reviewCountWord}`;
-      }
-      scoreOutOf.textContent = t.outOfFive;
-
-      scoreDistributionEl.innerHTML = [5, 4, 3, 2, 1]
-        .map((starNum) => {
-          const c = info.counts[starNum] || 0;
-          const pct = info.count ? Math.round((c / info.count) * 100) : 0;
-          return `
-            <div class="dist-row">
-              <span class="dist-label">${starNum} ★</span>
-              <div class="dist-track"><div class="dist-fill" style="width:${pct}%"></div></div>
-              <span class="dist-count">${c}</span>
-            </div>
-          `;
-        })
-        .join("");
-
-      if (!revs.length) {
-        reviewsListEl.innerHTML = `<p class="review-comment" style="color:var(--muted); margin-top:12px;">${escapeHtml(t.noReviews)}</p>`;
-        return;
-      }
-
-      reviewsListEl.innerHTML = revs
-        .map((r) => {
-          const stars = Math.min(5, Math.max(1, Number(r.rating || 5)));
-          const starText = "★".repeat(stars) + "☆".repeat(5 - stars);
-          const author = r.author?.trim() ? r.author.trim() : t.anonymousName;
-          const initial = Array.from(author)[0]?.toUpperCase() || "V";
-          const relTime = formatRelativeTime(r.createdAt);
-          return `
-            <div class="fb-comment-card">
-              <div class="fb-avatar">${escapeHtml(initial)}</div>
-              <div class="fb-comment-body">
-                <div class="fb-comment-head">
-                  <div class="fb-author-wrap">
-                    <span class="review-author">${escapeHtml(author)}</span>
-                    <span class="verified-pill">${escapeHtml(t.verifiedReviewer)}</span>
-                  </div>
-                  <div class="fb-meta-right">
-                    <span class="review-stars">${escapeHtml(starText)}</span>
-                    ${relTime ? `<span>• ${escapeHtml(relTime)}</span>` : ""}
-                  </div>
-                </div>
-                <p class="review-comment">${escapeHtml(r.comment || "")}</p>
-              </div>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    submitReviewBtn.addEventListener("click", async () => {
-      if (!activeDetailItem) return;
-      const comment = revCommentInput.value.trim();
-      const author = revAuthorInput.value.trim();
-      if (!comment) {
-        return alert(
-          currentLang === "en"
-            ? "Please write a short review first."
-            : currentLang === "ar"
-            ? "يرجى كتابة رأيك أولاً."
-            : "تکایە سەرەتا ڕای خۆت بنووسە."
-        );
-      }
-
-      submitReviewBtn.disabled = true;
-      try {
-        await addDoc(collection(db, "reviews"), {
-          perfumeId: activeDetailItem.id,
-          perfumeName: activeDetailItem.name || "",
-          rating: selectedStar,
-          author,
-          comment,
-          createdAt: Date.now()
-        });
-        revAuthorInput.value = "";
-        revCommentInput.value = "";
-        setStarPicker(5);
-      } catch (err) {
-        alert("هەڵە لە ناردنی هەڵسەنگاندن: " + err.message);
-      } finally {
-        submitReviewBtn.disabled = false;
-      }
-    });
-
-    function buildWhatsAppUrl(perfume, details = {}) {
-      const t = translations[currentLang] || translations.ku;
-      const isOut = perfume.stock === "out_of_stock";
-      const intro = isOut
-        ? t.waRestockIntro
-        : details.notes
-        ? t.waQuestionIntro
-        : t.waIntro;
-
-      const parts = [
-        intro,
-        `• ${t.waName}: ${perfume.name || "-"}`
-      ];
-      if (perfume.size) parts.push(`• ${t.waSize}: ${perfume.size}`);
-      if (perfume.price) parts.push(`• ${t.waPrice}: ${perfume.price}`);
-      if (details.customerName) parts.push(`• ${t.waCustomer}: ${details.customerName}`);
-      if (details.phone) parts.push(`• ${t.waPhone}: ${details.phone}`);
-      if (details.city) parts.push(`• ${t.waCity}: ${details.city}`);
-      if (details.notes) parts.push(`• ${t.waNotes}: ${details.notes}`);
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(parts.join("\n"))}`;
-    }
-
-    async function logOrderToFirestore(perfume, details = {}) {
-      const t = translations[currentLang] || translations.ku;
-      const amount = parsePriceValue(perfume.price);
-      const isOut = perfume.stock === "out_of_stock";
-      const combinedNotes = [
-        isOut ? "[پرسیار بۆ بەردەستبوونەوە]" : "",
-        details.notes || ""
-      ].filter(Boolean).join(" ").trim();
-
-      try {
-        await addDoc(collection(db, "orders"), {
-          perfumeId: perfume.id || "",
-          perfumeName: perfume.name || "",
-          customerName: details.customerName || "",
-          phone: details.phone || "",
-          city: details.city || "",
-          address: details.city || "",
-          notes: combinedNotes,
-          totalPrice: isOut ? 0 : amount,
-          timestamp: Date.now()
-        });
-        orderStatusMsg.textContent = t.orderLoggedMsg;
-        orderStatusMsg.classList.remove("hidden");
-      } catch (err) {
-        console.warn("Order log skipped:", err);
-      }
-    }
-
-    toggleOrderFormBtn.addEventListener("click", () => {
-      orderFormCard.classList.toggle("hidden");
-      if (!orderFormCard.classList.contains("hidden")) {
-        orderStatusMsg.classList.add("hidden");
-        ordNameInput.focus();
-      }
-    });
-
-    confirmOrderWaBtn.addEventListener("click", async () => {
-      if (!activeDetailItem) return;
-      const details = {
-        customerName: ordNameInput.value.trim(),
-        phone: ordPhoneInput.value.trim(),
-        city: ordCityInput.value.trim(),
-        notes: ordNotesInput.value.trim()
-      };
-      const waUrl = buildWhatsAppUrl(activeDetailItem, details);
-      confirmOrderWaBtn.disabled = true;
-      await logOrderToFirestore(activeDetailItem, details);
-      confirmOrderWaBtn.disabled = false;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-    });
-
-    function openDetailModal(item, triggerEl = null, openOrderForm = false) {
-      if (triggerEl) lastTriggerEl = triggerEl;
-      activeDetailItem = item;
-      const t = translations[currentLang] || translations.ku;
-      const isOut = item.stock === "out_of_stock";
-
-      modalEyebrow.textContent = t.modalEyebrow;
-      topCloseDetailBtn.setAttribute("aria-label", t.closeAriaLabel);
-      closeDetailBtn.textContent = t.closeBtnLabel;
-      expandHintText.textContent = t.expandHint;
-
-      if (isSafeImageSrc(item.image)) {
-        detailImg.src = item.image;
-        detailImg.alt = item.name || "VALCONPERFUMES";
-        detailImgWrap.style.display = "block";
-      } else {
-        detailImg.src = "";
-        detailImgWrap.style.display = "none";
-      }
-
-      detailTitle.textContent = item.name || "";
-      detailNotes.textContent = item.notes || "";
-
-      const pyramidRows = [];
-      if (item.topNotes) pyramidRows.push(`<div><strong>${escapeHtml(t.topLabel)}:</strong> ${escapeHtml(item.topNotes)}</div>`);
-      if (item.heartNotes) pyramidRows.push(`<div><strong>${escapeHtml(t.heartLabel)}:</strong> ${escapeHtml(item.heartNotes)}</div>`);
-      if (item.baseNotes) pyramidRows.push(`<div><strong>${escapeHtml(t.baseLabel)}:</strong> ${escapeHtml(item.baseNotes)}</div>`);
-      if (pyramidRows.length) {
-        detailPyramid.innerHTML = pyramidRows.join("");
-        detailPyramid.style.display = "block";
-      } else {
-        detailPyramid.style.display = "none";
-      }
-
-      const stockLabel = isOut ? t.outOfStock : item.stock === "low_stock" ? t.lowStock : t.inStock;
-      const metaParts = [stockLabel];
-      if (item.size) metaParts.push(`${t.sizeLabel}: ${item.size}`);
-      if (item.occasion) metaParts.push(`${t.occasionLabel}: ${item.occasion}`);
-      detailMeta.textContent = metaParts.join("  •  ");
-
-      if (item.offerText) {
-        detailOffer.textContent = item.offerText;
-        detailOffer.style.display = "block";
-      } else {
-        detailOffer.textContent = "";
-        detailOffer.style.display = "none";
-      }
-
-      detailPrice.textContent = item.price || "";
-      detailOldPrice.textContent = item.oldPrice || "";
-
-      toggleOrderFormBtn.textContent = isOut ? t.outOfStockOrderBtn : t.orderBtn;
-      toggleOrderFormBtn.className = isOut ? "order-btn out-btn" : "order-btn";
-      orderFormNote.textContent = t.orderFormNote;
-      ordNameInput.placeholder = t.ordNamePlaceholder;
-      ordPhoneInput.placeholder = t.ordPhonePlaceholder;
-      ordCityInput.placeholder = t.ordCityPlaceholder;
-      ordNotesInput.placeholder = t.ordNotesPlaceholder;
-      confirmOrderWaBtn.textContent = t.confirmOrderWaBtn;
-
-      if (openOrderForm) {
-        orderFormCard.classList.remove("hidden");
-        orderStatusMsg.classList.add("hidden");
-      } else {
-        orderFormCard.classList.add("hidden");
-        orderStatusMsg.classList.add("hidden");
-      }
-
-      const similar = latestItems.filter((d) => d.id !== item.id && d.category === item.category).slice(0, 3);
-      if (similar.length) {
-        document.getElementById("similar-heading").textContent = t.similarHeading;
-        similarList.innerHTML = "";
-        similar.forEach((sim) => {
-          const chip = document.createElement("div");
-          chip.className = "similar-chip";
-          chip.innerHTML = `<strong>${escapeHtml(sim.name || "")}</strong><span>${escapeHtml(sim.price || "")}</span>`;
-          chip.addEventListener("click", () => openDetailModal(sim));
-          similarList.appendChild(chip);
-        });
-        similarSection.style.display = "block";
-      } else {
-        similarSection.style.display = "none";
-      }
-
-      document.getElementById("reviews-heading").textContent = t.reviewsHeading;
-      document.getElementById("picker-prompt").textContent = t.pickerPrompt;
-      revAuthorInput.placeholder = t.authorPlaceholder;
-      revCommentInput.placeholder = t.commentPlaceholder;
-      submitReviewBtn.textContent = t.submitReviewBtn;
-      setStarPicker(5);
-      renderDetailReviews(item.id);
-
-      openOverlay(detailModal);
-      if (openOrderForm) {
-        setTimeout(() => ordNameInput.focus(), 60);
-      }
-    }
-
-    topCloseDetailBtn.addEventListener("click", () => {
-      closeOverlay(detailModal);
-    });
-
-    closeDetailBtn.addEventListener("click", () => {
-      closeOverlay(detailModal);
-    });
-
-    detailModal.addEventListener("click", (e) => {
-      if (e.target === detailModal) {
-        closeOverlay(detailModal);
-      }
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (fullscreenViewer.classList.contains("open")) {
-          closeFullscreenViewer();
-        } else if (detailModal.classList.contains("open")) {
-          closeOverlay(detailModal);
-        }
-      }
-    });
-
-    let searchTimer = null;
-    searchInput.addEventListener("input", () => {
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(() => {
-        searchQuery = searchInput.value.trim().toLowerCase();
-        renderStorefront(latestItems);
-      }, 120);
-    });
-
-    sortSelect.addEventListener("change", () => {
-      activeSort = sortSelect.value;
-      renderStorefront(latestItems);
-    });
-
-    function setActiveCategory(cat) {
-      activeCat = cat;
-      document.querySelectorAll(".cat-pill").forEach((b) => b.classList.toggle("active", b.dataset.cat === cat));
-      renderStorefront(latestItems);
-    }
-
-    document.querySelectorAll(".cat-pill").forEach((btn) => {
-      btn.addEventListener("click", () => setActiveCategory(btn.dataset.cat));
-    });
-
-    function applyLanguage(lang) {
-      currentLang = translations[lang] ? lang : "ku";
-      const t = translations[currentLang];
-      document.documentElement.lang = t.langAttr;
-      document.documentElement.dir = t.dir;
-
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.lang === currentLang);
-      });
-
-      document.getElementById("hero-subtitle").textContent = t.subtitle;
-      searchInput.placeholder = t.searchPlaceholder;
-      sortSelect.options[0].textContent = t.sortOptions.featured;
-      sortSelect.options[1].textContent = t.sortOptions.rating;
-      sortSelect.options[2].textContent = t.sortOptions.price_asc;
-      sortSelect.options[3].textContent = t.sortOptions.price_desc;
-
-      document.getElementById("cat-all").textContent = t.cats.all;
-      document.getElementById("cat-men").textContent = t.cats.men;
-      document.getElementById("cat-women").textContent = t.cats.women;
-      document.getElementById("cat-unisex").textContent = t.cats.unisex;
-      document.getElementById("cat-oud").textContent = t.cats.oud;
-      document.getElementById("cat-featured").textContent = t.cats.featured;
-      document.getElementById("cat-offers").textContent = t.cats.offers;
-
-      document.getElementById("about-title").textContent = t.aboutTitle;
-      document.getElementById("about-text").textContent = t.aboutText;
-      document.getElementById("faq-title").textContent = t.faqTitle;
-      document.getElementById("faq-list").innerHTML = t.faqItems
-        .map(
-          (item) => `
-          <div class="faq-item">
-            <span class="faq-q">${escapeHtml(item.q)}</span>
-            <span class="faq-a">${escapeHtml(item.a)}</span>
-          </div>
-        `
-        )
-        .join("");
-      document.getElementById("copyright-text").textContent = t.copyright;
-      updateMoodLabel();
-
-      renderStorefront(latestItems);
-      if (activeDetailItem && detailModal.classList.contains("open")) {
-        openDetailModal(activeDetailItem, lastTriggerEl, !orderFormCard.classList.contains("hidden"));
-      }
-    }
-
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
-    });
-
-    function renderStorefront(items) {
-      const t = translations[currentLang] || translations.ku;
-
-      if (!items.length) {
-        listEl.innerHTML = `
-          <div class="card" style="cursor: default;">
-            <div>
-              <h3>${escapeHtml(t.emptyTitle)}</h3>
-              <p>${escapeHtml(t.emptyDesc)}</p>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      const filtered = items.filter((d) => {
-        let catMatch = true;
-        if (activeCat === "featured") {
-          catMatch = Boolean(d.featured);
-        } else if (activeCat === "offers") {
-          catMatch = Boolean(d.offerText || d.oldPrice);
-        } else if (activeCat !== "all") {
-          catMatch = (d.category || "men") === activeCat;
-        }
-        const hay = `${d.name || ""} ${d.notes || ""} ${d.topNotes || ""} ${d.heartNotes || ""} ${d.baseNotes || ""} ${d.occasion || ""} ${d.offerText || ""}`.toLowerCase();
-        const searchMatch = !searchQuery || hay.includes(searchQuery);
-        return catMatch && searchMatch;
-      });
-
-      filtered.sort((a, b) => {
-        if (activeSort === "price_asc") {
-          return parsePriceValue(a.price) - parsePriceValue(b.price);
-        }
-        if (activeSort === "price_desc") {
-          return parsePriceValue(b.price) - parsePriceValue(a.price);
-        }
-        if (activeSort === "rating") {
-          const ra = getRatingInfo(a.id);
-          const rb = getRatingInfo(b.id);
-          return rb.avg - ra.avg || rb.count - ra.count || (b.createdAt || 0) - (a.createdAt || 0);
-        }
-        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0);
-      });
-
-      if (!filtered.length) {
-        listEl.innerHTML = "";
-        const emptyCard = document.createElement("div");
-        emptyCard.className = "card";
-        emptyCard.style.cursor = "default";
-        emptyCard.innerHTML = `
-          <div>
-            <h3>${escapeHtml(t.noMatchTitle)}</h3>
-            <p>${escapeHtml(t.noMatchDesc)}</p>
-          </div>
-        `;
-        const resetBtn = document.createElement("button");
-        resetBtn.type = "button";
-        resetBtn.className = "reset-filter-btn";
-        resetBtn.textContent = t.resetFilterBtn;
-        resetBtn.addEventListener("click", () => {
-          searchQuery = "";
-          searchInput.value = "";
-          activeSort = "featured";
-          sortSelect.value = "featured";
-          setActiveCategory("all");
-        });
-        emptyCard.appendChild(resetBtn);
-        listEl.appendChild(emptyCard);
-        return;
-      }
-
-      listEl.innerHTML = "";
-      filtered.forEach((d) => {
-        const card = document.createElement("div");
-        card.className = "card";
-        card.setAttribute("role", "button");
-        card.setAttribute("tabindex", "0");
-
-        const topWrap = document.createElement("div");
-
-        const badgesDiv = document.createElement("div");
-        badgesDiv.className = "card-badges";
-        if (d.featured) {
-          const fb = document.createElement("span");
-          fb.className = "badge badge-silver";
-          fb.textContent = t.featuredBadge;
-          badgesDiv.appendChild(fb);
-        }
-        const catLabel = t.cats[d.category] || t.cats.men;
-        const cb = document.createElement("span");
-        cb.className = "badge";
-        cb.textContent = catLabel;
-        badgesDiv.appendChild(cb);
-
-        if (d.size) {
-          const sb = document.createElement("span");
-          sb.className = "badge";
-          sb.textContent = d.size;
-          badgesDiv.appendChild(sb);
-        }
-
-        const isOut = d.stock === "out_of_stock";
-        const isLow = d.stock === "low_stock";
-        const stb = document.createElement("span");
-        stb.className = isOut ? "badge badge-out" : isLow ? "badge badge-low" : "badge";
-        stb.textContent = isOut ? t.outOfStock : isLow ? t.lowStock : t.inStock;
-        badgesDiv.appendChild(stb);
-
-        topWrap.appendChild(badgesDiv);
-
-        if (isSafeImageSrc(d.image)) {
-          const img = document.createElement("img");
-          img.className = "perfume-img";
-          img.src = d.image;
-          img.alt = d.name || "VALCONPERFUMES";
-          img.loading = "lazy";
-          topWrap.appendChild(img);
-        } else {
-          const ph = document.createElement("div");
-          ph.className = "img-placeholder";
-          ph.textContent = "VALCON";
-          topWrap.appendChild(ph);
-        }
-
-        const h3 = document.createElement("h3");
-        h3.textContent = d.name || "";
-
-        const ratingInfo = getRatingInfo(d.id);
-        const ratingDiv = document.createElement("div");
-        ratingDiv.className = "rating-summary";
-        if (ratingInfo.count) {
-          const rounded = Math.round(ratingInfo.avg);
-          const starsStr = "★".repeat(rounded) + "☆".repeat(5 - rounded);
-          ratingDiv.innerHTML = `<span class="stars-inline">${starsStr}</span> <strong>${ratingInfo.avg}</strong> <span>(${ratingInfo.count} ${escapeHtml(t.reviewCountWord)})</span>`;
-        } else {
-          ratingDiv.innerHTML = `<span class="stars-inline">☆☆☆☆☆</span> <span>${escapeHtml(t.noRatingYet)}</span>`;
-        }
-
-        const p = document.createElement("p");
-        p.textContent = d.notes || "";
-
-        topWrap.appendChild(h3);
-        topWrap.appendChild(ratingDiv);
-        topWrap.appendChild(p);
-
-        if (d.occasion) {
-          const occDiv = document.createElement("div");
-          occDiv.className = "occasion-line";
-          occDiv.textContent = `${t.occasionLabel}: ${d.occasion}`;
-          topWrap.appendChild(occDiv);
-        }
-
-        if (d.offerText) {
-          const offDiv = document.createElement("div");
-          offDiv.className = "offer-line";
-          offDiv.textContent = d.offerText;
-          topWrap.appendChild(offDiv);
-        }
-
-        const lon = Math.min(10, Math.max(1, Number(d.longevity || 8)));
-        const sil = Math.min(10, Math.max(1, Number(d.sillage || 8)));
-
-        const barsDiv = document.createElement("div");
-        barsDiv.className = "perf-bars";
-        barsDiv.innerHTML = `
-          <div class="perf-bar-row">
-            <span>${escapeHtml(t.longevityLabel)}: ${lon}/10</span>
-            <div class="perf-bar-track"><div class="perf-bar-fill" style="width:${lon * 10}%"></div></div>
-          </div>
-          <div class="perf-bar-row">
-            <span>${escapeHtml(t.sillageLabel)}: ${sil}/10</span>
-            <div class="perf-bar-track"><div class="perf-bar-fill" style="width:${sil * 10}%"></div></div>
-          </div>
-        `;
-
-        const priceRow = document.createElement("div");
-        priceRow.className = "price-row";
-        const priceDiv = document.createElement("div");
-        priceDiv.className = "price";
-        priceDiv.textContent = d.price || "";
-        priceRow.appendChild(priceDiv);
-        if (d.oldPrice) {
-          const oldDiv = document.createElement("div");
-          oldDiv.className = "old-price";
-          oldDiv.textContent = d.oldPrice;
-          priceRow.appendChild(oldDiv);
-        }
-
-        topWrap.appendChild(barsDiv);
-        topWrap.appendChild(priceRow);
-
-        const waBtn = document.createElement("button");
-        waBtn.type = "button";
-        waBtn.className = isOut ? "order-btn out-btn" : "order-btn";
-        waBtn.textContent = isOut ? t.outOfStockOrderBtn : t.orderBtn;
-        waBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          openDetailModal(d, waBtn, true);
-        });
-
-        card.addEventListener("click", () => openDetailModal(d, card, false));
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openDetailModal(d, card, false);
-          }
-        });
-        card.appendChild(topWrap);
-        card.appendChild(waBtn);
-        listEl.appendChild(card);
-      });
-    }
-
-    function detectDeviceType() {
-      const ua = navigator.userAgent || "";
-      const isTablet = /iPad|Tablet|PlayBook/i.test(ua);
-      const isMobile = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini|Mobile/i.test(ua) ||
-        (navigator.maxTouchPoints > 1 && window.innerWidth <= 900 && !isTablet);
-      if (isMobile) return "مۆبایل (Mobile)";
-      if (isTablet) return "تابلێت (Tablet)";
-      return "لەپتۆپ / کۆمپیوتەر (Laptop/Desktop)";
-    }
-
-    async function recordVisitOncePerSession() {
-      try {
-        if (sessionStorage.getItem("valcon_visit_logged")) return;
-        sessionStorage.setItem("valcon_visit_logged", "1");
-        const deviceLabel = detectDeviceType();
-        await addDoc(collection(db, "visits"), {
-          timestamp: Date.now(),
-          device: deviceLabel,
-          page: window.location.pathname || "/"
-        });
-      } catch (err) {
-        console.warn("Visit log skipped:", err);
-      }
-    }
-
-    recordVisitOncePerSession();
-    applyLanguage("ku");
-
-    onSnapshot(
-      doc(db, "settings", "branding"),
-      (snap) => {
-        if (snap.exists() && snap.data()?.faviconData && isSafeImageSrc(snap.data().faviconData)) {
-          applyBrandIcon(snap.data().faviconData);
-        } else {
-          applyBrandIcon(DEFAULT_ICON);
-        }
-      },
-      (err) => {
-        console.warn("Firestore branding listener:", err);
-      }
-    );
-
-    onSnapshot(
-      collection(db, "perfumes"),
-      (snap) => {
-        const docs = [];
-        snap.forEach((itemDoc) => {
-          docs.push({ id: itemDoc.id, ...itemDoc.data() });
-        });
-        docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        latestItems = docs;
-        renderStorefront(latestItems);
-      },
-      (err) => {
-        console.error("Firestore perfumes error:", err);
-        listEl.innerHTML = `
-          <div class="card" style="cursor: default;">
-            <div>
-              <h3>کێشە لە بارکردنی داتابەیس</h3>
-              <p>دڵنیا بە لە ڕێکخستنەکانی Firestore و پەیوەندیی ئینتەرنێت.</p>
-            </div>
-          </div>
-        `;
-      }
-    );
-
-    onSnapshot(
-      collection(db, "reviews"),
-      (snap) => {
-        const revs = [];
-        snap.forEach((rDoc) => {
-          revs.push({ id: rDoc.id, ...rDoc.data() });
-        });
-        latestReviews = revs;
-        renderStorefront(latestItems);
-        if (activeDetailItem && detailModal.classList.contains("open")) {
-          renderDetailReviews(activeDetailItem.id);
-        }
-      },
-      (err) => {
-        console.warn("Firestore reviews listener:", err);
-      }
-    );
-  </script>
-</body>
-</html>
+    const orderTrustNote = document.getElementById("order-trust-note");
