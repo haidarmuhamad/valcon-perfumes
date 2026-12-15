@@ -124,17 +124,6 @@
       padding: 24px;
     }
 
-    .otp-badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px dashed var(--line-silver);
-      color: var(--accent-warm);
-      font-size: 0.82rem;
-    }
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -297,11 +286,11 @@
   </style>
 </head>
 <body>
-  <!-- چوونەژوورەوەی ئەدمین: سەرەتا پاسۆرد، پاشان کۆدی جیمیل بەبێ دەرخستنی جیمیل -->
+  <!-- چوونەژوورەوەی ئەدمین: سەرەتا پاسۆرد، پاشان کۆدی جیمیل بەبێ دەرخستنی جیمیل و بەبێ پیشاندانی کۆد لەسەر شاشە -->
   <div id="login-screen" class="login-box">
     <h2 style="margin:0 0 8px;">VALCON <span style="color:var(--accent-warm);">ADMIN</span></h2>
     <p style="margin:0 0 12px; color:var(--muted); font-size:0.88rem;">
-      سەرەتا پاسۆردی ئەدمین بنووسە تا کۆد بنێردرێت.
+      سەرەتا پاسۆردی ئەدمین بنووسە تا کۆد بۆ جیمیل بنێردرێت.
     </p>
 
     <div id="step-password-box">
@@ -312,12 +301,12 @@
 
     <div id="step-otp-box" class="hidden">
       <div id="otp-status-msg" class="status-note"></div>
-      <div id="otp-debug-box" class="otp-badge hidden"></div>
 
       <label for="admin-otp-input">کۆدی پشتڕاستکردنەوە (6 ژمارە)</label>
       <input id="admin-otp-input" type="text" inputmode="numeric" maxlength="6" dir="ltr" placeholder="------" />
 
       <button id="admin-login-btn" class="btn-primary" style="width:100%; margin-top:12px;" type="button">پشتڕاستکردنەوە و کردنەوە</button>
+      <button id="resend-otp-btn" class="btn-secondary" style="width:100%; margin-top:8px;" type="button">ناردنەوەی کۆد</button>
       <button id="back-pass-btn" class="btn-secondary" style="width:100%; margin-top:8px;" type="button">گۆڕینی پاسۆرد</button>
     </div>
 
@@ -526,15 +515,15 @@
       <div class="grid-3">
         <div>
           <label for="emailjs-public-key">EmailJS Public Key</label>
-          <input id="emailjs-public-key" type="text" dir="ltr" placeholder="Public Key" />
+          <input id="emailjs-public-key" type="text" dir="ltr" placeholder="j7NuxnGijE6NguX7E" />
         </div>
         <div>
           <label for="emailjs-service-id">EmailJS Service ID</label>
-          <input id="emailjs-service-id" type="text" dir="ltr" placeholder="Service ID" />
+          <input id="emailjs-service-id" type="text" dir="ltr" placeholder="service_jmine4s" />
         </div>
         <div>
           <label for="emailjs-template-id">EmailJS Template ID</label>
-          <input id="emailjs-template-id" type="text" dir="ltr" placeholder="Template ID" />
+          <input id="emailjs-template-id" type="text" dir="ltr" placeholder="q9w4elt" />
         </div>
       </div>
       <button id="save-auth-settings-btn" class="btn-primary" style="margin-top:12px;" type="button">پاشەکەوتکردنی ڕێکخستنی کۆد</button>
@@ -565,6 +554,12 @@
     const ADMIN_PASSCODE = "Haidar@aya";
     const TARGET_EMAIL = "haidar.gyan721@gmail.com";
 
+    const DEFAULT_EMAILJS = {
+      publicKey: "j7NuxnGijE6NguX7E",
+      serviceId: "service_jmine4s",
+      templateId: "q9w4elt"
+    };
+
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
       authDomain: "valcon-perfumes.firebaseapp.com",
@@ -584,9 +579,9 @@
     const stepOtpBox = document.getElementById("step-otp-box");
     const passInput = document.getElementById("admin-pass-input");
     const verifyPassBtn = document.getElementById("verify-pass-btn");
+    const resendOtpBtn = document.getElementById("resend-otp-btn");
     const backPassBtn = document.getElementById("back-pass-btn");
     const otpStatusMsg = document.getElementById("otp-status-msg");
-    const otpDebugBox = document.getElementById("otp-debug-box");
     const otpInput = document.getElementById("admin-otp-input");
     const loginBtn = document.getElementById("admin-login-btn");
     const loginErr = document.getElementById("login-err");
@@ -602,52 +597,60 @@
 
     function getEmailJsConfig() {
       return {
-        publicKey: localStorage.getItem("valcon_emailjs_pk") || "",
-        serviceId: localStorage.getItem("valcon_emailjs_sid") || "",
-        templateId: localStorage.getItem("valcon_emailjs_tid") || ""
+        publicKey: (localStorage.getItem("valcon_emailjs_pk") || DEFAULT_EMAILJS.publicKey).trim(),
+        serviceId: (localStorage.getItem("valcon_emailjs_sid") || DEFAULT_EMAILJS.serviceId).trim(),
+        templateId: (localStorage.getItem("valcon_emailjs_tid") || DEFAULT_EMAILJS.templateId).trim()
       };
     }
 
     async function sendOtpToEmail() {
+      loginErr.textContent = "";
       const code = String(Math.floor(100000 + Math.random() * 900000));
       currentOtpCode = code;
       otpExpiresAt = Date.now() + 10 * 60 * 1000;
-      otpDebugBox.classList.add("hidden");
 
       const cfg = getEmailJsConfig();
-      if (cfg.publicKey && cfg.serviceId && cfg.templateId) {
-        verifyPassBtn.disabled = true;
-        otpStatusMsg.textContent = "پاسۆرد ڕاست بوو؛ خەریکی ناردنی کۆدە...";
-        try {
-          const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              service_id: cfg.serviceId,
-              template_id: cfg.templateId,
-              user_id: cfg.publicKey,
-              template_params: {
-                to_email: TARGET_EMAIL,
-                email: TARGET_EMAIL,
-                otp_code: code,
-                code: code,
-                app_name: "VALCONPERFUMES"
-              }
-            })
-          });
-          if (!res.ok) throw new Error("EmailJS response error");
-          otpStatusMsg.textContent = "پاسۆرد ڕاست بوو و کۆدی 6 ژمارەیی نێردرا؛ کۆدەکە داخل بکە.";
-        } catch (err) {
-          otpStatusMsg.textContent = "ناردنی کۆد سەرکەوتوو نەبوو؛ کۆدەکە لە خوارەوە دیارە:";
-          otpDebugBox.textContent = `کۆدی پشتڕاستکردنەوە: ${code}`;
-          otpDebugBox.classList.remove("hidden");
-        } finally {
-          verifyPassBtn.disabled = false;
+      if (!cfg.publicKey || !cfg.serviceId || !cfg.templateId) {
+        currentOtpCode = "";
+        otpStatusMsg.textContent = "";
+        loginErr.textContent = "کلیلەکانی EmailJS تەواو نین؛ تکایە لە بەشی ڕێکخستنەکان دایبنێ.";
+        return false;
+      }
+
+      verifyPassBtn.disabled = true;
+      resendOtpBtn.disabled = true;
+      otpStatusMsg.textContent = "خەریکی ناردنی کۆدە بۆ جیمیل...";
+
+      try {
+        const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            service_id: cfg.serviceId,
+            template_id: cfg.templateId,
+            user_id: cfg.publicKey,
+            template_params: {
+              to_email: TARGET_EMAIL,
+              email: TARGET_EMAIL,
+              otp_code: code,
+              code: code,
+              app_name: "VALCONPERFUMES"
+            }
+          })
+        });
+        if (!res.ok) {
+          throw new Error("EmailJS response error");
         }
-      } else {
-        otpStatusMsg.textContent = "پاسۆرد ڕاست بوو؛ کۆدی پشتڕاستکردنەوە دروست کرا:";
-        otpDebugBox.textContent = `کۆدی پشتڕاستکردنەوە: ${code}`;
-        otpDebugBox.classList.remove("hidden");
+        otpStatusMsg.textContent = "کۆدی 6 ژمارەیی نێردرا؛ جیمیلەکەت بپشکنە و کۆدەکە داخل بکە.";
+        return true;
+      } catch (err) {
+        currentOtpCode = "";
+        otpStatusMsg.textContent = "";
+        loginErr.textContent = "ناردنی کۆد بۆ جیمیل سەرکەوتوو نەبوو؛ تکایە ڕێکخستنی EmailJS و Template بپشکنە.";
+        return false;
+      } finally {
+        verifyPassBtn.disabled = false;
+        resendOtpBtn.disabled = false;
       }
     }
 
@@ -664,8 +667,15 @@
       otpInput.focus();
     });
 
+    resendOtpBtn.addEventListener("click", async () => {
+      otpInput.value = "";
+      await sendOtpToEmail();
+      otpInput.focus();
+    });
+
     backPassBtn.addEventListener("click", () => {
       loginErr.textContent = "";
+      otpStatusMsg.textContent = "";
       currentOtpCode = "";
       stepOtpBox.classList.add("hidden");
       stepPasswordBox.classList.remove("hidden");
@@ -683,7 +693,7 @@
       const entered = otpInput.value.trim();
 
       if (!currentOtpCode || Date.now() > otpExpiresAt) {
-        loginErr.textContent = "کۆدەکە بەسەرچووە؛ سەرەتا پاسۆرد بنووسە بۆ ناردنی کۆدی نوێ.";
+        loginErr.textContent = "کۆدەکە چالاک نییە یان بەسەرچووە؛ تکایە کۆدێکی نوێ بنێرە.";
         return;
       }
       if (entered !== currentOtpCode) {
@@ -965,14 +975,15 @@
       }
     });
 
-    document.getElementById("emailjs-public-key").value = localStorage.getItem("valcon_emailjs_pk") || "";
-    document.getElementById("emailjs-service-id").value = localStorage.getItem("valcon_emailjs_sid") || "";
-    document.getElementById("emailjs-template-id").value = localStorage.getItem("valcon_emailjs_tid") || "";
+    const initialEmailJs = getEmailJsConfig();
+    document.getElementById("emailjs-public-key").value = initialEmailJs.publicKey;
+    document.getElementById("emailjs-service-id").value = initialEmailJs.serviceId;
+    document.getElementById("emailjs-template-id").value = initialEmailJs.templateId;
 
     document.getElementById("save-auth-settings-btn").addEventListener("click", () => {
-      const pk = document.getElementById("emailjs-public-key").value.trim();
-      const sid = document.getElementById("emailjs-service-id").value.trim();
-      const tid = document.getElementById("emailjs-template-id").value.trim();
+      const pk = document.getElementById("emailjs-public-key").value.trim() || DEFAULT_EMAILJS.publicKey;
+      const sid = document.getElementById("emailjs-service-id").value.trim() || DEFAULT_EMAILJS.serviceId;
+      const tid = document.getElementById("emailjs-template-id").value.trim() || DEFAULT_EMAILJS.templateId;
 
       localStorage.setItem("valcon_emailjs_pk", pk);
       localStorage.setItem("valcon_emailjs_sid", sid);
