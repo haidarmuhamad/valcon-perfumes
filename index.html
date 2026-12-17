@@ -330,18 +330,20 @@
     }
 
     .controls {
-      max-width: 620px;
+      max-width: 680px;
       margin: 22px auto 0;
     }
 
     .search-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: center;
+      gap: 10px;
     }
 
     .search-input {
-      width: 100%;
+      flex: 1 1 280px;
       margin: 0;
       padding: 13px 18px;
       border-radius: 14px;
@@ -1118,6 +1120,27 @@
       border-top: 1px solid var(--line);
     }
 
+    .rating-summary {
+      margin-top: 6px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .stars-inline {
+      color: var(--accent-warm);
+    }
+
+    .offer-line {
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--accent-tint);
+      border: 1px solid var(--line-silver);
+      color: var(--accent-warm);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
     .appstore-scorecard {
       display: flex;
       align-items: center;
@@ -1535,7 +1558,7 @@
     <div class="controls">
       <div class="search-row">
         <input id="search-input" class="search-input" type="search" placeholder="گەڕان بەدوای ناو یان نۆتەی عەتر..." />
-        <select id="sort-select" class="sort-select hidden" aria-label="Sort fragrances">
+        <select id="sort-select" class="sort-select" aria-label="Sort fragrances">
           <option value="featured">هەڵبژێردراو و نوێترین</option>
           <option value="rating">زۆرترین هەڵسەنگاندن</option>
           <option value="price_asc">نرخ: لە کەم بۆ زۆر</option>
@@ -1543,7 +1566,7 @@
         </select>
       </div>
 
-      <div class="sub-filters hidden">
+      <div class="sub-filters">
         <select id="season-select" class="sort-select" aria-label="Season filter">
           <option value="all">هەموو کات و وەرزێک</option>
           <option value="night">شەوانە و بۆنە</option>
@@ -1560,7 +1583,7 @@
         </select>
       </div>
 
-      <div id="cat-pills" class="cat-pills hidden">
+      <div id="cat-pills" class="cat-pills">
         <button type="button" class="cat-pill active" data-cat="all" id="cat-all">هەمووی</button>
         <button type="button" class="cat-pill" data-cat="men" id="cat-men">پیاوانە</button>
         <button type="button" class="cat-pill" data-cat="women" id="cat-women">ژنانە</button>
