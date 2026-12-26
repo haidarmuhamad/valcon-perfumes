@@ -62,32 +62,6 @@
     #search-input:focus {
       border-color: var(--accent);
     }
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 16px;
-    }
-    .filter-btn {
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.9rem;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .filter-btn:hover {
-      border-color: var(--accent);
-    }
-    .filter-btn.active {
-      background: var(--accent);
-      color: #050608;
-      border-color: var(--accent);
-    }
     .count-bar {
       width: 90%;
       max-width: 1200px;
@@ -194,11 +168,6 @@
     <div class="search-container">
       <input type="text" id="search-input" placeholder="گەڕان بەدوای عەتر یان نۆتەکاندا..." />
     </div>
-    <div class="filter-bar" role="group" aria-label="فلتەری عەترەکان">
-      <button type="button" class="filter-btn active" data-filter="all">هەمووی</button>
-      <button type="button" class="filter-btn" data-filter="in_stock">بەردەستەکان</button>
-      <button type="button" class="filter-btn" data-filter="free_delivery">گەیاندنی بەخۆڕایی</button>
-    </div>
   </div>
 
   <div class="count-bar" id="count-bar"></div>
@@ -227,10 +196,7 @@
     const grid = document.getElementById("perfume-grid");
     const countBar = document.getElementById("count-bar");
     const searchInput = document.getElementById("search-input");
-    const filterButtons = document.querySelectorAll(".filter-btn");
-
     let allPerfumes = [];
-    let activeFilter = "all";
 
     function escapeHtml(value) {
       return String(value ?? "")
@@ -238,10 +204,6 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    }
-
-    function isItemInStock(item) {
-      return item.stock === "in_stock" || item.stock === "available";
     }
 
     db.collection("perfumes").onSnapshot(
@@ -261,31 +223,17 @@
 
     function applyFilter() {
       const term = searchInput.value.trim().toLowerCase();
-
+      if (!term) {
+        render(allPerfumes);
+        return;
+      }
       const filtered = allPerfumes.filter((item) => {
-        const matchesFilter =
-          activeFilter === "all" ||
-          (activeFilter === "in_stock" && isItemInStock(item)) ||
-          (activeFilter === "free_delivery" && item.freeDelivery === true);
-
-        if (!matchesFilter) return false;
-        if (!term) return true;
-
         const name = String(item.name || "").toLowerCase();
         const notes = String(item.notes || "").toLowerCase();
         return name.includes(term) || notes.includes(term);
       });
-
       render(filtered);
     }
-
-    filterButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter || "all";
-        filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
-        applyFilter();
-      });
-    });
 
     searchInput.addEventListener("input", applyFilter);
 
@@ -293,7 +241,7 @@
       countBar.textContent = items.length ? `ژمارەی عەترەکان: ${items.length}` : "";
 
       if (!items.length) {
-        grid.innerHTML = `<div class="empty-state">هیچ عەترێک بەپێی ئەم فلتەرە نەدۆزرایەوە.</div>`;
+        grid.innerHTML = `<div class="empty-state">هیچ عەترێک نەدۆزرایەوە.</div>`;
         return;
       }
 
@@ -304,7 +252,7 @@
         const price = escapeHtml(item.price ?? "—");
         const quality = escapeHtml(item.quality || "Master Copy");
         const isFreeDelivery = item.freeDelivery === true;
-        const isInStock = isItemInStock(item);
+        const isInStock = item.stock === "in_stock" || item.stock === "available";
         const msg = encodeURIComponent(`سڵاو، دەمەوێت داوای عەتری (${rawName}) بکەم.`);
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
 
