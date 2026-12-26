@@ -143,7 +143,6 @@
       overflow: hidden;
     }
 
-    /* یەک باکگراوەندی شەفاف بۆ سەرەوە و خوارەوە تا دیزاینە زەردە جوڵاوەکە بە تەواوی دیار بێت */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -363,7 +362,6 @@
       transform: translateY(-1px);
     }
 
-    /* شاردنەوەی بەشەکانی تر جگە لە گەڕان */
     #sort-select,
     .sub-filters,
     .cat-pills {
@@ -371,17 +369,17 @@
     }
 
     main {
-      max-width: 1180px;
+      max-width: 1640px;
       width: 100%;
-      margin: 34px auto;
-      padding: 0 20px;
+      margin: 30px auto;
+      padding: 0 18px;
       flex: 1;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .card {
@@ -391,8 +389,8 @@
       backdrop-filter: blur(16px) saturate(135%);
       -webkit-backdrop-filter: blur(16px) saturate(135%);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 15px;
+      border-radius: 14px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -429,33 +427,36 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
+      gap: 6px;
+      margin-bottom: 8px;
     }
 
     .card-top-left {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
+      min-width: 0;
     }
 
     .card-status-label {
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       color: var(--accent-warm);
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .delivery-pill {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
+      padding: 2px 6px;
       border-radius: 999px;
-      font-size: 0.72rem;
+      font-size: 0.64rem;
       font-weight: 700;
       color: #4ade80;
       background: rgba(26, 51, 34, 0.85);
       border: 1px solid rgba(74, 222, 128, 0.35);
+      white-space: nowrap;
     }
 
     .delivery-pill.paid {
@@ -477,18 +478,18 @@
     }
 
     .mini-icon-btn {
-      width: 30px;
-      height: 30px;
+      width: 26px;
+      height: 26px;
       margin: 0;
       padding: 0;
-      border-radius: 8px;
+      border-radius: 7px;
       background: var(--surface-2);
       color: var(--muted);
       border: 1px solid var(--line);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       cursor: pointer;
       flex-shrink: 0;
       transition: all 0.2s var(--ease-lux);
@@ -504,10 +505,10 @@
 
     .perfume-img {
       width: 100%;
-      height: 220px;
+      height: 165px;
       object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      border-radius: 10px;
+      margin-bottom: 9px;
       display: block;
       background: var(--surface-solid);
       image-rendering: -webkit-optimize-contrast;
@@ -520,43 +521,64 @@
 
     .img-placeholder {
       width: 100%;
-      height: 160px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      height: 140px;
+      border-radius: 10px;
+      margin-bottom: 9px;
       border: 1px dashed var(--line-silver);
       background: var(--surface-2);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--accent-warm);
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       letter-spacing: 3px;
     }
 
+    /* دیزاینی نووسینی کارت بە شێوازی وێنەی ئاڵی بابا */
     .card h3 {
-      margin: 0 0 4px;
+      margin: 0;
       color: var(--text);
-      font-size: 1.12rem;
-      font-weight: 800;
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 2.46em;
     }
 
     .price-row {
       display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-top: 8px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      margin-top: 6px;
     }
 
     .price {
       font-weight: 800;
-      color: var(--accent-warm);
-      font-size: 1.08rem;
+      color: var(--silver-bright);
+      font-size: 0.96rem;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
     }
 
     .old-price {
-      font-size: 0.84rem;
+      font-size: 0.72rem;
       color: var(--muted);
       text-decoration: line-through;
+      line-height: 1.2;
+    }
+
+    .card-submeta {
+      margin-top: 4px;
+      font-size: 0.71rem;
+      color: var(--muted);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .order-btn {
@@ -567,10 +589,10 @@
       background: linear-gradient(135deg, #28c765, #1b9b4c);
       color: #051109;
       font-weight: 800;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-top: 12px;
-      font-size: 0.9rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      margin-top: 9px;
+      font-size: 0.8rem;
       border: none;
       cursor: pointer;
       transition: filter 0.25s var(--ease-lux), transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux);
@@ -1401,10 +1423,16 @@
       border: 1px solid var(--line);
     }
 
+    @media (max-width: 1380px) {
+      .grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 960px) {
       .grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
       }
     }
 
@@ -1422,26 +1450,26 @@
       }
       .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 11px;
       }
       .card {
-        padding: 11px;
-        border-radius: 14px;
+        padding: 10px;
+        border-radius: 13px;
       }
       .perfume-img {
-        height: 155px;
-        margin-bottom: 10px;
+        height: 145px;
+        margin-bottom: 8px;
       }
       .card h3 {
-        font-size: 0.98rem;
+        font-size: 0.84rem;
       }
       .price {
-        font-size: 0.96rem;
+        font-size: 0.9rem;
       }
       .order-btn {
-        padding: 8px 10px;
-        font-size: 0.82rem;
-        margin-top: 10px;
+        padding: 8px 9px;
+        font-size: 0.78rem;
+        margin-top: 8px;
       }
       .floating-wa-btn {
         bottom: 14px;
@@ -1812,6 +1840,14 @@
       appId: "1:160711601534:web:6d545641438852ed9c172f",
       measurementId: "G-07FP38QWGC"
     };
+
+    function cleanPerfumeName(raw) {
+      return String(raw ?? "")
+        .replace(/\(\s*کۆپی\s*\)|\[\s*کۆپی\s*\]|\(\s*copy\s*\)|\[\s*copy\s*\]/gi, " ")
+        .replace(/(^|\s)(کۆپی|copy)(\s|$)/gi, " ")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
 
     const translations = {
       ku: {
@@ -2273,12 +2309,13 @@
         return;
       }
       matches.forEach((m) => {
+        const cleanName = cleanPerfumeName(m.name || "");
         const card = document.createElement("div");
         card.className = "cart-item-row";
         card.style.cursor = "pointer";
         card.innerHTML = `
           <div>
-            <strong style="color:var(--accent-warm);">${escapeHtml(m.name || "")}</strong>
+            <strong style="color:var(--accent-warm);">${escapeHtml(cleanName)}</strong>
             <div style="font-size:0.82rem;color:var(--muted);">${escapeHtml(m.occasion || m.notes || "")}</div>
           </div>
           <span class="price">${escapeHtml(m.price || "")}</span>
@@ -2568,11 +2605,12 @@
         );
       }
 
+      const cleanName = cleanPerfumeName(activeDetailItem.name || "");
       submitReviewBtn.disabled = true;
       try {
         await addDoc(collection(db, "reviews"), {
           perfumeId: activeDetailItem.id,
-          perfumeName: activeDetailItem.name || "",
+          perfumeName: cleanName,
           rating: selectedStar,
           author,
           comment,
@@ -2590,6 +2628,7 @@
 
     function buildWhatsAppUrl(perfume, details = {}) {
       const t = translations[currentLang] || translations.ku;
+      const cleanName = cleanPerfumeName(perfume.name || "");
       const isOut = perfume.stock === "out_of_stock";
       const intro = isOut
         ? t.waRestockIntro
@@ -2599,7 +2638,7 @@
 
       const parts = [
         intro,
-        `• ${t.waName}: ${perfume.name || "-"}`
+        `• ${t.waName}: ${cleanName || "-"}`
       ];
       if (perfume.size) parts.push(`• ${t.waSize}: ${perfume.size}`);
       if (perfume.price) parts.push(`• ${t.waPrice}: ${perfume.price}`);
@@ -2614,6 +2653,7 @@
 
     async function logOrderToFirestore(perfume, details = {}) {
       const t = translations[currentLang] || translations.ku;
+      const cleanName = cleanPerfumeName(perfume.name || "");
       const amount = parsePriceValue(perfume.price);
       const isOut = perfume.stock === "out_of_stock";
       const combinedNotes = [
@@ -2627,7 +2667,7 @@
       try {
         await addDoc(collection(db, "orders"), {
           perfumeId: perfume.id || "",
-          perfumeName: perfume.name || "",
+          perfumeName: cleanName,
           size: perfume.size || "",
           freeDelivery: Boolean(perfume.freeDelivery),
           isGift: Boolean(details.isGift),
@@ -2675,6 +2715,7 @@
       activeDetailItem = item;
       const t = translations[currentLang] || translations.ku;
       const isOut = item.stock === "out_of_stock";
+      const cleanName = cleanPerfumeName(item.name || "");
 
       modalEyebrow.textContent = t.modalEyebrow;
       topCloseDetailBtn.setAttribute("aria-label", t.closeAriaLabel);
@@ -2683,14 +2724,14 @@
 
       if (isSafeImageSrc(item.image)) {
         detailImg.src = item.image;
-        detailImg.alt = item.name || "VALCONPERFUMES";
+        detailImg.alt = cleanName || "VALCONPERFUMES";
         detailImgWrap.style.display = "block";
       } else {
         detailImg.src = "";
         detailImgWrap.style.display = "none";
       }
 
-      detailTitle.textContent = item.name || "";
+      detailTitle.textContent = cleanName;
       detailFreeDelivery.textContent = item.freeDelivery ? t.freeDeliveryBadge : t.paidDeliveryBadge;
       detailFreeDelivery.classList.toggle("paid", !item.freeDelivery);
       detailFreeDelivery.classList.remove("hidden");
@@ -2764,7 +2805,7 @@
         similar.forEach((sim) => {
           const chip = document.createElement("div");
           chip.className = "similar-chip";
-          chip.innerHTML = `<strong>${escapeHtml(sim.name || "")}</strong><span>${escapeHtml(sim.price || "")}</span>`;
+          chip.innerHTML = `<strong>${escapeHtml(cleanPerfumeName(sim.name || ""))}</strong><span>${escapeHtml(sim.price || "")}</span>`;
           chip.addEventListener("click", () => openDetailModal(sim));
           similarList.appendChild(chip);
         });
@@ -2919,7 +2960,8 @@
       }
 
       const filtered = items.filter((d) => {
-        const hay = `${d.name || ""} ${d.notes || ""} ${d.topNotes || ""} ${d.heartNotes || ""} ${d.baseNotes || ""} ${d.occasion || ""} ${d.offerText || ""}`.toLowerCase();
+        const cleanName = cleanPerfumeName(d.name || "");
+        const hay = `${cleanName} ${d.notes || ""} ${d.topNotes || ""} ${d.heartNotes || ""} ${d.baseNotes || ""} ${d.occasion || ""} ${d.offerText || ""}`.toLowerCase();
         return !searchQuery || hay.includes(searchQuery);
       });
 
@@ -2952,6 +2994,7 @@
 
       listEl.innerHTML = "";
       filtered.forEach((d, idx) => {
+        const cleanName = cleanPerfumeName(d.name || "");
         const card = document.createElement("div");
         card.className = "card";
         card.style.animationDelay = `${Math.min(idx * 45, 360)}ms`;
@@ -3004,7 +3047,7 @@
           const img = document.createElement("img");
           img.className = "perfume-img";
           img.src = d.image;
-          img.alt = d.name || "VALCONPERFUMES";
+          img.alt = cleanName || "VALCONPERFUMES";
           img.loading = "lazy";
           topWrap.appendChild(img);
         } else {
@@ -3015,7 +3058,8 @@
         }
 
         const h3 = document.createElement("h3");
-        h3.textContent = d.name || "";
+        h3.textContent = cleanName;
+        h3.title = cleanName;
 
         const priceRow = document.createElement("div");
         priceRow.className = "price-row";
@@ -3032,6 +3076,16 @@
 
         topWrap.appendChild(h3);
         topWrap.appendChild(priceRow);
+
+        const subParts = [];
+        if (d.size) subParts.push(d.size);
+        if (d.occasion) subParts.push(d.occasion);
+        if (subParts.length) {
+          const subMeta = document.createElement("div");
+          subMeta.className = "card-submeta";
+          subMeta.textContent = subParts.join(" • ");
+          topWrap.appendChild(subMeta);
+        }
 
         const waBtn = document.createElement("button");
         waBtn.type = "button";
