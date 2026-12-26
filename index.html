@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#06070a" />
-  <meta name="description" content="VALCONPERFUMES — عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن" />
+  <meta name="description" content="VALCONPERFUMES — بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات." />
   <meta property="og:title" content="VALCONPERFUMES | عەتر - عطور - Perfumes" />
-  <meta property="og:description" content="عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن — VALCONPERFUMES" />
+  <meta property="og:description" content="بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات. — VALCONPERFUMES" />
   <meta property="og:image" content="./valcon-logo.jpg" />
   <meta property="og:type" content="website" />
   <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
@@ -143,6 +143,7 @@
       overflow: hidden;
     }
 
+    /* یەک باکگراوەندی شەفاف بۆ سەرەوە و خوارەوە تا دیزاینە زەردە جوڵاوەکە بە تەواوی دیار بێت */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -150,9 +151,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 12px 24px;
-      background: rgba(7, 8, 12, 0.78);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      background: transparent;
       border-bottom: 1px solid var(--line);
       position: sticky;
       top: 0;
@@ -364,64 +363,11 @@
       transform: translateY(-1px);
     }
 
-    .sort-select {
-      width: auto;
-      min-width: 195px;
-      margin: 0;
-      padding: 12px 14px;
-      border-radius: 11px;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line);
-      color: var(--text);
-      font-size: 0.88rem;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.25s var(--ease-lux);
-    }
-
-    .sub-filters {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    /* شاردنەوەی بەشەکانی تر جگە لە گەڕان */
+    #sort-select,
+    .sub-filters,
     .cat-pills {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .cat-pill {
-      width: auto;
-      margin: 0;
-      padding: 6px 14px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      color: var(--muted);
-      border: 1px solid var(--line);
-      cursor: pointer;
-      transition: all 0.24s var(--ease-lux);
-    }
-
-    .cat-pill:hover {
-      color: var(--text);
-      border-color: rgba(209, 184, 125, 0.4);
-      transform: translateY(-1.5px);
-    }
-
-    .cat-pill.active {
-      background: var(--accent-tint);
-      color: var(--accent-warm);
-      border-color: var(--line-silver);
-      font-weight: 800;
-      box-shadow: 0 4px 16px rgba(209, 184, 125, 0.15);
+      display: none !important;
     }
 
     main {
@@ -487,10 +433,35 @@
       margin-bottom: 10px;
     }
 
+    .card-top-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .card-status-label {
       font-size: 0.75rem;
       color: var(--accent-warm);
       font-weight: 700;
+    }
+
+    .delivery-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(26, 51, 34, 0.85);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+    }
+
+    .delivery-pill.paid {
+      color: #86efac;
+      background: rgba(20, 42, 30, 0.65);
+      border-color: rgba(74, 222, 128, 0.22);
     }
 
     .free-delivery-badge {
@@ -500,9 +471,9 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
-      color: #86efac;
-      background: rgba(37, 184, 93, 0.14);
-      border: 1px solid rgba(37, 184, 93, 0.38);
+      color: #4ade80;
+      background: rgba(26, 51, 34, 0.85);
+      border: 1px solid rgba(74, 222, 128, 0.38);
     }
 
     .mini-icon-btn {
@@ -693,8 +664,7 @@
       padding: 26px 18px;
       margin-top: 48px;
       border-top: 1px solid var(--line);
-      background: rgba(10, 12, 18, 0.85);
-      backdrop-filter: blur(16px);
+      background: transparent;
       color: var(--muted);
       font-size: 0.9rem;
     }
@@ -1553,7 +1523,7 @@
     </div>
     <div class="kicker">FORGED IN DISTINCTION</div>
     <h1>VALCON<span>PERFUMES</span></h1>
-    <p id="hero-subtitle">عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن</p>
+    <p id="hero-subtitle">بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات.</p>
 
     <div class="controls">
       <div class="search-row">
@@ -1847,7 +1817,7 @@
       ku: {
         dir: "rtl",
         langAttr: "ku",
-        subtitle: "عەتری ڕەسەن و هەڵبژاردە بۆ کەسایەتیی مۆدێرن",
+        subtitle: "بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات.",
         searchPlaceholder: "گەڕان بەدوای ناو یان نۆتەی عەتر...",
         sortOptions: {
           featured: "ڕیزکردن: هەڵبژێردراو و نوێترین",
@@ -1866,7 +1836,8 @@
           free_delivery: "گەیاندنی بەخۆڕایی",
           wishlist: "دڵخوازەکان ♥"
         },
-        freeDeliveryBadge: "گەیاندنی بەخۆڕایی",
+        freeDeliveryBadge: "گەیاندن: بەخۆڕایی",
+        paidDeliveryBadge: "گەیاندن: بە تێچوو",
         finderBtnText: "عەتری گونجاو بۆ تۆ",
         inStock: "بەردەستە",
         lowStock: "کەم ماوە",
@@ -1907,7 +1878,7 @@
         emptyTitle: "فرۆشگا ئامادەیە",
         emptyDesc: "هێشتا هیچ عەترێک زیاد نەکراوە.",
         noMatchTitle: "هیچ عەترێک نەدۆزرایەوە",
-        noMatchDesc: "بە وشەیەکی تر بگەڕێ یان فلتەرەکە بگۆڕە.",
+        noMatchDesc: "بە وشەیەکی تر بگەڕێ.",
         resetFilterBtn: "پیشاندانی هەموو عەترەکان",
         orderBtn: "داواکردن",
         outOfStockOrderBtn: "پرسیارکردن بۆ گەیشتنەوە",
@@ -1948,6 +1919,7 @@
         waPrice: "نرخ",
         waDelivery: "گەیاندن",
         waFreeDelivery: "بەخۆڕایی",
+        waPaidDelivery: "بە تێچوو",
         waGift: "دیاری",
         waCustomer: "کڕیار",
         waPhone: "تەلەفۆن",
@@ -1957,7 +1929,7 @@
       ar: {
         dir: "rtl",
         langAttr: "ar",
-        subtitle: "عطور أصلية مختارة للشخصية العصرية",
+        subtitle: "بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات.",
         searchPlaceholder: "ابحث عن اسم العطر أو النوتات...",
         sortOptions: {
           featured: "الترتيب: المختار والأحدث",
@@ -1976,7 +1948,8 @@
           free_delivery: "توصيل مجاني",
           wishlist: "المفضلة ♥"
         },
-        freeDeliveryBadge: "توصيل مجاني",
+        freeDeliveryBadge: "التوصيل: مجاني",
+        paidDeliveryBadge: "التوصيل: مدفوع",
         finderBtnText: "اكتشف عطرك المناسب",
         inStock: "متوفر",
         lowStock: "كمية محدودة",
@@ -2017,7 +1990,7 @@
         emptyTitle: "المتجر جاهز",
         emptyDesc: "لم يتم إضافة أي عطر بعد.",
         noMatchTitle: "لا توجد نتائج مطابقة",
-        noMatchDesc: "جرب كلمة بحث أخرى أو غيّر التصنيف.",
+        noMatchDesc: "جرب كلمة بحث أخرى.",
         resetFilterBtn: "عرض جميع العطور",
         orderBtn: "طلب",
         outOfStockOrderBtn: "السؤال عن التوفر",
@@ -2058,6 +2031,7 @@
         waPrice: "السعر",
         waDelivery: "التوصيل",
         waFreeDelivery: "مجاني",
+        waPaidDelivery: "مدفوع",
         waGift: "هدية",
         waCustomer: "العميل",
         waPhone: "الهاتف",
@@ -2067,7 +2041,7 @@
       en: {
         dir: "ltr",
         langAttr: "en",
-        subtitle: "Authentic & refined fragrances crafted for the modern presence",
+        subtitle: "بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات.",
         searchPlaceholder: "Search by fragrance name or notes...",
         sortOptions: {
           featured: "Sort: Featured & Newest",
@@ -2086,7 +2060,8 @@
           free_delivery: "Free Delivery",
           wishlist: "Wishlist ♥"
         },
-        freeDeliveryBadge: "Free Delivery",
+        freeDeliveryBadge: "Delivery: Free",
+        paidDeliveryBadge: "Delivery: Paid",
         finderBtnText: "Find Your Match",
         inStock: "In Stock",
         lowStock: "Low Stock",
@@ -2127,7 +2102,7 @@
         emptyTitle: "Storefront Ready",
         emptyDesc: "No fragrances added yet.",
         noMatchTitle: "No Matching Fragrances",
-        noMatchDesc: "Try another keyword or switch the category filter.",
+        noMatchDesc: "Try another keyword.",
         resetFilterBtn: "Show All Fragrances",
         orderBtn: "Order",
         outOfStockOrderBtn: "Ask Availability",
@@ -2168,6 +2143,7 @@
         waPrice: "Price",
         waDelivery: "Delivery",
         waFreeDelivery: "Free",
+        waPaidDelivery: "Paid",
         waGift: "Gift",
         waCustomer: "Customer",
         waPhone: "Phone",
@@ -2627,7 +2603,7 @@
       ];
       if (perfume.size) parts.push(`• ${t.waSize}: ${perfume.size}`);
       if (perfume.price) parts.push(`• ${t.waPrice}: ${perfume.price}`);
-      if (perfume.freeDelivery) parts.push(`• ${t.waDelivery}: ${t.waFreeDelivery}`);
+      parts.push(`• ${t.waDelivery}: ${perfume.freeDelivery ? t.waFreeDelivery : t.waPaidDelivery}`);
       if (details.isGift) parts.push(`• ${t.waGift}: ${t.giftYes}`);
       if (details.customerName) parts.push(`• ${t.waCustomer}: ${details.customerName}`);
       if (details.phone) parts.push(`• ${t.waPhone}: ${details.phone}`);
@@ -2643,7 +2619,7 @@
       const combinedNotes = [
         isOut ? "[پرسیار بۆ بەردەستبوونەوە]" : "",
         perfume.size ? `[قەبارە: ${perfume.size}]` : "",
-        perfume.freeDelivery ? `[${t.freeDeliveryBadge}]` : "",
+        perfume.freeDelivery ? `[${t.freeDeliveryBadge}]` : `[${t.paidDeliveryBadge}]`,
         details.isGift ? "[دیاری / Gift]" : "",
         details.notes || ""
       ].filter(Boolean).join(" ").trim();
@@ -2715,13 +2691,9 @@
       }
 
       detailTitle.textContent = item.name || "";
-      if (item.freeDelivery) {
-        detailFreeDelivery.textContent = t.freeDeliveryBadge;
-        detailFreeDelivery.classList.remove("hidden");
-      } else {
-        detailFreeDelivery.textContent = "";
-        detailFreeDelivery.classList.add("hidden");
-      }
+      detailFreeDelivery.textContent = item.freeDelivery ? t.freeDeliveryBadge : t.paidDeliveryBadge;
+      detailFreeDelivery.classList.toggle("paid", !item.freeDelivery);
+      detailFreeDelivery.classList.remove("hidden");
       detailNotes.textContent = item.notes || "";
 
       const pyramidRows = [];
@@ -2947,58 +2919,11 @@
       }
 
       const filtered = items.filter((d) => {
-        let catMatch = true;
-        if (activeCat === "featured") {
-          catMatch = Boolean(d.featured);
-        } else if (activeCat === "offers") {
-          catMatch = Boolean(d.offerText || d.oldPrice);
-        } else if (activeCat === "free_delivery") {
-          catMatch = Boolean(d.freeDelivery);
-        } else if (activeCat === "wishlist") {
-          catMatch = wishlistIds.includes(d.id);
-        } else if (activeCat !== "all") {
-          catMatch = (d.category || "men") === activeCat;
-        }
-
         const hay = `${d.name || ""} ${d.notes || ""} ${d.topNotes || ""} ${d.heartNotes || ""} ${d.baseNotes || ""} ${d.occasion || ""} ${d.offerText || ""}`.toLowerCase();
-
-        let seasonMatch = true;
-        if (activeSeason !== "all") {
-          const mapKeywords = {
-            night: ["شەو", "بۆنە", "night", "evening", "لیل"],
-            winter: ["زستان", "سارد", "winter", "cold", "شتاء", "عود"],
-            summer: ["هاوین", "فێنک", "summer", "fresh", "صيف", "منعش"],
-            daily: ["ڕۆژ", "ئۆفیس", "daily", "office", "يومي"],
-            gift: ["دیاری", "gift", "هدية"]
-          };
-          const keys = mapKeywords[activeSeason] || [];
-          seasonMatch = keys.some((k) => hay.includes(k));
-        }
-
-        const priceVal = parsePriceValue(d.price);
-        let budgetMatch = true;
-        if (activeBudget === "low") budgetMatch = priceVal > 0 && priceVal <= 35000;
-        else if (activeBudget === "mid") budgetMatch = priceVal > 35000 && priceVal <= 70000;
-        else if (activeBudget === "high") budgetMatch = priceVal > 70000;
-
-        const searchMatch = !searchQuery || hay.includes(searchQuery);
-        return catMatch && seasonMatch && budgetMatch && searchMatch;
+        return !searchQuery || hay.includes(searchQuery);
       });
 
-      filtered.sort((a, b) => {
-        if (activeSort === "price_asc") {
-          return parsePriceValue(a.price) - parsePriceValue(b.price);
-        }
-        if (activeSort === "price_desc") {
-          return parsePriceValue(b.price) - parsePriceValue(a.price);
-        }
-        if (activeSort === "rating") {
-          const ra = getRatingInfo(a.id);
-          const rb = getRatingInfo(b.id);
-          return rb.avg - ra.avg || rb.count - ra.count || (b.createdAt || 0) - (a.createdAt || 0);
-        }
-        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0);
-      });
+      filtered.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.createdAt || 0) - (a.createdAt || 0));
 
       if (!filtered.length) {
         listEl.innerHTML = "";
@@ -3018,13 +2943,7 @@
         resetBtn.addEventListener("click", () => {
           searchQuery = "";
           searchInput.value = "";
-          activeSeason = "all";
-          seasonSelect.value = "all";
-          activeBudget = "all";
-          budgetSelect.value = "all";
-          activeSort = "featured";
-          sortSelect.value = "featured";
-          setActiveCategory("all");
+          renderStorefront(latestItems);
         });
         emptyCard.appendChild(resetBtn);
         listEl.appendChild(emptyCard);
@@ -3044,11 +2963,21 @@
         const topBar = document.createElement("div");
         topBar.className = "card-top-bar";
 
+        const topLeft = document.createElement("div");
+        topLeft.className = "card-top-left";
+
         const isOut = d.stock === "out_of_stock";
         const isLow = d.stock === "low_stock";
         const statusLabel = document.createElement("span");
         statusLabel.className = "card-status-label";
         statusLabel.textContent = isOut ? t.outOfStock : isLow ? t.lowStock : t.inStock;
+
+        const deliveryBadge = document.createElement("span");
+        deliveryBadge.className = d.freeDelivery ? "delivery-pill" : "delivery-pill paid";
+        deliveryBadge.textContent = d.freeDelivery ? t.freeDeliveryBadge : t.paidDeliveryBadge;
+
+        topLeft.appendChild(statusLabel);
+        topLeft.appendChild(deliveryBadge);
 
         const wishBtn = document.createElement("button");
         wishBtn.type = "button";
@@ -3067,7 +2996,7 @@
           renderStorefront(latestItems);
         });
 
-        topBar.appendChild(statusLabel);
+        topBar.appendChild(topLeft);
         topBar.appendChild(wishBtn);
         topWrap.appendChild(topBar);
 
@@ -3103,13 +3032,6 @@
 
         topWrap.appendChild(h3);
         topWrap.appendChild(priceRow);
-
-        if (d.freeDelivery) {
-          const badge = document.createElement("span");
-          badge.className = "free-delivery-badge";
-          badge.textContent = t.freeDeliveryBadge;
-          topWrap.appendChild(badge);
-        }
 
         const waBtn = document.createElement("button");
         waBtn.type = "button";
