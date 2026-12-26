@@ -8,14 +8,20 @@
     :root {
       --bg: #050608;
       --text: #ffffff;
+      --muted: #a6acb8;
       --accent: #d1b87d;
-      --surface: rgba(20, 24, 34, 0.9);
-      --border: rgba(255, 255, 255, 0.1);
+      --surface: rgba(20, 24, 34, 0.92);
+      --border: rgba(255, 255, 255, 0.12);
+      --ok-bg: #1a3322;
+      --ok-text: #4ade80;
+      --out-bg: #3a1818;
+      --out-text: #f87171;
     }
+    * { box-sizing: border-box; }
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       margin: 0;
       padding: 0;
       display: flex;
@@ -26,8 +32,10 @@
     .hero {
       width: 100%;
       text-align: center;
-      padding: 40px 15px;
+      padding: 40px 15px 24px;
     }
+    .hero h1 { margin: 0; letter-spacing: 2px; }
+    .hero p { color: var(--muted); margin: 8px 0 0; }
     .search-container {
       margin-top: 20px;
       width: 100%;
@@ -41,9 +49,10 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      box-sizing: border-box;
       outline: none;
+      font-size: 1rem;
     }
+    #search-input:focus { border-color: var(--accent); }
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -60,41 +69,52 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
-    .perfume-info h3 {
-      margin: 0;
-      font-size: 1.1rem;
-    }
+    .perfume-info h3 { margin: 0; font-size: 1.1rem; }
+    .perfume-notes { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
     .meta-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 0.85rem;
-      color: #aaa;
+      color: var(--muted);
     }
     .status-badge {
-      background: #1a3322;
-      color: #4ade80;
-      padding: 2px 8px;
-      border-radius: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
       font-weight: bold;
     }
-    .delivery-badge {
-      color: var(--accent);
-      font-weight: bold;
-    }
+    .status-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .status-out { background: var(--out-bg); color: var(--out-text); }
+    .delivery-badge { color: var(--accent); font-weight: bold; }
     .quality-badge {
       background: #332d1d;
       color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
       font-size: 0.8rem;
     }
-    .price {
+    .price { font-weight: bold; color: var(--accent); font-size: 1.05rem; }
+    .order-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #050608;
       font-weight: bold;
-      color: var(--accent);
-      font-size: 1.1rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
     }
   </style>
 </head>
@@ -109,12 +129,14 @@
   </div>
 
   <div class="grid" id="perfume-grid">
-    <!-- بەرهەمەکان لێرەدا دەردەکەون -->
+    <div class="empty-state">چاوەڕێ بە، عەترەکان بار دەکرێن...</div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script>
+    const WHATSAPP_NUMBER = "9647700000000"; // ژمارەی واتسئەپی خۆت لێرە دابنێ
+
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
       authDomain: "valcon-perfumes.firebaseapp.com",
@@ -127,47 +149,84 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.firestore();
 
-    const grid = document.getElementById('perfume-grid');
-    const searchInput = document.getElementById('search-input');
+    const grid = document.getElementById("perfume-grid");
+    const searchInput = document.getElementById("search-input");
     let allPerfumes = [];
 
-    db.collection('perfumes').onSnapshot(snapshot => {
-      allPerfumes = [];
-      snapshot.forEach(doc => {
-        allPerfumes.push({ id: doc.id, ...doc.data() });
-      });
-      render(allPerfumes);
-    });
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
 
-    searchInput.addEventListener('input', (e) => {
-      const term = e.target.value.toLowerCase();
-      const filtered = allPerfumes.filter(item => 
-        item.name.toLowerCase().includes(term) || 
-        (item.notes && item.notes.toLowerCase().includes(term))
-      );
+    db.collection("perfumes").onSnapshot(
+      (snapshot) => {
+        allPerfumes = [];
+        snapshot.forEach((doc) => {
+          allPerfumes.push({ id: doc.id, ...doc.data() });
+        });
+        applyFilter();
+      },
+      (err) => {
+        console.error("Firestore error:", err);
+        grid.innerHTML = `<div class="empty-state">کێشە لە خوێندنەوەی داتا هەیە. دڵنیابە لە Firestore Rules.</div>`;
+      }
+    );
+
+    function applyFilter() {
+      const term = searchInput.value.trim().toLowerCase();
+      if (!term) {
+        render(allPerfumes);
+        return;
+      }
+      const filtered = allPerfumes.filter((item) => {
+        const name = String(item.name || "").toLowerCase();
+        const notes = String(item.notes || "").toLowerCase();
+        return name.includes(term) || notes.includes(term);
+      });
       render(filtered);
-    });
+    }
+
+    searchInput.addEventListener("input", applyFilter);
 
     function render(items) {
-      grid.innerHTML = items.map(item => {
+      if (!items.length) {
+        grid.innerHTML = `<div class="empty-state">هیچ عەترێک نەدۆزرایەوە.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((item) => {
+        const name = escapeHtml(item.name || "عەتر");
+        const notes = escapeHtml(item.notes || "");
+        const price = escapeHtml(item.price ?? "—");
+        const quality = escapeHtml(item.quality || "Master Copy");
         const isFreeDelivery = item.freeDelivery === true;
-        const quality = item.quality || "Master Copy";
+        const isInStock = item.stock === "in_stock" || item.stock === "available";
+        const msg = encodeURIComponent(`سڵاو، دەمەوێت داوای عەتری (${item.name || "عەتر"}) بکەم.`);
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+
         return `
           <div class="perfume-card">
             <div class="perfume-info">
-              <h3>${item.name}</h3>
+              <h3>${name}</h3>
+              ${notes ? `<div class="perfume-notes">${notes}</div>` : ""}
             </div>
             <div class="meta-row">
-              <span class="status-badge">${item.stock === 'in_stock' ? 'بەردەستە' : 'تەواو بووە'}</span>
+              <span class="status-badge ${isInStock ? "status-ok" : "status-out"}">
+                ${isInStock ? "بەردەستە" : "تەواو بووە"}
+              </span>
               <span class="quality-badge">${quality}</span>
             </div>
             <div class="meta-row">
-              <span class="delivery-badge">${isFreeDelivery ? 'گەیاندن: بەخۆڕایی' : 'گەیاندن: بە تێچوو'}</span>
-              <span class="price">${item.price} IQD</span>
+              <span class="delivery-badge">${isFreeDelivery ? "گەیاندن: بەخۆڕایی" : "گەیاندن: بە تێچوو"}</span>
+              <span class="price">${price} IQD</span>
             </div>
+            <a class="order-btn" href="${waUrl}" target="_blank" rel="noopener noreferrer">داواکردن بە واتسئەپ</a>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
   </script>
 </body>
