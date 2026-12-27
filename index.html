@@ -649,6 +649,14 @@
       measurementId: "G-07FP38QWGC"
     };
 
+    const SEASON_KEYWORDS = {
+      night: ["night", "evening", "شەوانە", "بۆنە", "ليلي", "سهرات"],
+      winter: ["winter", "cold", "زستانە", "سارد", "شتاء", "بارد"],
+      summer: ["summer", "fresh", "هاوینە", "فێنک", "صيف", "منعش"],
+      daily: ["daily", "office", "ڕۆژانە", "ئۆفیس", "يومي", "مكتب"],
+      gift: ["gift", "دیاری", "هدية"]
+    };
+
     function cleanPerfumeName(raw) {
       return String(raw ?? "")
         .replace(/\(\s*کۆپی\s*\)|\[\s*کۆپی\s*\]|\(\s*copy\s*\)|\[\s*copy\s*\]/gi, " ")
@@ -858,7 +866,7 @@
     const submitReviewBtn = document.getElementById("submit-review-btn");
     const reviewsListEl = document.getElementById("reviews-list");
 
-    let latestItems = [], latestReviews = [], activeDetailItem = null, selectedStar = 5, fsScale = 1;
+    let latestItems = [], latestReviews = [], activeDetailItem = null, selectedStar = 5, fsScale = 1, perfumesLoaded = false;
 
     function syncWishlist() {
       try { localStorage.setItem("valcon_wishlist", JSON.stringify(wishlistIds)); } catch {}
@@ -1029,6 +1037,7 @@
         perfumeId: perfume.id || "",
         perfumeName: cleanName,
         size: perfume.size || "",
+        price: isOut ? "" : (perfume.price || ""),
         freeDelivery: Boolean(perfume.freeDelivery),
         isGift: Boolean(details.isGift),
         customerName: details.customerName,
@@ -1214,10 +1223,16 @@
       document.getElementById("faq-list").innerHTML = t.faqItems.map((item) => `<div class="faq-item"><span class="faq-q">${escapeHtml(item.q)}</span><span class="faq-a">${escapeHtml(item.a)}</span></div>`).join("");
       document.getElementById("copyright-text").textContent = t.copyright;
       updateMoodLabel();
-      renderStorefront(latestItems);
+      if (perfumesLoaded) renderStorefront(latestItems);
       if (activeDetailItem && detailModal.classList.contains("open")) openDetailModal(activeDetailItem, lastTriggerEl, !orderFormCard.classList.contains("hidden"));
     }
     document.querySelectorAll(".lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLanguage(btn.dataset.lang)));
+
+    function matchesSeasonFilter(hay, season) {
+      if (season === "all") return true;
+      const keywords = SEASON_KEYWORDS[season] || [season];
+      return keywords.some((kw) => hay.includes(kw.toLowerCase()));
+    }
 
     function renderStorefront(items) {
       const t = translations[currentLang] || translations.ku;
@@ -1232,7 +1247,7 @@
         if (activeCat === "offers") return Boolean(d.oldPrice || d.offerText);
         if (activeCat === "featured") return Boolean(d.featured);
         if (activeCat !== "all" && (d.category || "men") !== activeCat) return false;
-        if (activeSeason !== "all" && !hay.includes(activeSeason)) return false;
+        if (!matchesSeasonFilter(hay, activeSeason)) return false;
         const p = parsePriceValue(d.price);
         if (activeBudget === "low" && p > 35000) return false;
         if (activeBudget === "mid" && (p <= 35000 || p > 70000)) return false;
@@ -1254,7 +1269,7 @@
         emptyCard.innerHTML = `<div><h3>${escapeHtml(t.noMatchTitle)}</h3><p>${escapeHtml(t.noMatchDesc)}</p></div>`;
         const resetBtn = document.createElement("button");
         resetBtn.type = "button"; resetBtn.className = "reset-filter-btn"; resetBtn.textContent = t.resetFilterBtn;
-        resetBtn.addEventListener("click", () => { searchQuery = ""; searchInput.value = ""; activeCat = "all"; activeSeason = "all"; activeBudget = "all"; renderStorefront(latestItems); });
+        resetBtn.addEventListener("click", () => { searchQuery = ""; searchInput.value = ""; activeCat = "all"; activeSeason = "all"; seasonSelect.value = "all"; activeBudget = "all"; budgetSelect.value = "all"; renderStorefront(latestItems); });
         emptyCard.appendChild(resetBtn); listEl.appendChild(emptyCard); return;
       }
 
@@ -1297,17 +1312,14 @@
     onSnapshot(doc(db, "settings", "branding"), (snap) => { if (snap.exists() && isSafeImageSrc(snap.data()?.faviconData)) applyBrandIcon(snap.data().faviconData); });
     onSnapshot(collection(db, "perfumes"), (snap) => {
       const docs = []; snap.forEach((d) => docs.push({ id: d.id, ...d.data() }));
-      docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); latestItems = docs; renderStorefront(latestItems);
+      docs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); latestItems = docs; perfumesLoaded = true; renderStorefront(latestItems);
     });
     onSnapshot(collection(db, "reviews"), (snap) => {
       const revs = []; snap.forEach((d) => revs.push({ id: d.id, ...d.data() }));
-      latestReviews = revs; renderStorefront(latestItems);
+      latestReviews = revs;
+      if (perfumesLoaded && activeSort === "rating") renderStorefront(latestItems);
       if (activeDetailItem && detailModal.classList.contains("open")) renderDetailReviews(activeDetailItem.id);
     });
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch((err) => console.warn("SW failed:", err)));
-    }
   </script>
 </body>
 </html>
