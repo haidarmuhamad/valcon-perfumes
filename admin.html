@@ -35,7 +35,6 @@
       overflow-x: hidden;
     }
 
-    /* باکگراوندە زێڕینە جوڵاوەکەی ڤالکۆن */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -69,323 +68,87 @@
       to { transform: rotate(360deg) scale(1); }
     }
 
-    .container {
-      max-width: 1140px;
-      margin: 0 auto;
-      padding: 18px 14px 70px;
-    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 18px 14px 70px; }
 
     .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line-gold);
-      border-radius: 16px;
-      margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px; background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--line-gold); border-radius: 16px; margin-bottom: 18px;
     }
 
-    .brand-title {
-      font-weight: 900;
-      font-size: 1.08rem;
-      letter-spacing: 0.8px;
-    }
+    .brand-title { font-weight: 900; font-size: 1.08rem; letter-spacing: 0.8px; }
     .brand-title span { color: var(--accent-warm); }
-
-    .top-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .top-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .link-btn, button {
-      font-family: inherit;
-      border-radius: 11px;
-      padding: 9px 13px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: all 0.2s ease;
+      font-family: inherit; border-radius: 11px; padding: 9px 13px; font-size: 0.86rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;
+      gap: 6px; transition: all 0.2s ease;
     }
 
-    .link-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
+    .link-btn { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
     .link-btn:hover { border-color: var(--line-gold); color: var(--accent-warm); }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm));
-      color: #07080b;
-      border: none;
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--accent-soft), #b58d3d);
-      color: #07080b;
-      border: none;
-    }
-
-    .btn-danger {
-      background: rgba(229, 83, 83, 0.16);
-      color: #ff9a9a;
-      border: 1px solid rgba(229, 83, 83, 0.4);
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--silver-bright), var(--accent-warm)); color: #07080b; border: none; }
+    .btn-gold { background: linear-gradient(135deg, var(--accent-soft), #b58d3d); color: #07080b; border: none; }
+    .btn-danger { background: rgba(229, 83, 83, 0.16); color: #ff9a9a; border: 1px solid rgba(229, 83, 83, 0.4); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--line); }
     .btn-secondary:hover { border-color: var(--line-gold); }
+    .btn-wa { background: rgba(37, 184, 93, 0.16); color: #86efac; border: 1px solid rgba(37, 184, 93, 0.42); }
 
-    .btn-wa {
-      background: rgba(37, 184, 93, 0.16);
-      color: #86efac;
-      border: 1px solid rgba(37, 184, 93, 0.42);
-    }
-
-    .login-box {
-      max-width: 430px;
-      margin: 56px auto;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--line-gold);
-      border-radius: 18px;
-      padding: 24px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 11px;
-      margin-bottom: 16px;
-    }
-
-    .stat-card {
-      background: var(--surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 13px 14px;
-    }
-
+    .login-box { max-width: 430px; margin: 56px auto; background: var(--surface); backdrop-filter: blur(16px); border: 1px solid var(--line-gold); border-radius: 18px; padding: 24px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 11px; margin-bottom: 16px; }
+    .stat-card { background: var(--surface); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
     .stat-label { font-size: 0.78rem; color: var(--muted); }
     .stat-val { font-size: 1.15rem; font-weight: 900; color: var(--accent-warm); margin-top: 3px; }
+    .stock-summary-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 
-    .stock-summary-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .tabs { display: flex; gap: 8px; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; -webkit-overflow-scrolling: touch; }
+    .tab-btn { position: relative; flex: 0 0 auto; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+    .tab-btn.active { background: var(--accent-tint); color: var(--accent-warm); border-color: var(--line-gold); }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      -webkit-overflow-scrolling: touch;
-    }
+    .badge-dot { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #e55353; color: #fff; font-size: 0.72rem; font-weight: 900; }
 
-    .tab-btn {
-      position: relative;
-      flex: 0 0 auto;
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--line);
-    }
-
-    .tab-btn.active {
-      background: var(--accent-tint);
-      color: var(--accent-warm);
-      border-color: var(--line-gold);
-    }
-
-    .badge-dot {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
-      border-radius: 999px;
-      background: #e55353;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 900;
-    }
-
-    .panel {
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 18px;
-    }
-
+    .panel { background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 18px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-top: 10px;
-      margin-bottom: 4px;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid var(--line);
-      background: rgba(11, 14, 21, 0.88);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.92rem;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent-warm);
-    }
-
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 10px; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--line); background: rgba(11, 14, 21, 0.88); color: var(--text); font-family: inherit; font-size: 0.92rem; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-warm); }
     textarea { min-height: 76px; resize: vertical; }
 
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--text);
-      cursor: pointer;
-    }
-
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.88rem; color: var(--text); cursor: pointer; }
     .check-row input { width: auto; margin: 0; accent-color: var(--accent-warm); }
 
-    .preview-thumb {
-      width: 120px;
-      height: 120px;
-      border-radius: 12px;
-      object-fit: contain;
-      background: rgba(11, 14, 21, 0.9);
-      border: 1px solid var(--line-gold);
-      margin-top: 10px;
-      display: none;
-    }
-
+    .preview-thumb { width: 120px; height: 120px; border-radius: 12px; object-fit: contain; background: rgba(11, 14, 21, 0.9); border: 1px solid var(--line-gold); margin-top: 10px; display: none; }
     .item-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 
-    .list-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px;
-      border-radius: 14px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      flex-wrap: wrap;
-    }
-
-    .row-thumb {
-      width: 58px;
-      height: 58px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--line);
-    }
-
+    .list-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); flex-wrap: wrap; }
+    .row-thumb { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); }
     .row-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      border: 1px solid var(--line-gold);
-      color: var(--accent-warm);
-      background: var(--accent-tint);
-    }
-
+    .pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; border: 1px solid var(--line-gold); color: var(--accent-warm); background: var(--accent-tint); }
     .pill-gift { border-color: rgba(235, 215, 165, 0.65); color: #fff1c2; background: rgba(209, 184, 125, 0.25); }
     .pill-free { border-color: rgba(37, 184, 93, 0.5); color: #86efac; background: rgba(37, 184, 93, 0.16); }
-
     .status-note { margin-top: 10px; font-size: 0.84rem; color: #86efac; }
-
-    .toolbar-row {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      align-items: center;
-      margin-top: 10px;
-    }
-
+    .toolbar-row { display: flex; gap: 9px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
     .hidden { display: none !important; }
 
-    /* مۆداڵی پسوڵەی چاپکردن */
-    .receipt-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-
-    .receipt-card {
-      width: 100%;
-      max-width: 440px;
-      background: #0d1017;
-      border: 1px solid var(--line-gold);
-      border-radius: 16px;
-      padding: 20px;
-    }
+    .receipt-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999; }
+    .receipt-card { width: 100%; max-width: 440px; background: #0d1017; border: 1px solid var(--line-gold); border-radius: 16px; padding: 20px; }
 
     @media print {
       body * { visibility: hidden; }
       .receipt-card, .receipt-card * { visibility: visible; }
-      .receipt-card {
-        position: fixed;
-        inset: 0;
-        max-width: 100%;
-        background: #fff !important;
-        color: #000 !important;
-        border: none !important;
-      }
+      .receipt-card { position: fixed; inset: 0; max-width: 100%; background: #fff !important; color: #000 !important; border: none !important; }
       .no-print { display: none !important; }
     }
-
-    @media (max-width: 720px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 720px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
   <div class="ambient-bg"></div>
 
-  <!-- چوونەژوورەوەی ئەدمین -->
   <div id="login-screen" class="login-box">
     <h2 style="margin:0 0 8px;">VALCON <span style="color:var(--accent-warm);">ADMIN</span></h2>
     <p style="margin:0 0 12px; color:var(--muted); font-size:0.88rem;">
@@ -400,10 +163,8 @@
 
     <div id="step-otp-box" class="hidden">
       <div id="otp-status-msg" class="status-note"></div>
-
       <label for="admin-otp-input">کۆدی پشتڕاستکردنەوە (6 ژمارە)</label>
       <input id="admin-otp-input" type="text" inputmode="numeric" maxlength="6" dir="ltr" placeholder="------" />
-
       <button id="admin-login-btn" class="btn-primary" style="width:100%; margin-top:12px;" type="button">پشتڕاستکردنەوە و کردنەوە</button>
       <button id="resend-otp-btn" class="btn-secondary" style="width:100%; margin-top:8px;" type="button">ناردنەوەی کۆد</button>
       <button id="back-pass-btn" class="btn-secondary" style="width:100%; margin-top:8px;" type="button">گۆڕینی پاسۆرد</button>
@@ -412,7 +173,6 @@
     <div id="login-err" style="color:#ff9a9a; font-size:0.82rem; margin-top:10px;"></div>
   </div>
 
-  <!-- داشبۆردی سەرەکی ئەدمین -->
   <div id="admin-app" class="container hidden">
     <div class="topbar">
       <div class="brand-title">VALCON<span>PERFUMES</span> — ئەدمین</div>
@@ -424,26 +184,11 @@
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-label">کۆی عەترەکان</div>
-        <div id="stat-perfumes" class="stat-val">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">داواکارییە تۆمارکراوەکان</div>
-        <div id="stat-orders" class="stat-val">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">کۆی نرخی داواکارییەکان</div>
-        <div id="stat-revenue" class="stat-val">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">هەڵسەنگاندن و ڕاکان</div>
-        <div id="stat-reviews" class="stat-val">0</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">سەردانەکان</div>
-        <div id="stat-visits" class="stat-val">0</div>
-      </div>
+      <div class="stat-card"><div class="stat-label">کۆی عەترەکان</div><div id="stat-perfumes" class="stat-val">0</div></div>
+      <div class="stat-card"><div class="stat-label">داواکارییە تۆمارکراوەکان</div><div id="stat-orders" class="stat-val">0</div></div>
+      <div class="stat-card"><div class="stat-label">کۆی نرخی داواکارییەکان</div><div id="stat-revenue" class="stat-val">0</div></div>
+      <div class="stat-card"><div class="stat-label">هەڵسەنگاندن و ڕاکان</div><div id="stat-reviews" class="stat-val">0</div></div>
+      <div class="stat-card"><div class="stat-label">سەردانەکان</div><div id="stat-visits" class="stat-val">0</div></div>
     </div>
 
     <div id="stock-summary-bar" class="stock-summary-bar"></div>
@@ -458,17 +203,13 @@
       <button class="tab-btn" data-tab="tab-settings" type="button">لۆگۆ و کۆد</button>
     </div>
 
-    <!-- بەشی عەترەکان -->
     <div id="tab-perfumes" class="panel">
       <form id="perfume-form">
         <h3 id="form-heading" style="margin:0 0 8px; color:var(--accent-warm);">زیادکردنی عەتری نوێ</h3>
         <input type="hidden" id="edit-perfume-id" />
 
         <div class="grid-2">
-          <div>
-            <label for="p-name">ناوی عەتر</label>
-            <input id="p-name" type="text" required />
-          </div>
+          <div><label for="p-name">ناوی عەتر</label><input id="p-name" type="text" required /></div>
           <div>
             <label for="p-category">پۆلێن</label>
             <select id="p-category">
@@ -478,18 +219,9 @@
               <option value="oud">عود و نیش (oud)</option>
             </select>
           </div>
-          <div>
-            <label for="p-price">نرخی ئێستا</label>
-            <input id="p-price" type="text" placeholder="نموونە: 35,000 د.ع یان $25" required />
-          </div>
-          <div>
-            <label for="p-old-price">نرخی پێشوو (ئارەزوویی)</label>
-            <input id="p-old-price" type="text" placeholder="نموونە: 45,000 د.ع" />
-          </div>
-          <div>
-            <label for="p-size">قەبارە (نموونە: 100ml)</label>
-            <input id="p-size" type="text" placeholder="100ml" />
-          </div>
+          <div><label for="p-price">نرخی ئێستا</label><input id="p-price" type="text" placeholder="نموونە: 35,000 د.ع یان $25" required /></div>
+          <div><label for="p-old-price">نرخی پێشوو (ئارەزوویی)</label><input id="p-old-price" type="text" placeholder="نموونە: 45,000 د.ع" /></div>
+          <div><label for="p-size">قەبارە (نموونە: 100ml)</label><input id="p-size" type="text" placeholder="100ml" /></div>
           <div>
             <label for="p-stock">بارودۆخی بەردەستبوون</label>
             <select id="p-stock">
@@ -501,33 +233,15 @@
         </div>
 
         <div class="grid-3">
-          <div>
-            <label for="p-top">نۆتە سەرەتاییەکان</label>
-            <input id="p-top" type="text" />
-          </div>
-          <div>
-            <label for="p-heart">نۆتە ناوەندەکان</label>
-            <input id="p-heart" type="text" />
-          </div>
-          <div>
-            <label for="p-base">نۆتە بنەڕەتییەکان</label>
-            <input id="p-base" type="text" />
-          </div>
+          <div><label for="p-top">نۆتە سەرەتاییەکان</label><input id="p-top" type="text" /></div>
+          <div><label for="p-heart">نۆتە ناوەندەکان</label><input id="p-heart" type="text" /></div>
+          <div><label for="p-base">نۆتە بنەڕەتییەکان</label><input id="p-base" type="text" /></div>
         </div>
 
         <div class="grid-3">
-          <div>
-            <label for="p-occasion">کاتی گونجاو</label>
-            <input id="p-occasion" type="text" placeholder="شەوانە، زستانە، ڕۆژانە..." />
-          </div>
-          <div>
-            <label for="p-longevity">جێگیربوون (1 - 10)</label>
-            <input id="p-longevity" type="number" min="1" max="10" value="8" />
-          </div>
-          <div>
-            <label for="p-sillage">بڵاوبوونەوە (1 - 10)</label>
-            <input id="p-sillage" type="number" min="1" max="10" value="8" />
-          </div>
+          <div><label for="p-occasion">کاتی گونجاو</label><input id="p-occasion" type="text" placeholder="شەوانە، زستانە، ڕۆژانە..." /></div>
+          <div><label for="p-longevity">جێگیربوون (1 - 10)</label><input id="p-longevity" type="number" min="1" max="10" value="8" /></div>
+          <div><label for="p-sillage">بڵاوبوونەوە (1 - 10)</label><input id="p-sillage" type="number" min="1" max="10" value="8" /></div>
         </div>
 
         <label for="p-offer">تێبینی ئۆفەر / داشکاندن (ئارەزوویی)</label>
@@ -542,21 +256,11 @@
             <input id="p-image-file" type="file" accept="image/*" />
             <img id="p-preview-img" class="preview-thumb" alt="Perfume Preview" />
           </div>
-          <div>
-            <label for="p-image">یان لینکی وێنە (URL)</label>
-            <input id="p-image" type="text" placeholder="https://..." />
-          </div>
+          <div><label for="p-image">یان لینکی وێنە (URL)</label><input id="p-image" type="text" placeholder="https://..." /></div>
         </div>
 
-        <label class="check-row">
-          <input id="p-free-delivery" type="checkbox" />
-          <span>گەیاندنی بەخۆڕایی بۆ ئەم عەترە (Free Delivery)</span>
-        </label>
-
-        <label class="check-row">
-          <input id="p-featured" type="checkbox" />
-          <span>هەڵبژاردەی VALCON (Featured)</span>
-        </label>
+        <label class="check-row"><input id="p-free-delivery" type="checkbox" /><span>گەیاندنی بەخۆڕایی بۆ ئەم عەترە (Free Delivery)</span></label>
+        <label class="check-row"><input id="p-featured" type="checkbox" /><span>هەڵبژاردەی VALCON (Featured)</span></label>
 
         <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
           <button id="save-perfume-btn" class="btn-primary" type="submit">پۆستکردن / پاشەکەوتکردن</button>
@@ -580,7 +284,6 @@
       <div id="perfumes-admin-list" class="item-list"></div>
     </div>
 
-    <!-- بەشی داواکارییەکان -->
     <div id="tab-orders" class="panel hidden">
       <h3 style="margin:0 0 8px; color:var(--accent-warm);">داواکاری و پرسیارەکانی کڕیاران</h3>
       <div class="toolbar-row">
@@ -608,22 +311,18 @@
       <div id="orders-admin-list" class="item-list"></div>
     </div>
 
-    <!-- بەشی ڕاکان -->
     <div id="tab-reviews" class="panel hidden">
       <h3 style="margin:0 0 8px; color:var(--accent-warm);">هەڵسەنگاندن و ڕای کڕیاران</h3>
       <div id="reviews-admin-list" class="item-list"></div>
     </div>
 
-    <!-- بەشی پلان و بیرۆکەکان -->
     <div id="tab-ideas" class="panel hidden">
       <h3 style="margin:0 0 8px; color:var(--accent-warm);">چێکلیستی پەرەپێدانی ڤالکۆن</h3>
       <div id="roadmap-list" class="item-list"></div>
     </div>
 
-    <!-- بەشی لۆگۆ و کۆد -->
     <div id="tab-settings" class="panel hidden">
       <h3 style="margin:0 0 8px; color:var(--accent-warm);">لۆگۆی بڕاند</h3>
-
       <label for="branding-file">هەڵبژاردنی وێنەی لۆگۆ</label>
       <input id="branding-file" type="file" accept="image/*" />
       <img id="branding-preview-img" class="preview-thumb" alt="Logo Preview" />
@@ -634,25 +333,15 @@
 
       <h3 style="margin:0 0 8px; color:var(--accent-warm);">ڕێکخستنی ناردنی کۆد (EmailJS)</h3>
       <div class="grid-3">
-        <div>
-          <label for="emailjs-public-key">EmailJS Public Key</label>
-          <input id="emailjs-public-key" type="text" dir="ltr" />
-        </div>
-        <div>
-          <label for="emailjs-service-id">EmailJS Service ID</label>
-          <input id="emailjs-service-id" type="text" dir="ltr" />
-        </div>
-        <div>
-          <label for="emailjs-template-id">EmailJS Template ID</label>
-          <input id="emailjs-template-id" type="text" dir="ltr" />
-        </div>
+        <div><label for="emailjs-public-key">EmailJS Public Key</label><input id="emailjs-public-key" type="text" dir="ltr" /></div>
+        <div><label for="emailjs-service-id">EmailJS Service ID</label><input id="emailjs-service-id" type="text" dir="ltr" /></div>
+        <div><label for="emailjs-template-id">EmailJS Template ID</label><input id="emailjs-template-id" type="text" dir="ltr" /></div>
       </div>
       <button id="save-auth-settings-btn" class="btn-primary" style="margin-top:12px;" type="button">پاشەکەوتکردنی ڕێکخستنی کۆد</button>
       <div id="auth-settings-status" class="status-note"></div>
     </div>
   </div>
 
-  <!-- مۆداڵی پسوڵەی چاپکردن -->
   <div id="receipt-modal" class="receipt-backdrop hidden">
     <div class="receipt-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -668,26 +357,12 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      setDoc,
-      doc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+    import { getFirestore, collection, addDoc, updateDoc, deleteDoc, setDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const ADMIN_PASSCODE = "Haidar@aya";
     const TARGET_EMAIL = "haidar.gyan721@gmail.com";
     const WHATSAPP_ADMIN = "9647719993199";
-
-    const DEFAULT_EMAILJS = {
-      publicKey: "j7NuxnGijE6NguX7E",
-      serviceId: "service_jmine4s",
-      templateId: "template_v8k4ntj"
-    };
+    const DEFAULT_EMAILJS = { publicKey: "j7NuxnGijE6NguX7E", serviceId: "service_jmine4s", templateId: "template_v8k4ntj" };
 
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
@@ -716,31 +391,11 @@
     const loginErr = document.getElementById("login-err");
     const logoutBtn = document.getElementById("logout-btn");
 
-    let currentOtpCode = "";
-    let otpExpiresAt = 0;
-    let listenersStarted = false;
+    let currentOtpCode = "", otpExpiresAt = 0, listenersStarted = false;
+    let perfumesCache = [], ordersCache = [], perfumeImageDataUrl = "", brandingDataUrl = "";
 
-    let perfumesCache = [];
-    let ordersCache = [];
-    let perfumeImageDataUrl = "";
-    let brandingDataUrl = "";
-
-    const STOCK_LABELS = {
-      in_stock: "بەردەستە",
-      low_stock: "کەم ماوە",
-      out_of_stock: "تەواو بووە"
-    };
-
-    const ORDER_STATUS_LABELS = {
-      new: "نوێ",
-      pending: "نوێ",
-      preparing: "ئامادە دەکرێت",
-      shipped: "نێردراوە",
-      completed: "تەواو بوو",
-      confirmed: "ئامادە دەکرێت",
-      cancelled: "هەڵوەشاوە"
-    };
-
+    const STOCK_LABELS = { in_stock: "بەردەستە", low_stock: "کەم ماوە", out_of_stock: "تەواو بووە" };
+    const ORDER_STATUS_LABELS = { new: "نوێ", pending: "نوێ", preparing: "ئامادە دەکرێت", shipped: "نێردراوە", completed: "تەواو بوو", confirmed: "ئامادە دەکرێت", cancelled: "هەڵوەشاوە" };
     const ROADMAP_ITEMS = [
       { id: "r1", title: "کۆنترۆڵی خێرای کۆگا (In Stock / Low / Out)", tag: "کۆگا" },
       { id: "r2", title: "بەدواداچوونی دۆخی داواکارییەکان و ناردنی واتسئاپ", tag: "فرۆش" },
@@ -750,13 +405,25 @@
       { id: "r6", title: "پشکنینی خێرای ڕای کڕیاران", tag: "متمانە" }
     ];
 
-    function parsePriceWithCurrency(val) {
-      const raw = String(val || "");
-      const cleaned = raw.replace(/[^\d.]/g, "");
-      const num = parseFloat(cleaned);
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function readStorage(key, fallback = "") {
+      try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+    }
+    function writeStorage(key, val) {
+      try { localStorage.setItem(key, val); } catch {}
+    }
+
+    function parseOrderAmount(order) {
+      if (typeof order?.totalPrice === "number" && Number.isFinite(order.totalPrice) && order.totalPrice > 0) {
+        return { amount: order.totalPrice, currency: "IQD" };
+      }
+      const raw = String(order?.price || "");
+      const num = parseFloat(raw.replace(/[^\d.]/g, ""));
       if (!Number.isFinite(num) || num <= 0) return { amount: 0, currency: "IQD" };
-      const isUsd = /\$|usd|دۆلار/i.test(raw);
-      return { amount: num, currency: isUsd ? "USD" : "IQD" };
+      return { amount: num, currency: /\$|usd|دۆلار/i.test(raw) ? "USD" : "IQD" };
     }
 
     function normalizeOrderStatus(st) {
@@ -767,9 +434,9 @@
 
     function getEmailJsConfig() {
       return {
-        publicKey: (localStorage.getItem("valcon_emailjs_pk") || DEFAULT_EMAILJS.publicKey).trim(),
-        serviceId: (localStorage.getItem("valcon_emailjs_sid") || DEFAULT_EMAILJS.serviceId).trim(),
-        templateId: (localStorage.getItem("valcon_emailjs_tid") || DEFAULT_EMAILJS.templateId).trim()
+        publicKey: (readStorage("valcon_emailjs_pk", DEFAULT_EMAILJS.publicKey) || DEFAULT_EMAILJS.publicKey).trim(),
+        serviceId: (readStorage("valcon_emailjs_sid", DEFAULT_EMAILJS.serviceId) || DEFAULT_EMAILJS.serviceId).trim(),
+        templateId: (readStorage("valcon_emailjs_tid", DEFAULT_EMAILJS.templateId) || DEFAULT_EMAILJS.templateId).trim()
       };
     }
 
@@ -778,76 +445,43 @@
       const code = String(Math.floor(100000 + Math.random() * 900000));
       currentOtpCode = code;
       otpExpiresAt = Date.now() + 10 * 60 * 1000;
-
       const cfg = getEmailJsConfig();
       if (!cfg.publicKey || !cfg.serviceId || !cfg.templateId) {
-        currentOtpCode = "";
-        otpStatusMsg.textContent = "";
+        currentOtpCode = ""; otpStatusMsg.textContent = "";
         loginErr.textContent = "کلیلەکانی EmailJS تەواو نین؛ تکایە لە بەشی ڕێکخستنەکان دایبنێ.";
         return false;
       }
-
-      verifyPassBtn.disabled = true;
-      resendOtpBtn.disabled = true;
+      verifyPassBtn.disabled = true; resendOtpBtn.disabled = true;
       otpStatusMsg.textContent = "خەریکی ناردنی کۆدە بۆ جیمیل...";
-
       try {
         const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            service_id: cfg.serviceId,
-            template_id: cfg.templateId,
-            user_id: cfg.publicKey,
-            template_params: {
-              to_email: TARGET_EMAIL,
-              email: TARGET_EMAIL,
-              otp_code: code,
-              code: code,
-              app_name: "VALCONPERFUMES"
-            }
+            service_id: cfg.serviceId, template_id: cfg.templateId, user_id: cfg.publicKey,
+            template_params: { to_email: TARGET_EMAIL, email: TARGET_EMAIL, otp_code: code, code, app_name: "VALCONPERFUMES" }
           })
         });
         if (!res.ok) throw new Error("EmailJS response error");
         otpStatusMsg.textContent = "کۆدی 6 ژمارەیی نێردرا؛ جیمیلەکەت بپشکنە.";
         return true;
       } catch {
-        currentOtpCode = "";
-        otpStatusMsg.textContent = "";
+        currentOtpCode = ""; otpStatusMsg.textContent = "";
         loginErr.textContent = "ناردنی کۆد بۆ جیمیل سەرکەوتوو نەبوو.";
         return false;
-      } finally {
-        verifyPassBtn.disabled = false;
-        resendOtpBtn.disabled = false;
-      }
+      } finally { verifyPassBtn.disabled = false; resendOtpBtn.disabled = false; }
     }
 
     verifyPassBtn.addEventListener("click", async () => {
       loginErr.textContent = "";
-      if (passInput.value !== ADMIN_PASSCODE) {
-        loginErr.textContent = "پاسۆرد هەڵەیە.";
-        return;
-      }
-      stepPasswordBox.classList.add("hidden");
-      stepOtpBox.classList.remove("hidden");
-      otpInput.value = "";
-      await sendOtpToEmail();
-      otpInput.focus();
+      if (passInput.value !== ADMIN_PASSCODE) { loginErr.textContent = "پاسۆرد هەڵەیە."; return; }
+      stepPasswordBox.classList.add("hidden"); stepOtpBox.classList.remove("hidden");
+      otpInput.value = ""; await sendOtpToEmail(); otpInput.focus();
     });
-
-    resendOtpBtn.addEventListener("click", async () => {
-      otpInput.value = "";
-      await sendOtpToEmail();
-      otpInput.focus();
-    });
-
+    resendOtpBtn.addEventListener("click", async () => { otpInput.value = ""; await sendOtpToEmail(); otpInput.focus(); });
     backPassBtn.addEventListener("click", () => {
-      loginErr.textContent = "";
-      otpStatusMsg.textContent = "";
-      currentOtpCode = "";
-      stepOtpBox.classList.add("hidden");
-      stepPasswordBox.classList.remove("hidden");
-      passInput.focus();
+      loginErr.textContent = ""; otpStatusMsg.textContent = ""; currentOtpCode = "";
+      stepOtpBox.classList.add("hidden"); stepPasswordBox.classList.remove("hidden"); passInput.focus();
     });
 
     function renderStockSummary() {
@@ -855,12 +489,7 @@
       const inStock = perfumesCache.filter((p) => (p.stock || "in_stock") === "in_stock").length;
       const lowStock = perfumesCache.filter((p) => p.stock === "low_stock").length;
       const outStock = perfumesCache.filter((p) => p.stock === "out_of_stock").length;
-
-      bar.innerHTML = `
-        <span class="pill">بەردەستە: ${inStock}</span>
-        <span class="pill" style="border-color:rgba(245,158,11,0.5);color:#fcd34d;background:rgba(245,158,11,0.14);">کەم ماوە: ${lowStock}</span>
-        <span class="pill" style="border-color:rgba(229,83,83,0.5);color:#fca5a5;background:rgba(229,83,83,0.14);">تەواو بووە: ${outStock}</span>
-      `;
+      bar.innerHTML = `<span class="pill">بەردەستە: ${inStock}</span><span class="pill" style="border-color:rgba(245,158,11,0.5);color:#fcd34d;background:rgba(245,158,11,0.14);">کەم ماوە: ${lowStock}</span><span class="pill" style="border-color:rgba(229,83,83,0.5);color:#fca5a5;background:rgba(229,83,83,0.14);">تەواو بووە: ${outStock}</span>`;
     }
 
     function renderPerfumesList() {
@@ -869,35 +498,20 @@
       const stockFilter = document.getElementById("perfume-stock-filter")?.value || "all";
       const container = document.getElementById("perfumes-admin-list");
       container.innerHTML = "";
-
-      const filtered = perfumesCache.filter((item) => {
-        const matchesStock = stockFilter === "all" || (item.stock || "in_stock") === stockFilter;
-        const matchesQuery =
-          !q ||
-          (item.name || "").toLowerCase().includes(q) ||
-          (item.category || "").toLowerCase().includes(q);
-        return matchesStock && matchesQuery;
-      });
-
-      if (!filtered.length) {
-        container.innerHTML = `<div style="color:var(--muted); padding:12px;">هیچ عەترێک نەدۆزرایەوە.</div>`;
-        return;
-      }
+      const filtered = perfumesCache.filter((item) => (stockFilter === "all" || (item.stock || "in_stock") === stockFilter) && (!q || (item.name || "").toLowerCase().includes(q) || (item.category || "").toLowerCase().includes(q)));
+      if (!filtered.length) { container.innerHTML = `<div style="color:var(--muted); padding:12px;">هیچ عەترێک نەدۆزرایەوە.</div>`; return; }
 
       filtered.forEach((item) => {
         const currentStock = item.stock || "in_stock";
-        const row = document.createElement("div");
-        row.className = "list-row";
+        const row = document.createElement("div"); row.className = "list-row";
         row.innerHTML = `
           <div style="display:flex; align-items:center; gap:10px;">
-            ${item.image ? `<img class="row-thumb" src="${item.image}" alt="" />` : ""}
+            ${item.image ? `<img class="row-thumb" src="${escapeHtml(item.image)}" alt="" />` : ""}
             <div>
-              <strong>${item.name || ""}</strong>
-              <span class="pill">${STOCK_LABELS[currentStock] || currentStock}</span>
+              <strong>${escapeHtml(item.name || "")}</strong>
+              <span class="pill">${escapeHtml(STOCK_LABELS[currentStock] || currentStock)}</span>
               ${item.freeDelivery ? `<span class="pill pill-free">گەیاندنی بەخۆڕایی</span>` : ""}
-              <div style="font-size:0.82rem; color:var(--accent-warm);">
-                ${item.price || ""} ${item.oldPrice ? `— پێشوو: ${item.oldPrice}` : ""}
-              </div>
+              <div style="font-size:0.82rem; color:var(--accent-warm);">${escapeHtml(item.price || "")} ${item.oldPrice ? `— پێشوو: ${escapeHtml(item.oldPrice)}` : ""}</div>
             </div>
           </div>
           <div class="row-actions">
@@ -912,67 +526,47 @@
             <button class="btn-danger del-p-btn" type="button">سڕینەوە</button>
           </div>
         `;
-
-        row.querySelector(".stock-quick-select").addEventListener("change", async (e) => {
-          await updateDoc(doc(db, "perfumes", item.id), { stock: e.target.value });
-        });
-
+        row.querySelector(".stock-quick-select").addEventListener("change", async (e) => { await updateDoc(doc(db, "perfumes", item.id), { stock: e.target.value }); });
         row.querySelector(".quick-price-btn").addEventListener("click", async () => {
-          const nextPrice = prompt("نرخی نوێی عەتر بنووسە:", item.price || "");
-          if (nextPrice === null) return;
-          const nextOffer = prompt("تێبینی ئۆفەر / داشکاندن (ئارەزوویی):", item.offerText || "");
-          if (nextOffer === null) return;
-          await updateDoc(doc(db, "perfumes", item.id), {
-            price: nextPrice.trim(),
-            offerText: nextOffer.trim()
-          });
+          const nextPrice = prompt("نرخی نوێی عەتر بنووسە:", item.price || ""); if (nextPrice === null) return;
+          const nextOffer = prompt("تێبینی ئۆفەر / داشکاندن (ئارەزوویی):", item.offerText || ""); if (nextOffer === null) return;
+          await updateDoc(doc(db, "perfumes", item.id), { price: nextPrice.trim(), offerText: nextOffer.trim() });
         });
-
         row.querySelector(".dup-p-btn").addEventListener("click", async () => {
-          const copy = { ...item };
-          delete copy.id;
-          copy.name = `${item.name || "عەتر"} (کۆپی)`;
-          copy.createdAt = Date.now();
+          const copy = { ...item }; delete copy.id; copy.name = `${item.name || "عەتر"} (کۆپی)`; copy.createdAt = Date.now();
           await addDoc(collection(db, "perfumes"), copy);
         });
-
         row.querySelector(".edit-p-btn").addEventListener("click", () => {
           document.getElementById("edit-perfume-id").value = item.id;
           document.getElementById("form-heading").textContent = "دەستکاریکردنی عەتر";
-          fillPerfumeForm(item);
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          fillPerfumeForm(item); window.scrollTo({ top: 0, behavior: "smooth" });
         });
-
         row.querySelector(".del-p-btn").addEventListener("click", async () => {
           if (!confirm("دڵنیایت لە سڕینەوەی ئەم عەترە؟")) return;
           if (!confirm("پشتڕاستکردنەوەی کۆتایی: عەترەکە بە یەکجاری دەسڕدرێتەوە.")) return;
           await deleteDoc(doc(db, "perfumes", item.id));
         });
-
         container.appendChild(row);
       });
     }
 
     function copyText(text, onDoneMsg) {
-      navigator.clipboard?.writeText(text).then(() => {
-        if (onDoneMsg) alert(onDoneMsg);
-      }).catch(() => {
-        prompt("کۆپی بکە:", text);
-      });
+      navigator.clipboard?.writeText(text).then(() => { if (onDoneMsg) alert(onDoneMsg); }).catch(() => prompt("کۆپی بکە:", text));
     }
 
     function openReceipt(order) {
       const st = normalizeOrderStatus(order.status);
+      const priceDisplay = order.price || (order.totalPrice ? `${Number(order.totalPrice).toLocaleString()} د.ع` : "-");
       document.getElementById("receipt-body").innerHTML = `
-        <div><strong>کڕیار:</strong> ${order.customerName || "کڕیار"}</div>
-        <div><strong>مۆبایل:</strong> ${order.phone || "-"}</div>
-        <div><strong>شار / ناونیشان:</strong> ${order.city || "-"}</div>
-        <div><strong>عەتر:</strong> ${order.perfumeName || "-"}</div>
-        <div><strong>نرخ:</strong> ${order.price || "-"}</div>
-        <div><strong>دۆخ:</strong> ${ORDER_STATUS_LABELS[st] || st}</div>
+        <div><strong>کڕیار:</strong> ${escapeHtml(order.customerName || "کڕیار")}</div>
+        <div><strong>مۆبایل:</strong> ${escapeHtml(order.phone || "-")}</div>
+        <div><strong>شار / ناونیشان:</strong> ${escapeHtml(order.city || order.address || "-")}</div>
+        <div><strong>عەتر:</strong> ${escapeHtml(order.perfumeName || "-")}</div>
+        <div><strong>نرخ:</strong> ${escapeHtml(priceDisplay)}</div>
+        <div><strong>دۆخ:</strong> ${escapeHtml(ORDER_STATUS_LABELS[st] || st)}</div>
         <div><strong>دیاری:</strong> ${order.isGift ? "بەڵێ" : "نەخێر"}</div>
-        <div><strong>تێبینی:</strong> ${order.notes || "-"}</div>
-        <div><strong>تێبینی ناوخۆیی:</strong> ${order.adminNote || "-"}</div>
+        <div><strong>تێبینی:</strong> ${escapeHtml(order.notes || "-")}</div>
+        <div><strong>تێبینی ناوخۆیی:</strong> ${escapeHtml(order.adminNote || "-")}</div>
       `;
       document.getElementById("receipt-modal").classList.remove("hidden");
     }
@@ -983,55 +577,44 @@
       const specialFilter = document.getElementById("order-special-filter")?.value || "all";
       const box = document.getElementById("orders-admin-list");
       box.innerHTML = "";
-
-      const now = Date.now();
-      const dayMs = 24 * 60 * 60 * 1000;
+      const now = Date.now(), dayMs = 24 * 60 * 60 * 1000;
 
       const filtered = ordersCache.filter((o) => {
         const st = normalizeOrderStatus(o.status);
         if (statusFilter !== "all" && st !== statusFilter) return false;
-
         const ts = Number(o.timestamp || o.createdAt || 0);
         if (dateFilter === "today" && (!ts || now - ts > dayMs)) return false;
         if (dateFilter === "7d" && (!ts || now - ts > 7 * dayMs)) return false;
         if (dateFilter === "30d" && (!ts || now - ts > 30 * dayMs)) return false;
-
         const isGift = Boolean(o.isGift || /دیاری|gift/i.test(String(o.notes || "")));
         const isFree = Boolean(o.freeDelivery || /بەخۆڕایی|free/i.test(String(o.notes || "")));
         if (specialFilter === "gift" && !isGift) return false;
         if (specialFilter === "free_delivery" && !isFree) return false;
-
         return true;
       });
 
-      if (!filtered.length) {
-        box.innerHTML = `<div style="color:var(--muted); padding:12px;">هیچ داواکارییەک نییە.</div>`;
-        return;
-      }
+      if (!filtered.length) { box.innerHTML = `<div style="color:var(--muted); padding:12px;">هیچ داواکارییەک نییە.</div>`; return; }
 
       filtered.forEach((o) => {
         const st = normalizeOrderStatus(o.status);
         const isGift = Boolean(o.isGift || /دیاری|gift/i.test(String(o.notes || "")));
         const isFree = Boolean(o.freeDelivery || /بەخۆڕایی|free/i.test(String(o.notes || "")));
         const phoneClean = String(o.phone || "").replace(/[^\d]/g, "");
-        const waText = encodeURIComponent(
-          `سڵاو ${o.customerName || "کڕیار"}، داواکارییەکەت بۆ (${o.perfumeName || "عەتر"}) لە شاری (${o.city || "-"}) لە VALCONPERFUMES وەرگیرا.`
-        );
+        const cityDisplay = o.city || o.address || "-";
+        const priceDisplay = o.price || (o.totalPrice ? `${Number(o.totalPrice).toLocaleString()} د.ع` : "-");
+        const waText = encodeURIComponent(`سڵاو ${o.customerName || "کڕیار"}، داواکارییەکەت بۆ (${o.perfumeName || "عەتر"}) لە شاری (${cityDisplay}) لە VALCONPERFUMES وەرگیرا.`);
 
-        const row = document.createElement("div");
-        row.className = "list-row";
+        const row = document.createElement("div"); row.className = "list-row";
         row.innerHTML = `
           <div style="flex:1; min-width:240px;">
-            <strong>${o.perfumeName || ""}</strong> — <span style="color:var(--accent-warm);">${o.customerName || "کڕیار"}</span>
-            <span class="pill">${ORDER_STATUS_LABELS[st] || st}</span>
+            <strong>${escapeHtml(o.perfumeName || "")}</strong> — <span style="color:var(--accent-warm);">${escapeHtml(o.customerName || "کڕیار")}</span>
+            <span class="pill">${escapeHtml(ORDER_STATUS_LABELS[st] || st)}</span>
             ${isGift ? `<span class="pill pill-gift">دیاری (Gift)</span>` : ""}
             ${isFree ? `<span class="pill pill-free">گەیاندنی بەخۆڕایی</span>` : ""}
-            <div style="font-size:0.82rem; color:var(--muted);">
-              مۆبایل: ${o.phone || "-"} | شار: ${o.city || "-"} | نرخ: ${o.price || "-"}
-            </div>
-            <div style="font-size:0.8rem; color:var(--muted);">تێبینی کڕیار: ${o.notes || "-"}</div>
+            <div style="font-size:0.82rem; color:var(--muted);">مۆبایل: ${escapeHtml(o.phone || "-")} | شار: ${escapeHtml(cityDisplay)} | نرخ: ${escapeHtml(priceDisplay)}</div>
+            <div style="font-size:0.8rem; color:var(--muted);">تێبینی کڕیار: ${escapeHtml(o.notes || "-")}</div>
             <div class="toolbar-row" style="margin-top:6px;">
-              <input class="admin-note-input" type="text" placeholder="تێبینی ناوخۆیی بۆ خۆت..." value="${(o.adminNote || "").replace(/"/g, "&quot;")}" style="max-width:250px; padding:6px 10px; font-size:0.82rem;" />
+              <input class="admin-note-input" type="text" placeholder="تێبینی ناوخۆیی بۆ خۆت..." value="${escapeHtml(o.adminNote || "")}" style="max-width:250px; padding:6px 10px; font-size:0.82rem;" />
               <button class="btn-secondary save-note-btn" type="button" style="padding:6px 10px; font-size:0.8rem;">پاشەکەوت</button>
             </div>
           </div>
@@ -1046,59 +629,30 @@
             ${phoneClean ? `<button class="btn-secondary copy-phone-btn" type="button">کۆپی ژمارە</button>` : ""}
             <button class="btn-secondary copy-addr-btn" type="button">کۆپی ناونیشان</button>
             <button class="btn-secondary receipt-btn" type="button">پسوڵە</button>
-            <a class="link-btn btn-wa" target="_blank" href="https://wa.me/${phoneClean || WHATSAPP_ADMIN}?text=${waText}">واتسئاپ</a>
+            <a class="link-btn btn-wa" target="_blank" rel="noopener noreferrer" href="https://wa.me/${phoneClean || WHATSAPP_ADMIN}?text=${waText}">واتسئاپ</a>
             ${phoneClean ? `<a class="link-btn" href="tel:${phoneClean}">پەیوەندی</a>` : ""}
             <button class="btn-danger del-o-btn" type="button">سڕینەوە</button>
           </div>
         `;
-
-        row.querySelector(".order-status-select").addEventListener("change", async (e) => {
-          await updateDoc(doc(db, "orders", o.id), { status: e.target.value });
-        });
-
-        row.querySelector(".save-note-btn").addEventListener("click", async () => {
-          const val = row.querySelector(".admin-note-input").value.trim();
-          await updateDoc(doc(db, "orders", o.id), { adminNote: val });
-        });
-
-        row.querySelector(".copy-phone-btn")?.addEventListener("click", () => {
-          copyText(o.phone || "", "ژمارەی کڕیار کۆپی کرا.");
-        });
-
-        row.querySelector(".copy-addr-btn").addEventListener("click", () => {
-          copyText(`${o.customerName || ""} - ${o.city || ""} - ${o.phone || ""}`, "ناونیشان کۆپی کرا.");
-        });
-
+        row.querySelector(".order-status-select").addEventListener("change", async (e) => { await updateDoc(doc(db, "orders", o.id), { status: e.target.value }); });
+        row.querySelector(".save-note-btn").addEventListener("click", async () => { await updateDoc(doc(db, "orders", o.id), { adminNote: row.querySelector(".admin-note-input").value.trim() }); });
+        row.querySelector(".copy-phone-btn")?.addEventListener("click", () => copyText(o.phone || "", "ژمارەی کڕیار کۆپی کرا."));
+        row.querySelector(".copy-addr-btn").addEventListener("click", () => copyText(`${o.customerName || ""} - ${cityDisplay} - ${o.phone || ""}`, "ناونیشان کۆپی کرا."));
         row.querySelector(".receipt-btn").addEventListener("click", () => openReceipt(o));
-
-        row.querySelector(".del-o-btn").addEventListener("click", async () => {
-          if (!confirm("ئەم داواکارییە بسڕدرێتەوە؟")) return;
-          await deleteDoc(doc(db, "orders", o.id));
-        });
-
+        row.querySelector(".del-o-btn").addEventListener("click", async () => { if (confirm("ئەم داواکارییە بسڕدرێتەوە؟")) await deleteDoc(doc(db, "orders", o.id)); });
         box.appendChild(row);
       });
     }
 
     function renderRoadmap() {
       const box = document.getElementById("roadmap-list");
-      const saved = JSON.parse(localStorage.getItem("valcon_roadmap_done") || "{}");
+      let saved = {};
+      try { saved = JSON.parse(readStorage("valcon_roadmap_done", "{}")); } catch { saved = {}; }
       box.innerHTML = "";
-
       ROADMAP_ITEMS.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "list-row";
-        row.innerHTML = `
-          <label class="check-row" style="margin:0;">
-            <input type="checkbox" ${saved[item.id] ? "checked" : ""} />
-            <span><strong>${item.title}</strong></span>
-          </label>
-          <span class="pill">${item.tag}</span>
-        `;
-        row.querySelector("input").addEventListener("change", (e) => {
-          saved[item.id] = e.target.checked;
-          localStorage.setItem("valcon_roadmap_done", JSON.stringify(saved));
-        });
+        const row = document.createElement("div"); row.className = "list-row";
+        row.innerHTML = `<label class="check-row" style="margin:0;"><input type="checkbox" ${saved[item.id] ? "checked" : ""} /><span><strong>${escapeHtml(item.title)}</strong></span></label><span class="pill">${escapeHtml(item.tag)}</span>`;
+        row.querySelector("input").addEventListener("change", (e) => { saved[item.id] = e.target.checked; writeStorage("valcon_roadmap_done", JSON.stringify(saved)); });
         box.appendChild(row);
       });
     }
@@ -1109,8 +663,7 @@
       renderRoadmap();
 
       onSnapshot(collection(db, "perfumes"), (snap) => {
-        const list = [];
-        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        const list = []; snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
         list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         perfumesCache = list;
         document.getElementById("stat-perfumes").textContent = String(list.length);
@@ -1118,72 +671,43 @@
       });
 
       onSnapshot(collection(db, "orders"), (snap) => {
-        const orders = [];
-        let iqdTotal = 0;
-        let usdTotal = 0;
-        let newCount = 0;
-
+        const orders = []; let iqdTotal = 0, usdTotal = 0, newCount = 0;
         snap.forEach((d) => {
-          const data = { id: d.id, ...d.data() };
-          orders.push(data);
+          const data = { id: d.id, ...d.data() }; orders.push(data);
           const st = normalizeOrderStatus(data.status);
           if (st === "new") newCount += 1;
           if (st !== "cancelled") {
-            const parsed = parsePriceWithCurrency(data.price);
+            const parsed = parseOrderAmount(data);
             if (parsed.currency === "USD") usdTotal += parsed.amount;
             else iqdTotal += parsed.amount;
           }
         });
-
         orders.sort((a, b) => (b.timestamp || b.createdAt || 0) - (a.timestamp || a.createdAt || 0));
         ordersCache = orders;
-
         document.getElementById("stat-orders").textContent = String(orders.length);
-
         const revParts = [];
         if (iqdTotal > 0) revParts.push(`${iqdTotal.toLocaleString()} د.ع`);
         if (usdTotal > 0) revParts.push(`$${usdTotal.toLocaleString()}`);
         document.getElementById("stat-revenue").textContent = revParts.length ? revParts.join(" | ") : "0";
-
         const badge = document.getElementById("new-orders-badge");
-        if (newCount > 0) {
-          badge.textContent = String(newCount);
-          badge.classList.remove("hidden");
-        } else {
-          badge.classList.add("hidden");
-        }
-
+        badge.textContent = String(newCount);
+        badge.classList.toggle("hidden", newCount <= 0);
         renderOrdersList();
       });
 
       onSnapshot(collection(db, "reviews"), (snap) => {
-        const revs = [];
-        snap.forEach((d) => revs.push({ id: d.id, ...d.data() }));
+        const revs = []; snap.forEach((d) => revs.push({ id: d.id, ...d.data() }));
         document.getElementById("stat-reviews").textContent = String(revs.length);
-
-        const box = document.getElementById("reviews-admin-list");
-        box.innerHTML = "";
+        const box = document.getElementById("reviews-admin-list"); box.innerHTML = "";
         revs.forEach((r) => {
-          const row = document.createElement("div");
-          row.className = "list-row";
-          row.innerHTML = `
-            <div>
-              <strong>${r.perfumeName || ""}</strong> (${r.rating || 5} ★) — ${r.author || "کڕیار"}
-              <div style="font-size:0.84rem; color:var(--muted);">${r.comment || ""}</div>
-            </div>
-            <button class="btn-danger" type="button">سڕینەوە</button>
-          `;
-          row.querySelector("button").addEventListener("click", async () => {
-            if (!confirm("دڵنیایت لە سڕینەوەی ئەم ڕایە؟")) return;
-            await deleteDoc(doc(db, "reviews", r.id));
-          });
+          const row = document.createElement("div"); row.className = "list-row";
+          row.innerHTML = `<div><strong>${escapeHtml(r.perfumeName || "")}</strong> (${Number(r.rating || 5)} ★) — ${escapeHtml(r.author || "کڕیار")}<div style="font-size:0.84rem; color:var(--muted);">${escapeHtml(r.comment || "")}</div></div><button class="btn-danger" type="button">سڕینەوە</button>`;
+          row.querySelector("button").addEventListener("click", async () => { if (confirm("دڵنیایت لە سڕینەوەی ئەم ڕایە؟")) await deleteDoc(doc(db, "reviews", r.id)); });
           box.appendChild(row);
         });
       });
 
-      onSnapshot(collection(db, "visits"), (snap) => {
-        document.getElementById("stat-visits").textContent = String(snap.size);
-      });
+      onSnapshot(collection(db, "visits"), (snap) => { document.getElementById("stat-visits").textContent = String(snap.size); });
     }
 
     document.getElementById("perfume-search").addEventListener("input", renderPerfumesList);
@@ -1194,74 +718,34 @@
 
     document.getElementById("copy-supplier-btn").addEventListener("click", () => {
       const needed = perfumesCache.filter((p) => p.stock === "low_stock" || p.stock === "out_of_stock");
-      if (!needed.length) {
-        document.getElementById("supplier-status").textContent = "هیچ عەترێکی کەم ماوە یان تەواو بوو نییە.";
-        return;
-      }
-      const lines = needed.map(
-        (p, i) => `${i + 1}. ${p.name || ""} (${p.size || "100ml"}) — ${STOCK_LABELS[p.stock] || p.stock}`
-      );
+      if (!needed.length) { document.getElementById("supplier-status").textContent = "هیچ عەترێکی کەم ماوە یان تەواو بوو نییە."; return; }
+      const lines = needed.map((p, i) => `${i + 1}. ${p.name || ""} (${p.size || "100ml"}) — ${STOCK_LABELS[p.stock] || p.stock}`);
       copyText(`لیستی پێویستی عەترەکانی VALCON:\n${lines.join("\n")}`);
       document.getElementById("supplier-status").textContent = "لیستی دابینکەر کۆپی کرا بۆ وەتسئەپ.";
     });
 
-    document.getElementById("refresh-cache-btn").addEventListener("click", () => {
-      renderPerfumesList();
-      renderOrdersList();
-      document.getElementById("perfume-save-status").textContent = "داتاکان نوێ کرانەوە.";
-    });
-
-    document.getElementById("close-receipt-btn").addEventListener("click", () => {
-      document.getElementById("receipt-modal").classList.add("hidden");
-    });
+    document.getElementById("refresh-cache-btn").addEventListener("click", () => { renderPerfumesList(); renderOrdersList(); document.getElementById("perfume-save-status").textContent = "داتاکان نوێ کرانەوە."; });
+    document.getElementById("close-receipt-btn").addEventListener("click", () => document.getElementById("receipt-modal").classList.add("hidden"));
     document.getElementById("print-receipt-btn").addEventListener("click", () => window.print());
 
     document.getElementById("export-orders-csv").addEventListener("click", () => {
       const headers = ["perfumeName", "customerName", "phone", "city", "price", "status", "notes", "adminNote"];
-      const lines = [
-        headers.join(","),
-        ...ordersCache.map((o) =>
-          headers.map((h) => `"${String(o[h] || "").replace(/"/g, '""')}"`).join(",")
-        )
-      ];
+      const lines = [headers.join(","), ...ordersCache.map((o) => headers.map((h) => `"${String(o[h] || "").replace(/"/g, '""')}"`).join(","))];
       const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "valcon-orders.csv";
-      a.click();
-      URL.revokeObjectURL(url);
+      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "valcon-orders.csv"; a.click(); URL.revokeObjectURL(url);
     });
 
-    function showDashboard() {
-      sessionStorage.setItem("valcon_admin_auth", "1");
-      loginScreen.classList.add("hidden");
-      adminApp.classList.remove("hidden");
-      startAdminListeners();
-    }
+    function showDashboard() { sessionStorage.setItem("valcon_admin_auth", "1"); loginScreen.classList.add("hidden"); adminApp.classList.remove("hidden"); startAdminListeners(); }
 
     loginBtn.addEventListener("click", () => {
-      loginErr.textContent = "";
-      const entered = otpInput.value.trim();
-      if (!currentOtpCode || Date.now() > otpExpiresAt) {
-        loginErr.textContent = "کۆدەکە چالاک نییە یان بەسەرچووە.";
-        return;
-      }
-      if (entered !== currentOtpCode) {
-        loginErr.textContent = "کۆدی داخلکراو هەڵەیە.";
-        return;
-      }
+      loginErr.textContent = ""; const entered = otpInput.value.trim();
+      if (!currentOtpCode || Date.now() > otpExpiresAt) { loginErr.textContent = "کۆدەکە چالاک نییە یان بەسەرچووە."; return; }
+      if (entered !== currentOtpCode) { loginErr.textContent = "کۆدی داخلکراو هەڵەیە."; return; }
       showDashboard();
     });
 
-    if (sessionStorage.getItem("valcon_admin_auth") === "1") {
-      showDashboard();
-    }
-
-    logoutBtn.addEventListener("click", () => {
-      sessionStorage.removeItem("valcon_admin_auth");
-      location.reload();
-    });
+    if (sessionStorage.getItem("valcon_admin_auth") === "1") showDashboard();
+    logoutBtn.addEventListener("click", () => { sessionStorage.removeItem("valcon_admin_auth"); location.reload(); });
 
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1280,70 +764,41 @@
           img.onload = () => {
             let { width, height } = img;
             if (width > maxSide || height > maxSide) {
-              if (width >= height) {
-                height = Math.round((height * maxSide) / width);
-                width = maxSide;
-              } else {
-                width = Math.round((width * maxSide) / height);
-                height = maxSide;
-              }
+              if (width >= height) { height = Math.round((height * maxSide) / width); width = maxSide; }
+              else { width = Math.round((width * maxSide) / height); height = maxSide; }
             }
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-            const outMime = file.type === "image/png" ? "image/png" : "image/jpeg";
-            resolve(canvas.toDataURL(outMime, quality));
+            const canvas = document.createElement("canvas"); canvas.width = width; canvas.height = height;
+            canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL(file.type === "image/png" ? "image/png" : "image/jpeg", quality));
           };
-          img.onerror = reject;
-          img.src = String(reader.result || "");
+          img.onerror = reject; img.src = String(reader.result || "");
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
     const pImageFile = document.getElementById("p-image-file");
     const pPreviewImg = document.getElementById("p-preview-img");
-
     pImageFile.addEventListener("change", async () => {
-      const file = pImageFile.files?.[0];
-      if (!file) return;
+      const file = pImageFile.files?.[0]; if (!file) return;
       try {
         perfumeImageDataUrl = await optimizeImageFile(file, 1100, 0.88);
-        pPreviewImg.src = perfumeImageDataUrl;
-        pPreviewImg.style.display = "block";
+        pPreviewImg.src = perfumeImageDataUrl; pPreviewImg.style.display = "block";
         document.getElementById("p-image").value = perfumeImageDataUrl;
-      } catch (err) {
-        document.getElementById("perfume-save-status").textContent = "هەڵە لە بارکردنی وێنە: " + err.message;
-      }
+      } catch (err) { document.getElementById("perfume-save-status").textContent = "هەڵە لە بارکردنی وێنە: " + err.message; }
     });
 
     function fillPerfumeForm(data) {
-      document.getElementById("p-name").value = data.name || "";
-      document.getElementById("p-category").value = data.category || "men";
-      document.getElementById("p-price").value = data.price || "";
-      document.getElementById("p-old-price").value = data.oldPrice || "";
-      document.getElementById("p-size").value = data.size || "";
-      document.getElementById("p-stock").value = data.stock || "in_stock";
-      document.getElementById("p-top").value = data.topNotes || "";
-      document.getElementById("p-heart").value = data.heartNotes || "";
-      document.getElementById("p-base").value = data.baseNotes || "";
-      document.getElementById("p-occasion").value = data.occasion || "";
-      document.getElementById("p-longevity").value = data.longevity || 8;
-      document.getElementById("p-sillage").value = data.sillage || 8;
-      document.getElementById("p-offer").value = data.offerText || "";
-      document.getElementById("p-notes").value = data.notes || "";
-      document.getElementById("p-image").value = data.image || "";
-      document.getElementById("p-free-delivery").checked = Boolean(data.freeDelivery);
+      document.getElementById("p-name").value = data.name || ""; document.getElementById("p-category").value = data.category || "men";
+      document.getElementById("p-price").value = data.price || ""; document.getElementById("p-old-price").value = data.oldPrice || "";
+      document.getElementById("p-size").value = data.size || ""; document.getElementById("p-stock").value = data.stock || "in_stock";
+      document.getElementById("p-top").value = data.topNotes || ""; document.getElementById("p-heart").value = data.heartNotes || "";
+      document.getElementById("p-base").value = data.baseNotes || ""; document.getElementById("p-occasion").value = data.occasion || "";
+      document.getElementById("p-longevity").value = data.longevity || 8; document.getElementById("p-sillage").value = data.sillage || 8;
+      document.getElementById("p-offer").value = data.offerText || ""; document.getElementById("p-notes").value = data.notes || "";
+      document.getElementById("p-image").value = data.image || ""; document.getElementById("p-free-delivery").checked = Boolean(data.freeDelivery);
       document.getElementById("p-featured").checked = Boolean(data.featured);
-      if (data.image) {
-        pPreviewImg.src = data.image;
-        pPreviewImg.style.display = "block";
-      } else {
-        pPreviewImg.style.display = "none";
-      }
+      if (data.image) { pPreviewImg.src = data.image; pPreviewImg.style.display = "block"; } else { pPreviewImg.style.display = "none"; }
     }
 
     const perfumeForm = document.getElementById("perfume-form");
@@ -1352,72 +807,37 @@
       const editId = document.getElementById("edit-perfume-id").value.trim();
       const chosenImage = document.getElementById("p-image").value.trim() || perfumeImageDataUrl || "";
       const payload = {
-        name: document.getElementById("p-name").value.trim(),
-        category: document.getElementById("p-category").value,
-        price: document.getElementById("p-price").value.trim(),
-        oldPrice: document.getElementById("p-old-price").value.trim(),
-        size: document.getElementById("p-size").value.trim(),
-        stock: document.getElementById("p-stock").value,
-        topNotes: document.getElementById("p-top").value.trim(),
-        heartNotes: document.getElementById("p-heart").value.trim(),
-        baseNotes: document.getElementById("p-base").value.trim(),
-        occasion: document.getElementById("p-occasion").value.trim(),
-        longevity: Number(document.getElementById("p-longevity").value || 8),
-        sillage: Number(document.getElementById("p-sillage").value || 8),
-        offerText: document.getElementById("p-offer").value.trim(),
-        notes: document.getElementById("p-notes").value.trim(),
-        image: chosenImage,
-        freeDelivery: document.getElementById("p-free-delivery").checked,
-        featured: document.getElementById("p-featured").checked,
+        name: document.getElementById("p-name").value.trim(), category: document.getElementById("p-category").value,
+        price: document.getElementById("p-price").value.trim(), oldPrice: document.getElementById("p-old-price").value.trim(),
+        size: document.getElementById("p-size").value.trim(), stock: document.getElementById("p-stock").value,
+        topNotes: document.getElementById("p-top").value.trim(), heartNotes: document.getElementById("p-heart").value.trim(),
+        baseNotes: document.getElementById("p-base").value.trim(), occasion: document.getElementById("p-occasion").value.trim(),
+        longevity: Number(document.getElementById("p-longevity").value || 8), sillage: Number(document.getElementById("p-sillage").value || 8),
+        offerText: document.getElementById("p-offer").value.trim(), notes: document.getElementById("p-notes").value.trim(),
+        image: chosenImage, freeDelivery: document.getElementById("p-free-delivery").checked, featured: document.getElementById("p-featured").checked,
         createdAt: Date.now()
       };
-
       try {
-        if (editId) {
-          delete payload.createdAt;
-          await updateDoc(doc(db, "perfumes", editId), payload);
-          document.getElementById("perfume-save-status").textContent = "عەترەکە بە سەرکەوتوویی نوێ کرایەوە.";
-        } else {
-          await addDoc(collection(db, "perfumes"), payload);
-          document.getElementById("perfume-save-status").textContent = "عەترەکە بە سەرکەوتوویی لە فرۆشگا پۆست کرا.";
-        }
+        if (editId) { delete payload.createdAt; await updateDoc(doc(db, "perfumes", editId), payload); document.getElementById("perfume-save-status").textContent = "عەترەکە بە سەرکەوتوویی نوێ کرایەوە."; }
+        else { await addDoc(collection(db, "perfumes"), payload); document.getElementById("perfume-save-status").textContent = "عەترەکە بە سەرکەوتوویی لە فرۆشگا پۆست کرا."; }
         resetPerfumeForm();
-      } catch (err) {
-        document.getElementById("perfume-save-status").textContent = "هەڵە: " + err.message;
-      }
+      } catch (err) { document.getElementById("perfume-save-status").textContent = "هەڵە: " + err.message; }
     });
 
-    function resetPerfumeForm() {
-      document.getElementById("edit-perfume-id").value = "";
-      document.getElementById("form-heading").textContent = "زیادکردنی عەتری نوێ";
-      perfumeForm.reset();
-      pPreviewImg.style.display = "none";
-      perfumeImageDataUrl = "";
-    }
-
+    function resetPerfumeForm() { document.getElementById("edit-perfume-id").value = ""; document.getElementById("form-heading").textContent = "زیادکردنی عەتری نوێ"; perfumeForm.reset(); pPreviewImg.style.display = "none"; perfumeImageDataUrl = ""; }
     document.getElementById("reset-perfume-btn").addEventListener("click", resetPerfumeForm);
 
     const brandingPreviewImg = document.getElementById("branding-preview-img");
     document.getElementById("branding-file").addEventListener("change", async (e) => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      try {
-        brandingDataUrl = await optimizeImageFile(f, 512, 0.92);
-        brandingPreviewImg.src = brandingDataUrl;
-        brandingPreviewImg.style.display = "block";
-      } catch (err) {
-        document.getElementById("branding-status").textContent = "هەڵە لە بارکردنی لۆگۆ: " + err.message;
-      }
+      const f = e.target.files?.[0]; if (!f) return;
+      try { brandingDataUrl = await optimizeImageFile(f, 512, 0.92); brandingPreviewImg.src = brandingDataUrl; brandingPreviewImg.style.display = "block"; }
+      catch (err) { document.getElementById("branding-status").textContent = "هەڵە لە بارکردنی لۆگۆ: " + err.message; }
     });
 
     document.getElementById("save-branding-btn").addEventListener("click", async () => {
       if (!brandingDataUrl) return alert("سەرەتا وێنەیەک هەڵبژێرە.");
-      try {
-        await setDoc(doc(db, "settings", "branding"), { faviconData: brandingDataUrl }, { merge: true });
-        document.getElementById("branding-status").textContent = "لۆگۆ بە سەرکەوتوویی پاشەکەوت کرا.";
-      } catch (err) {
-        document.getElementById("branding-status").textContent = "هەڵە: " + err.message;
-      }
+      try { await setDoc(doc(db, "settings", "branding"), { faviconData: brandingDataUrl }, { merge: true }); document.getElementById("branding-status").textContent = "لۆگۆ بە سەرکەوتوویی پاشەکەوت کرا."; }
+      catch (err) { document.getElementById("branding-status").textContent = "هەڵە: " + err.message; }
     });
 
     const initialEmailJs = getEmailJsConfig();
@@ -1429,9 +849,7 @@
       const pk = document.getElementById("emailjs-public-key").value.trim() || DEFAULT_EMAILJS.publicKey;
       const sid = document.getElementById("emailjs-service-id").value.trim() || DEFAULT_EMAILJS.serviceId;
       const tid = document.getElementById("emailjs-template-id").value.trim() || DEFAULT_EMAILJS.templateId;
-      localStorage.setItem("valcon_emailjs_pk", pk);
-      localStorage.setItem("valcon_emailjs_sid", sid);
-      localStorage.setItem("valcon_emailjs_tid", tid);
+      writeStorage("valcon_emailjs_pk", pk); writeStorage("valcon_emailjs_sid", sid); writeStorage("valcon_emailjs_tid", tid);
       document.getElementById("auth-settings-status").textContent = "ڕێکخستنی کۆد پاشەکەوت کرا.";
     });
   </script>
