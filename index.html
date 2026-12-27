@@ -9,7 +9,6 @@
   <meta property="og:description" content="بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات. — VALCONPERFUMES" />
   <meta property="og:image" content="./valcon-logo.jpg" />
   <meta property="og:type" content="website" />
-  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VALCON" />
@@ -129,24 +128,45 @@
     body.modal-open { overflow: hidden; }
 
     .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 24px; background: rgba(16, 12, 6, 0.36); backdrop-filter: blur(10px) saturate(125%);
-      -webkit-backdrop-filter: blur(10px) saturate(125%); border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 40; font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(16, 12, 6, 0.36);
+      backdrop-filter: blur(10px) saturate(125%);
+      -webkit-backdrop-filter: blur(10px) saturate(125%);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      font-size: 0.88rem;
     }
 
     header, main { background: transparent; }
 
     footer {
-      text-align: center; padding: 26px 18px; margin-top: 48px; border-top: 1px solid var(--line);
-      background: rgba(16, 12, 6, 0.38); backdrop-filter: blur(10px) saturate(125%);
-      -webkit-backdrop-filter: blur(10px) saturate(125%); color: var(--muted); font-size: 0.9rem;
+      text-align: center;
+      padding: 26px 18px;
+      margin-top: 48px;
+      border-top: 1px solid var(--line);
+      background: rgba(16, 12, 6, 0.38);
+      backdrop-filter: blur(10px) saturate(125%);
+      -webkit-backdrop-filter: blur(10px) saturate(125%);
+      color: var(--muted);
+      font-size: 0.9rem;
     }
 
     .contact-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
     .contact-bar a {
-      color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 9px; border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 8px;
       transition: color 0.25s var(--ease-lux), background 0.25s var(--ease-lux), transform 0.25s var(--ease-lux);
     }
     .contact-bar a:hover { color: var(--accent-warm); background: var(--accent-tint); transform: translateY(-1px); }
@@ -236,6 +256,7 @@
     .price-row { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 6px; }
     .price { font-weight: 800; color: var(--silver-bright); font-size: 0.96rem; line-height: 1.25; letter-spacing: 0.2px; }
     .old-price { font-size: 0.72rem; color: var(--muted); text-decoration: line-through; line-height: 1.2; }
+    .card-submeta { margin-top: 4px; font-size: 0.71rem; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .order-btn { display: block; width: 100%; text-align: center; text-decoration: none; background: linear-gradient(135deg, #28c765, #1b9b4c); color: #051109; font-weight: 800; padding: 8px 10px; border-radius: 9px; margin-top: 9px; font-size: 0.8rem; border: none; cursor: pointer; transition: filter 0.25s var(--ease-lux), transform 0.25s var(--ease-lux), box-shadow 0.25s var(--ease-lux); }
     .order-btn.out-btn { background: var(--surface-2); color: var(--silver-bright); border: 1px solid var(--line-silver); }
@@ -661,15 +682,6 @@
       return String(raw ?? "").replace(/[^0-9+]/g, "").trim();
     }
 
-    function loadWishlist() {
-      try {
-        const parsed = JSON.parse(localStorage.getItem("valcon_wishlist") || "[]");
-        return Array.isArray(parsed) ? parsed : [];
-      } catch {
-        return [];
-      }
-    }
-
     const translations = {
       ku: {
         dir: "rtl", langAttr: "ku",
@@ -686,7 +698,8 @@
         closeBtnLabel: "گەڕانەوە بۆ فرۆشگا", expandHint: "بینینی تەواو شاشە", fsCaption: "کرتە بکە بۆ گەورەکردن یان Esc دابگرە بۆ گەڕانەوە",
         similarHeading: "عەتری هاوشێوە", reviewsHeading: "هەڵسەنگاندن و ڕای بەکارهێنەران", outOfFive: "لە 5.0",
         pickerPrompt: "هەڵسەنگاندنت دیاری بکە:", moods: { 1: "لاواز", 2: "مامناوەند", 3: "باش", 4: "زۆر باش", 5: "نایاب" },
-        verifiedReviewer: "کڕیار", noReviews: "هێشتا هیچ ڕایەک بۆ ئەم عەترە تۆمار نەکراوە.", anonymousName: "کڕیارێک", reviewCountWord: "هەڵسەنگاندن", noRatingYet: "بێ هەڵسەنگاندن",
+        verifiedReviewer: "کڕیار", justNow: "ئێستا", minutesAgo: "خولەک لەمەوپێش", hoursAgo: "کاتژمێر لەمەوپێش", daysAgo: "ڕۆژ لەمەوپێش",
+        noReviews: "هێشتا هیچ ڕایەک بۆ ئەم عەترە تۆمار نەکراوە.", anonymousName: "کڕیارێک", reviewCountWord: "هەڵسەنگاندن", noRatingYet: "بێ هەڵسەنگاندن",
         authorPlaceholder: "ناوەکەت (ئارەزوویی)", commentPlaceholder: "ڕای خۆت لەسەر بۆن، مانەوە و ئەزموونت بنووسە...", submitReviewBtn: "ناردنی هەڵسەنگاندن",
         emptyTitle: "فرۆشگا ئامادەیە", emptyDesc: "هێشتا هیچ عەترێک زیاد نەکراوە.", noMatchTitle: "هیچ عەترێک نەدۆزرایەوە", noMatchDesc: "بە وشەیەکی تر بگەڕێ.",
         resetFilterBtn: "پیشاندانی هەموو عەترەکان", orderBtn: "داواکردن", outOfStockOrderBtn: "پرسیارکردن بۆ گەیشتنەوە",
@@ -694,7 +707,6 @@
         ordNamePlaceholder: "ناوی تەواو", ordPhonePlaceholder: "ژمارەی مۆبایل (نموونە: 0771...)", ordCityPlaceholder: "ناوی شار / ناونیشان",
         ordNotesPlaceholder: "پرسیار یان داواکاری و تێبینییەکەت بنووسە...", confirmOrderWaBtn: "تۆمارکردن لە ئەدمین و ناردن لە وەتسئەپ",
         orderLoggedMsg: "تۆمار کرا لە ئەدمین؛ ئێستا لە وەتسئەپیش دەکرێتەوە.",
-        orderSaveWarnMsg: "تۆمارکردن لە ئەدمین کێشەی هەبوو، بەڵام وەتسئەپ دەکرێتەوە.",
         orderRequiredErr: "تکایە ناو، ژمارەی مۆبایل و شار/ناونیشان بنووسە.",
         copyright: "هەموو مافێک پارێزراوە بۆ", aboutTitle: "ناساندنی VALCONPERFUMES",
         aboutText: "لە VALCONPERFUMES عەترەکان بە وردی هەڵدەبژێردرێن لەسەر بنەمای کوالێتیی بۆن و جێگیربوون.",
@@ -723,7 +735,8 @@
         closeBtnLabel: "العودة إلى المتجر", expandHint: "عرض بملء الشاشة", fsCaption: "انقر للتكبير أو اضغط Esc للعودة",
         similarHeading: "عطور مشابهة", reviewsHeading: "التقييمات وآراء المستخدمين", outOfFive: "من 5.0",
         pickerPrompt: "اختر تقييمك:", moods: { 1: "ضعيف", 2: "مقبول", 3: "جيد", 4: "جيد جداً", 5: "ممتاز" },
-        verifiedReviewer: "عميل", noReviews: "لا توجد تقييمات لهذا العطر بعد.", anonymousName: "عميل", reviewCountWord: "تقييم", noRatingYet: "بدون تقييم بعد",
+        verifiedReviewer: "عميل", justNow: "الآن", minutesAgo: "دقيقة مضت", hoursAgo: "ساعة مضت", daysAgo: "يوم مضى",
+        noReviews: "لا توجد تقييمات لهذا العطر بعد.", anonymousName: "عميل", reviewCountWord: "تقييم", noRatingYet: "بدون تقييم بعد",
         authorPlaceholder: "اسمك (اختياري)", commentPlaceholder: "اكتب رأيك حول الرائحة والثبات...", submitReviewBtn: "إرسال التقييم",
         emptyTitle: "المتجر جاهز", emptyDesc: "لم يتم إضافة أي عطر بعد.", noMatchTitle: "لا توجد نتائج مطابقة", noMatchDesc: "جرب كلمة بحث أخرى.",
         resetFilterBtn: "عرض جميع العطور", orderBtn: "طلب", outOfStockOrderBtn: "السؤال عن التوفر",
@@ -731,7 +744,6 @@
         ordNamePlaceholder: "الاسم الكامل", ordPhonePlaceholder: "رقم الهاتف", ordCityPlaceholder: "اسم المدينة / العنوان",
         ordNotesPlaceholder: "اكتب سؤالك أو طلبك وملاحظاتك...", confirmOrderWaBtn: "تسجيل في الإدارة وإرسال عبر واتساب",
         orderLoggedMsg: "تم التسجيل في الإدارة؛ والآن يُفتح واتساب.",
-        orderSaveWarnMsg: "تعذر التسجيل في الإدارة مؤقتاً، وسيتم فتح واتساب.",
         orderRequiredErr: "يرجى إدخال الاسم ورقم الهاتف والمدينة/العنوان.",
         copyright: "جميع الحقوق محفوظة لـ", aboutTitle: "عن VALCONPERFUMES",
         aboutText: "في VALCONPERFUMES نختار العطور بعناية من حيث جودة الرائحة والثبات.",
@@ -760,7 +772,8 @@
         closeBtnLabel: "Back to Storefront", expandHint: "Full Screen", fsCaption: "Tap to zoom or press Esc to return",
         similarHeading: "Similar Fragrances", reviewsHeading: "Ratings & User Reviews", outOfFive: "out of 5.0",
         pickerPrompt: "Tap to rate:", moods: { 1: "Poor", 2: "Fair", 3: "Good", 4: "Very Good", 5: "Excellent" },
-        verifiedReviewer: "Reviewer", noReviews: "No reviews for this fragrance yet.", anonymousName: "Customer", reviewCountWord: "reviews", noRatingYet: "No ratings yet",
+        verifiedReviewer: "Reviewer", justNow: "Just now", minutesAgo: "m ago", hoursAgo: "h ago", daysAgo: "d ago",
+        noReviews: "No reviews for this fragrance yet.", anonymousName: "Customer", reviewCountWord: "reviews", noRatingYet: "No ratings yet",
         authorPlaceholder: "Your name (optional)", commentPlaceholder: "Share your thoughts on scent and longevity...", submitReviewBtn: "Submit Review",
         emptyTitle: "Storefront Ready", emptyDesc: "No fragrances added yet.", noMatchTitle: "No Matching Fragrances", noMatchDesc: "Try another keyword.",
         resetFilterBtn: "Show All Fragrances", orderBtn: "Order", outOfStockOrderBtn: "Ask Availability",
@@ -768,7 +781,6 @@
         ordNamePlaceholder: "Full name", ordPhonePlaceholder: "Phone number", ordCityPlaceholder: "City / address",
         ordNotesPlaceholder: "Write your question, order details, or notes...", confirmOrderWaBtn: "Save to Admin & Open WhatsApp",
         orderLoggedMsg: "Saved to Admin dashboard; opening WhatsApp.",
-        orderSaveWarnMsg: "Could not log to Admin right now; opening WhatsApp.",
         orderRequiredErr: "Please enter your name, phone number, and city/address.",
         copyright: "All rights reserved for", aboutTitle: "About VALCONPERFUMES",
         aboutText: "At VALCONPERFUMES, fragrances are curated for scent character and lasting presence.",
@@ -785,7 +797,7 @@
     };
 
     let currentLang = "ku", activeCat = "all", activeSeason = "all", activeBudget = "all", activeSort = "featured", searchQuery = "", lastTriggerEl = null;
-    let wishlistIds = loadWishlist();
+    let wishlistIds = JSON.parse(localStorage.getItem("valcon_wishlist") || "[]");
 
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
@@ -860,9 +872,7 @@
 
     let latestItems = [], latestReviews = [], activeDetailItem = null, selectedStar = 5, fsScale = 1;
 
-    function syncWishlist() {
-      try { localStorage.setItem("valcon_wishlist", JSON.stringify(wishlistIds)); } catch {}
-    }
+    function syncWishlist() { localStorage.setItem("valcon_wishlist", JSON.stringify(wishlistIds)); }
     function parsePriceValue(raw) {
       if (typeof raw === "number" && Number.isFinite(raw)) return raw;
       const num = parseFloat(String(raw ?? "").replace(/[^0-9.-]/g, ""));
@@ -887,11 +897,7 @@
       if (isSafeImageSrc(src)) {
         if (siteFaviconEl) siteFaviconEl.href = src;
         heroBrandIcon.src = src;
-        if (footerBrandIcon) {
-          footerBrandIcon.src = src;
-          footerBrandIcon.style.display = "block";
-          footerBrandIcon.onerror = () => { footerBrandIcon.style.display = "none"; };
-        }
+        if (footerBrandIcon) { footerBrandIcon.src = src; footerBrandIcon.style.display = "block"; footerBrandIcon.onerror = () => { footerBrandIcon.style.display = "none"; }; }
       } else {
         heroBrandIcon.removeAttribute("src"); setCircleIconLoaded(false);
         if (footerBrandIcon) { footerBrandIcon.removeAttribute("src"); footerBrandIcon.style.display = "none"; }
@@ -1016,15 +1022,7 @@
       const t = translations[currentLang] || translations.ku;
       const cleanName = cleanPerfumeName(perfume.name || "");
       const isOut = perfume.stock === "out_of_stock";
-      const now = Date.now();
-      const combinedNotes = [
-        isOut ? "[پرسیار بۆ بەردەستبوونەوە]" : "",
-        perfume.size ? `[قەبارە: ${perfume.size}]` : "",
-        perfume.freeDelivery ? `[${t.freeDeliveryBadge}]` : `[${t.paidDeliveryBadge}]`,
-        details.isGift ? "[دیاری / Gift]" : "",
-        details.notes || ""
-      ].filter(Boolean).join(" ").trim();
-
+      const combinedNotes = [isOut ? "[پرسیار بۆ بەردەستبوونەوە]" : "", perfume.size ? `[قەبارە: ${perfume.size}]` : "", perfume.freeDelivery ? `[${t.freeDeliveryBadge}]` : `[${t.paidDeliveryBadge}]`, details.isGift ? "[دیاری / Gift]" : "", details.notes || ""].filter(Boolean).join(" ").trim();
       await addDoc(collection(db, "orders"), {
         perfumeId: perfume.id || "",
         perfumeName: cleanName,
@@ -1038,8 +1036,7 @@
         notes: combinedNotes,
         totalPrice: isOut ? 0 : parsePriceValue(perfume.price),
         status: "pending",
-        timestamp: now,
-        createdAt: now
+        timestamp: Date.now()
       });
     }
 
@@ -1077,15 +1074,8 @@
         await logOrderToFirestore(activeDetailItem, details);
         orderStatusMsg.textContent = t.orderLoggedMsg;
         orderStatusMsg.classList.remove("hidden");
-        ordNameInput.value = "";
-        ordPhoneInput.value = "";
-        ordCityInput.value = "";
-        ordNotesInput.value = "";
-        ordGiftInput.checked = false;
       } catch (err) {
         console.warn("Order log error:", err);
-        orderErrorMsg.textContent = t.orderSaveWarnMsg;
-        orderErrorMsg.classList.remove("hidden");
       } finally {
         confirmOrderWaBtn.disabled = false;
       }
