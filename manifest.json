@@ -1,0 +1,26 @@
+{
+  "name": "VALCONPERFUMES",
+  "short_name": "VALCON",
+  "description": "بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080604",
+  "theme_color": "#0d0a05",
+  "dir": "rtl",
+  "lang": "ku",
+  "icons": [
+    {
+      "src": "./valcon-logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./valcon-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}
