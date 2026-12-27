@@ -7,10 +7,9 @@
   <meta name="description" content="VALCONPERFUMES — بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات." />
   <meta property="og:title" content="VALCONPERFUMES | عەتر - عطور - Perfumes" />
   <meta property="og:description" content="بۆنێک کە پێش ئەوەی بدوێیت، پێناسەت دەکات. — VALCONPERFUMES" />
-  <meta property="og:image" content="./valcon-logo.jpg" />
   <meta property="og:type" content="website" />
   <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
-  <link id="site-favicon" rel="icon" href="./valcon-logo.jpg" />
+  <link id="site-favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171209' stroke='%23e4be66' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23fffdf6' font-family='sans-serif' font-size='18' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #080604;
@@ -59,18 +58,19 @@
       overflow-x: hidden;
     }
 
-    /* باکگراوندی وێنەی زێڕینی بەردەوام جوڵاو بۆ تەواوی شاشە */
+    /* باکگراوندی زێڕینی بەردەوام جوڵاو بەبێ داواکردنی فایلە دەرەکییەی 404 */
     body::before {
       content: "";
       position: fixed;
-      inset: -12%;
+      inset: -14%;
       z-index: -2;
       pointer-events: none;
-      background-image: url("./gold-dust-bg.jpg");
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      filter: contrast(1.08) saturate(1.16) brightness(0.92);
+      background-image:
+        radial-gradient(circle at 22% 28%, rgba(228, 190, 102, 0.24) 0%, transparent 46%),
+        radial-gradient(circle at 78% 22%, rgba(255, 245, 210, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 55% 82%, rgba(181, 134, 42, 0.22) 0%, transparent 52%),
+        linear-gradient(155deg, #070503 0%, #161108 48%, #090704 100%);
+      filter: contrast(1.06) saturate(1.14) brightness(0.96);
       transform: translate3d(0, 0, 0) scale(1.12);
       animation: valconContinuousBg 24s linear infinite;
       will-change: transform;
@@ -154,7 +154,6 @@
       overflow: hidden;
     }
 
-    /* سەرەوە، ناوەڕاست و خوارەوەی شەفاف بۆ بەردەوامبوونی باکگراوند */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -1650,9 +1649,9 @@
     <div class="footer-brand">
       <img
         id="footer-brand-icon"
-        src="./valcon-logo.jpg"
+        src=""
         alt="VALCONPERFUMES"
-        onerror="this.style.display='none';"
+        style="display: none;"
       />
       <span>VALCONPERFUMES</span>
     </div>
@@ -1857,7 +1856,7 @@
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const WHATSAPP_NUMBER = "9647719993199";
-    const DEFAULT_ICON = "./valcon-logo.jpg";
+    const DEFAULT_ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Ccircle cx='64' cy='64' r='60' fill='%23171209' stroke='%23e4be66' stroke-width='4'/%3E%3Ctext x='64' y='74' text-anchor='middle' fill='%23fffdf6' font-family='sans-serif' font-size='24' font-weight='700'%3EVALCON%3C/text%3E%3C/svg%3E";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
@@ -2457,19 +2456,20 @@
     });
 
     function applyBrandIcon(src) {
-      if (isSafeImageSrc(src)) {
-        if (siteFaviconEl) siteFaviconEl.href = src;
-        heroBrandIcon.src = src;
-        if (footerBrandIcon) {
+      const validSrc = isSafeImageSrc(src) ? src : DEFAULT_ICON;
+      if (siteFaviconEl) siteFaviconEl.href = validSrc;
+      heroBrandIcon.src = validSrc;
+
+      if (footerBrandIcon) {
+        if (isSafeImageSrc(src)) {
           footerBrandIcon.src = src;
           footerBrandIcon.style.display = "block";
-        }
-      } else {
-        if (siteFaviconEl) siteFaviconEl.href = DEFAULT_ICON;
-        heroBrandIcon.removeAttribute("src");
-        setCircleIconLoaded(false);
-        if (footerBrandIcon) {
-          footerBrandIcon.src = DEFAULT_ICON;
+          footerBrandIcon.onerror = () => {
+            footerBrandIcon.style.display = "none";
+          };
+        } else {
+          footerBrandIcon.removeAttribute("src");
+          footerBrandIcon.style.display = "none";
         }
       }
     }
@@ -3164,6 +3164,7 @@
 
     recordVisitOncePerSession();
     applyLanguage("ku");
+    applyBrandIcon("");
 
     onSnapshot(
       doc(db, "settings", "branding"),
@@ -3171,7 +3172,7 @@
         if (snap.exists() && snap.data()?.faviconData && isSafeImageSrc(snap.data().faviconData)) {
           applyBrandIcon(snap.data().faviconData);
         } else {
-          applyBrandIcon(DEFAULT_ICON);
+          applyBrandIcon("");
         }
       },
       (err) => {
