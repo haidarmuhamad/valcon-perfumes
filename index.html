@@ -10,7 +10,7 @@
   <meta property="og:image" content="./valcon-logo.jpg" />
   <meta property="og:type" content="website" />
   <title>VALCONPERFUMES | عەتر - عطور - Perfumes</title>
-  <link id="site-favicon" rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23171209' stroke='%23e4be66' stroke-width='3'/%3E%3Ctext x='32' y='39' text-anchor='middle' fill='%23fffdf6' font-family='sans-serif' font-size='18' font-weight='700'%3EV%3C/text%3E%3C/svg%3E" />
+  <link id="site-favicon" rel="icon" href="./valcon-logo.jpg" />
   <style>
     :root {
       --bg: #080604;
@@ -154,6 +154,7 @@
       overflow: hidden;
     }
 
+    /* سەرەوە، ناوەڕاست و خوارەوەی شەفاف بۆ بەردەوامبوونی باکگراوند */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -1649,9 +1650,9 @@
     <div class="footer-brand">
       <img
         id="footer-brand-icon"
-        src=""
+        src="./valcon-logo.jpg"
         alt="VALCONPERFUMES"
-        style="display: none;"
+        onerror="this.style.display='none';"
       />
       <span>VALCONPERFUMES</span>
     </div>
@@ -1856,7 +1857,7 @@
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const WHATSAPP_NUMBER = "9647719993199";
-    const DEFAULT_ICON = "";
+    const DEFAULT_ICON = "./valcon-logo.jpg";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBmHPaOsFpEGB7ewrh1teN5CkHsM-OsQVA",
@@ -2462,16 +2463,13 @@
         if (footerBrandIcon) {
           footerBrandIcon.src = src;
           footerBrandIcon.style.display = "block";
-          footerBrandIcon.onerror = () => {
-            footerBrandIcon.style.display = "none";
-          };
         }
       } else {
+        if (siteFaviconEl) siteFaviconEl.href = DEFAULT_ICON;
         heroBrandIcon.removeAttribute("src");
         setCircleIconLoaded(false);
         if (footerBrandIcon) {
-          footerBrandIcon.removeAttribute("src");
-          footerBrandIcon.style.display = "none";
+          footerBrandIcon.src = DEFAULT_ICON;
         }
       }
     }
@@ -3166,7 +3164,6 @@
 
     recordVisitOncePerSession();
     applyLanguage("ku");
-    applyBrandIcon(DEFAULT_ICON);
 
     onSnapshot(
       doc(db, "settings", "branding"),
